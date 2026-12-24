@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>셋이서 인디언 포커</title>
-<meta name="description" content="세 명이 각자 폰으로 하는 인디언 포커. 로그인과 설치 없이 링크로 접속해요.">
-<meta property="og:title" content="셋이서 인디언 포커">
-<meta property="og:description" content="로그인 없이 링크만 열면 돼요. 나만 내 카드를 못 보는 카드 게임.">
+<title>인디언 포커</title>
+<meta name="description" content="2명부터 6명까지 각자 폰으로 하는 인디언 포커. 로그인과 설치 없이 링크로 접속해요.">
+<meta property="og:title" content="인디언 포커 한 판?">
+<meta property="og:description" content="로그인 없이 링크만 열면 돼요. 나만 내 카드를 못 보는 카드 게임, 2~6명.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#05080d;--deep:#121c29;--line:#2a3b50;--ink:#e8eef5;--soft:#a9b8c9;--card:#f6f3ec;--dark:#0b1119;--sky:#86c9ec;--red:#c22f36}
@@ -32,38 +32,35 @@ main{max-width:560px;min-height:100%;margin:auto;padding:16px;display:flex;flex-
 .cd .fr.r{color:var(--red)}
 .fr i{position:absolute;left:9%;top:6%;font-style:normal;text-align:center;letter-spacing:-.06em}
 .fr u{position:absolute;right:9%;bottom:7%;text-decoration:none;font-size:calc(var(--w)*.62)}
-</style><style>body.lost::before{content:"연결이 끊겨 다시 잇는 중이에요…";position:fixed;inset:0 0 auto;z-index:20;padding:8px;text-align:center;background:#7c1d24;font-weight:700}</style>
-</head><body>
+</style></head><body>
 
 <style>
 #home h1{font-size:clamp(38px,12vw,56px)}#home p{margin:0;color:var(--soft)}#home label{font-weight:700;display:grid;gap:6px}
 #home .art{display:flex;justify-content:center;margin:0 -16px;padding:26px 0 22px;background:radial-gradient(ellipse at 50% 40%,#1c4256,#0a1722 75%);border-block:8px solid #21150f}
 #art .cd{--w:clamp(76px,24vw,112px);margin:0 -7px}#art .cd:first-child{transform:rotate(-11deg) translateY(8px)}#art .cd:last-child{transform:rotate(11deg) translateY(8px)}
 .modes{display:grid;gap:10px}.modes button{text-align:left}.modes small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+.pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.pick button{padding:8px 2px}
 </style>
 <main id="home">
-  <h1>셋이서<br>인디언 포커</h1>
-  <p>나만 내 카드를 못 봐요. 나온 카드를 기억하고 상대를 읽으세요.</p>
+  <h1>인디언 포커</h1>
+  <p>나만 내 카드를 못 봐요. 나온 카드를 기억하고 상대를 읽으세요. 2명부터 6명까지 할 수 있어요.</p>
   <div class="art" id="art"></div>
   <p class="msg" id="hmsg" role="status" hidden></p>
   <button class="sky" id="resume" hidden>하던 게임 이어서 하기</button>
   <div class="modes" id="modes">
-    <button class="sky" data-m="net">온라인 방<small>로그인 없이 각자 폰으로 접속해요</small></button>
-    <button data-m="spot">같은 자리에서 하기<small>인터넷이 불안할 때, 말로 베팅하고 셋 다 똑같이 눌러요</small></button>
-    <button class="deep" data-m="bot">혼자 연습<small>봇 두 명과 바로 시작해요</small></button>
+    <button class="sky" data-m="net">친구들과 하기<small>각자 폰으로 접속해요. 로그인 없이 2~6명</small></button>
+    <button class="deep" data-m="bot">혼자 연습<small>봇과 바로 시작해요</small></button>
   </div>
   <div class="modes" id="fnet" hidden>
     <label for="nick">내 이름<input id="nick" maxlength="8" autocomplete="off"></label>
     <button class="sky" id="mk" style="text-align:center">새 방 만들기</button>
     <label for="code">친구가 알려준 방 코드<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 4자리"></label>
     <button id="jn" style="text-align:center">방 들어가기</button>
-    <div id="take" class="modes"></div>
     <button class="deep back" style="text-align:center">뒤로</button>
   </div>
-  <div class="modes" id="fspot" hidden>
-    <label for="scode">셋이 똑같이 입력할 코드<input id="scode" inputmode="numeric" maxlength="4" autocomplete="off"></label>
-    <p>한 명의 코드를 나머지 둘이 그대로 입력하고, 자리 번호를 겹치지 않게 고르세요.</p>
-    <div class="row"><button class="sky" data-seat="0" style="text-align:center">1번</button><button class="sky" data-seat="1" style="text-align:center">2번</button><button class="sky" data-seat="2" style="text-align:center">3번</button></div>
+  <div class="modes" id="fbot" hidden>
+    <p>나를 포함해 몇 명으로 할까요?</p>
+    <div class="pick" id="pick"></div>
     <button class="deep back" style="text-align:center">뒤로</button>
   </div>
 </main>
@@ -71,29 +68,30 @@ main{max-width:560px;min-height:100%;margin:auto;padding:16px;display:flex;flex-
 <style>
 #lobby{justify-content:center}#lobby h2{font-size:28px}#lcode{font-size:84px;letter-spacing:.06em;color:var(--sky)}
 #seats{display:grid;gap:8px}#seats div{display:flex;justify-content:space-between;gap:10px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px}#seats span{color:var(--soft)}
+#net{font-size:14px;color:var(--soft);margin:0}
 </style>
 <main id="lobby" hidden>
   <h2>방 코드</h2><b class="n" id="lcode"></b>
-  <p style="margin:0">친구 둘에게 이 코드를 알려주세요. 셋 다 규칙을 확인하면 자동으로 시작돼요.</p>
+  <p style="margin:0">친구에게 초대 링크를 보내세요. 2명만 모여도 시작할 수 있고, 6명까지 들어올 수 있어요.</p>
+  <button id="linv">친구에게 초대 링크 보내기</button>
   <div id="seats"></div>
   <p class="msg" id="lmsg" role="status" hidden></p>
-  <button class="sky" id="lrule">규칙 보고 확인하기</button>
-  <button id="linv">친구에게 초대 링크 보내기</button>
-  <button class="deep" id="lout">나가기</button>
+  <button class="sky" id="lgo">시작하기</button>
+  <div class="row"><button class="deep" id="lrule">규칙 보기</button><button class="deep" id="lout">나가기</button></div>
+  <p id="net" role="status"></p>
 </main>
-
 
 <style>
 #game{max-width:920px;padding:8px 10px 10px;gap:8px}
 .top{display:flex;align-items:center;gap:8px}.top span{flex:1;font-weight:700}.top button{min-height:44px;padding:6px 12px;font-size:15px}
-#tbl{flex:1;display:grid;grid-template:"a b" auto "c c" 1fr "m m" auto/minmax(0,1fr) minmax(0,1fr);gap:8px;padding:10px;border:9px solid #21150f;border-radius:34px;background:radial-gradient(ellipse at 50% 42%,#1b3f53,#0d202e 55%,#070f17);box-shadow:inset 0 0 26px #000c,0 0 0 1px #3a271c}
-.p{display:flex;align-items:center;gap:8px;padding:7px;border-radius:16px;border:2px solid transparent;background:#04090f8c;position:relative}
+#tbl{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px;border:9px solid #21150f;border-radius:34px;background:radial-gradient(ellipse at 50% 42%,#1b3f53,#0d202e 55%,#070f17);box-shadow:inset 0 0 26px #000c,0 0 0 1px #3a271c}
+#opps{display:grid;gap:8px;grid-template-columns:repeat(var(--k),minmax(0,1fr))}
+.p{display:flex;align-items:center;gap:8px;padding:7px;border-radius:16px;border:2px solid transparent;background:#04090f8c}
 .p.on{border-color:var(--sky);box-shadow:0 0 16px #86c9ec55}.p.off .cd,.p.off svg{opacity:.35}
 .p .w{flex:1;line-height:1.3}.p svg{display:block;width:42px;height:42px;border-radius:50%;background:#24384b}
 .p strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p em{font-style:normal;font-weight:700;color:var(--sky);display:block;min-height:21px;white-space:nowrap;font-size:14px}
-#s1{grid-area:a}#s2{grid-area:b;flex-direction:row-reverse;text-align:right}#s2 svg{margin-left:auto}
-#s0{grid-area:m;justify-self:center;width:min(100%,330px)}#s0 .cd{--w:70px}#s0 .w{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:8px;align-items:center}#s0 .w svg{grid-row:1/4}
-#mid{grid-area:c;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:4px 18px}
+#me{align-self:center;width:min(100%,330px)}#me .cd{--w:70px}#me .w{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:8px;align-items:center}#me .w svg{grid-row:1/4}
+#mid{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:4px 18px}
 #deck{text-align:center;font-size:13px;color:var(--soft)}#deck .cd{--w:34px;margin:0 auto 2px;}#deck .bk{box-shadow:1px 1px 0 #c9c3b6,2px 2px 0 #6f6a60,3px 3px 0 #c9c3b6,4px 4px 0 #6f6a60}#left{position:relative;top:3px}
 #pile{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:92px;height:46px}#pile div{display:flex;flex-direction:column-reverse}#pile .chip{margin-top:-15px}
 .chip{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#f6f3ec 0 28%,transparent 30%),repeating-conic-gradient(#f6f3ec 0 20deg,var(--c,#b22a33) 20deg 60deg);box-shadow:0 2px 0 #0009,inset 0 0 0 1px #0006;flex:none}
@@ -104,15 +102,18 @@ main{max-width:560px;min-height:100%;margin:auto;padding:16px;display:flex;flex-
 #acts small{display:block;font-weight:400;font-size:13px}
 #rank{display:grid;gap:6px}#rank div{display:flex;justify-content:space-between;background:var(--deep);border-radius:12px;padding:10px 14px;font-weight:700}
 #rank div:first-child{background:var(--sky);color:var(--dark)}
-@media(min-width:680px){#tbl{grid-template:"a c b" auto "m m m" 1fr/minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);align-items:center;border-radius:60px;padding:14px}#s1 .cd,#s2 .cd{--w:76px}#s0 .cd{--w:84px}#acts.bet{grid-template-columns:3fr 2fr}}
-@media(max-width:679px){#game{gap:6px;padding:6px 8px}#tbl{border-width:6px;padding:6px;gap:4px;border-radius:28px}.p{padding:5px;gap:6px}.p .w{line-height:1.22}#s1 svg,#s2 svg{width:32px;height:32px}#s1 .cd,#s2 .cd{--w:60px}#s0 .cd{--w:58px}#acts{gap:6px}#acts button{min-height:46px;padding-block:5px}#mid{gap:2px 16px}}
+@media(min-width:680px){#tbl{border-radius:56px;padding:14px 18px}#acts.bet{grid-template-columns:3fr 2fr}}
+@media(max-width:679px){#game{gap:6px;padding:6px 8px}#tbl{border-width:6px;padding:6px;gap:4px;border-radius:28px}.p{padding:5px;gap:6px}.p .w{line-height:1.22}#opps{gap:4px}#opps svg{width:32px;height:32px}#opps .cd{--w:58px}#me .cd{--w:58px}#acts{gap:6px}#acts button{min-height:46px;padding-block:5px}#mid{gap:2px 16px}
+#opps.many{grid-template-columns:repeat(6,minmax(0,1fr))}#opps.many .p{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;gap:2px 5px;padding:4px}#opps.many .o4,#opps.many .o5{grid-column:span 3}
+#opps.many .cd{--w:42px;grid-row:1}#opps.many .w{display:contents}#opps.many svg{width:30px;height:30px;justify-self:center}#opps.many strong,#opps.many .w span,#opps.many em{grid-column:1/-1;font-size:14px;text-align:center;line-height:1.2;min-height:17px}
+#opps.four .p{grid-column:span 3}}
 </style>
 <main id="game" hidden>
   <div class="top"><span id="info"></span><button class="deep" id="grule">규칙</button><button class="deep" id="gout">나가기</button></div>
   <div id="tbl">
-    <div class="p" id="s1"></div><div class="p" id="s2"></div>
+    <div id="opps"></div>
     <div id="mid"><div id="deck"><div class="cd"><div><span class="bk"></span></div></div><span id="left"></span></div><div id="pile" aria-hidden="true"></div><div class="potn">판돈<b class="n" id="pot"></b></div><div id="say" role="status" aria-live="polite"></div></div>
-    <div class="p" id="s0"></div>
+    <div class="p" id="me"></div>
   </div>
   <div id="acts"></div>
 </main>
@@ -126,18 +127,18 @@ dialog footer{position:sticky;bottom:0;background:#111b28;padding:10px 20px 18px
 <dialog id="rules" aria-labelledby="rt"><div tabindex="-1" autofocus style="outline:0">
   <h2 id="rt">게임 규칙</h2>
   <ol>
+    <li><b>인원</b> 2명부터 6명까지 할 수 있어요.</li>
     <li><b>카드</b> ♠ ♦ ♥ ♣ 52장으로 한 장씩 받아요. 2가 가장 낮고 A가 가장 높아요. <b>내 카드는 나만 못 봐요.</b></li>
     <li><b>한 번 나온 카드는</b> 게임이 끝날 때까지 다시 안 나와요. 어떤 카드가 나왔는지 기억해 두면 유리해요.</li>
     <li><b>시작</b> 칩은 100개씩. 매 판 2개를 기본으로 내요.</li>
     <li><b>내 차례</b>에 하나를 골라요.<br>체크·콜: 앞사람 금액에 맞추기<br>삥: 2개 올리기<br>하프: 판돈의 절반 올리기<br>풀: 판돈만큼 올리기<br>다이: 이번 판 포기하기</li>
-    <li><b>승리</b> 남은 사람 중 숫자가 가장 높으면 판돈을 다 가져가요. 둘이 포기하면 남은 한 명이 이겨요.</li>
+    <li><b>승리</b> 남은 사람 중 숫자가 가장 높으면 판돈을 다 가져가요. 모두 포기하면 남은 한 명이 이겨요.</li>
     <li><b>같은 숫자면</b> 무늬와 상관없이 무승부라 판돈이 다음 판으로 넘어가요. 마지막 판이면 나눠 가져요.</li>
     <li><b>A를 들고 다이하면</b> 벌칙으로 칩 10개를 더 내요.</li>
     <li><b>베팅 한도</b> 칩이 가장 적은 사람이 따라올 수 있는 만큼만 올릴 수 있어요. 올릴 수 없으면 바로 공개해요.</li>
     <li><b>칩이 떨어지면</b> 한 번만 50개를 다시 받아요. 또 떨어지면 탈락이에요.</li>
-    <li><b>10판</b> 뒤 칩이 가장 많은 사람이 최종 승자예요.</li>
+    <li><b>10판</b> 뒤 칩이 가장 많은 사람이 최종 승자예요. 6명이면 카드가 모자라서 8판을 해요.</li>
   </ol>
-  <p id="spotrule" hidden><b>같은 자리 모드</b> 차례인 사람이 “콜”, “하프”처럼 말하면 셋 다 자기 폰에서 똑같이 눌러요. 화면 위 확인 번호가 셋이 같으면 잘 맞는 거예요. 상대 카드는 말하지 마세요!</p>
 </div><footer><button class="sky" id="rok">확인했어요</button></footer></dialog>
 
 <script>/* mqtt.js 5.10.1 (MIT) */
@@ -153,79 +154,78 @@ dialog footer{position:sticky;bottom:0;background:#111b28;padding:10px 20px 18px
 */
 
 </script>
+<script>/* nostr-tools 2.10.4 (Unlicense) */
+(()=>{var Je=Object.defineProperty;var Fe=(t,e)=>{for(var n in e)Je(t,n,{get:e[n],enumerable:!0})};function Ee(t){if(!Number.isSafeInteger(t)||t<0)throw new Error(`Wrong positive integer: ${t}`)}function Wt(t,...e){if(!(t instanceof Uint8Array))throw new Error("Expected Uint8Array");if(e.length>0&&!e.includes(t.length))throw new Error(`Expected Uint8Array of length ${e}, not of length=${t.length}`)}function Be(t){if(typeof t!="function"||typeof t.create!="function")throw new Error("Hash should be wrapped by utils.wrapConstructor");Ee(t.outputLen),Ee(t.blockLen)}function pt(t,e=!0){if(t.destroyed)throw new Error("Hash instance has been destroyed");if(e&&t.finished)throw new Error("Hash#digest() has already been called")}function ve(t,e){Wt(t);let n=e.outputLen;if(t.length<n)throw new Error(`digestInto() expects output buffer of length at least ${n}`)}var At=typeof globalThis=="object"&&"crypto"in globalThis?globalThis.crypto:void 0;var Ae=t=>t instanceof Uint8Array;var St=t=>new DataView(t.buffer,t.byteOffset,t.byteLength),K=(t,e)=>t<<32-e|t>>>e,tn=new Uint8Array(new Uint32Array([287454020]).buffer)[0]===68;if(!tn)throw new Error("Non little-endian hardware is not supported");function en(t){if(typeof t!="string")throw new Error(`utf8ToBytes expected string, got ${typeof t}`);return new Uint8Array(new TextEncoder().encode(t))}function yt(t){if(typeof t=="string"&&(t=en(t)),!Ae(t))throw new Error(`expected Uint8Array, got ${typeof t}`);return t}function Se(...t){let e=new Uint8Array(t.reduce((r,o)=>r+o.length,0)),n=0;return t.forEach(r=>{if(!Ae(r))throw new Error("Uint8Array expected");e.set(r,n),n+=r.length}),e}var bt=class{clone(){return this._cloneInto()}},sr={}.toString;function Ie(t){let e=r=>t().update(yt(r)).digest(),n=t();return e.outputLen=n.outputLen,e.blockLen=n.blockLen,e.create=()=>t(),e}function It(t=32){if(At&&typeof At.getRandomValues=="function")return At.getRandomValues(new Uint8Array(t));throw new Error("crypto.getRandomValues must be defined")}function nn(t,e,n,r){if(typeof t.setBigUint64=="function")return t.setBigUint64(e,n,r);let o=BigInt(32),i=BigInt(4294967295),f=Number(n>>o&i),s=Number(n&i),c=r?4:0,u=r?0:4;t.setUint32(e+c,f,r),t.setUint32(e+u,s,r)}var Ot=class extends bt{constructor(e,n,r,o){super(),this.blockLen=e,this.outputLen=n,this.padOffset=r,this.isLE=o,this.finished=!1,this.length=0,this.pos=0,this.destroyed=!1,this.buffer=new Uint8Array(e),this.view=St(this.buffer)}update(e){pt(this);let{view:n,buffer:r,blockLen:o}=this;e=yt(e);let i=e.length;for(let f=0;f<i;){let s=Math.min(o-this.pos,i-f);if(s===o){let c=St(e);for(;o<=i-f;f+=o)this.process(c,f);continue}r.set(e.subarray(f,f+s),this.pos),this.pos+=s,f+=s,this.pos===o&&(this.process(n,0),this.pos=0)}return this.length+=e.length,this.roundClean(),this}digestInto(e){pt(this),ve(e,this),this.finished=!0;let{buffer:n,view:r,blockLen:o,isLE:i}=this,{pos:f}=this;n[f++]=128,this.buffer.subarray(f).fill(0),this.padOffset>o-f&&(this.process(r,0),f=0);for(let a=f;a<o;a++)n[a]=0;nn(r,o-8,BigInt(this.length*8),i),this.process(r,0);let s=St(e),c=this.outputLen;if(c%4)throw new Error("_sha2: outputLen should be aligned to 32bit");let u=c/4,h=this.get();if(u>h.length)throw new Error("_sha2: outputLen bigger than state");for(let a=0;a<u;a++)s.setUint32(4*a,h[a],i)}digest(){let{buffer:e,outputLen:n}=this;this.digestInto(e);let r=e.slice(0,n);return this.destroy(),r}_cloneInto(e){e||(e=new this.constructor),e.set(...this.get());let{blockLen:n,buffer:r,length:o,finished:i,destroyed:f,pos:s}=this;return e.length=o,e.pos=s,e.finished=i,e.destroyed=f,o%n&&e.buffer.set(r),e}};var rn=(t,e,n)=>t&e^~t&n,on=(t,e,n)=>t&e^t&n^e&n,sn=new Uint32Array([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]),et=new Uint32Array([1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225]),nt=new Uint32Array(64),Mt=class extends Ot{constructor(){super(64,32,8,!1),this.A=et[0]|0,this.B=et[1]|0,this.C=et[2]|0,this.D=et[3]|0,this.E=et[4]|0,this.F=et[5]|0,this.G=et[6]|0,this.H=et[7]|0}get(){let{A:e,B:n,C:r,D:o,E:i,F:f,G:s,H:c}=this;return[e,n,r,o,i,f,s,c]}set(e,n,r,o,i,f,s,c){this.A=e|0,this.B=n|0,this.C=r|0,this.D=o|0,this.E=i|0,this.F=f|0,this.G=s|0,this.H=c|0}process(e,n){for(let a=0;a<16;a++,n+=4)nt[a]=e.getUint32(n,!1);for(let a=16;a<64;a++){let y=nt[a-15],E=nt[a-2],x=K(y,7)^K(y,18)^y>>>3,l=K(E,17)^K(E,19)^E>>>10;nt[a]=l+nt[a-7]+x+nt[a-16]|0}let{A:r,B:o,C:i,D:f,E:s,F:c,G:u,H:h}=this;for(let a=0;a<64;a++){let y=K(s,6)^K(s,11)^K(s,25),E=h+y+rn(s,c,u)+sn[a]+nt[a]|0,l=(K(r,2)^K(r,13)^K(r,22))+on(r,o,i)|0;h=u,u=c,c=s,s=f+E|0,f=i,i=o,o=r,r=E+l|0}r=r+this.A|0,o=o+this.B|0,i=i+this.C|0,f=f+this.D|0,s=s+this.E|0,c=c+this.F|0,u=u+this.G|0,h=h+this.H|0,this.set(r,o,i,f,s,c,u,h)}roundClean(){nt.fill(0)}destroy(){this.set(0,0,0,0,0,0,0,0),this.buffer.fill(0)}};var Lt=Ie(()=>new Mt);var Jt={};Fe(Jt,{bitGet:()=>hn,bitLen:()=>dn,bitMask:()=>mt,bitSet:()=>pn,bytesToHex:()=>ct,bytesToNumberBE:()=>C,bytesToNumberLE:()=>Nt,concatBytes:()=>Y,createHmacDrbg:()=>Qt,ensureBytes:()=>_,equalBytes:()=>un,hexToBytes:()=>ft,hexToNumber:()=>Xt,numberToBytesBE:()=>G,numberToBytesLE:()=>qt,numberToHexUnpadded:()=>Ue,numberToVarBytesBE:()=>an,utf8ToBytes:()=>ln,validateObject:()=>rt});var Le=BigInt(0),Ut=BigInt(1),cn=BigInt(2),Tt=t=>t instanceof Uint8Array,fn=Array.from({length:256},(t,e)=>e.toString(16).padStart(2,"0"));function ct(t){if(!Tt(t))throw new Error("Uint8Array expected");let e="";for(let n=0;n<t.length;n++)e+=fn[t[n]];return e}function Ue(t){let e=t.toString(16);return e.length&1?`0${e}`:e}function Xt(t){if(typeof t!="string")throw new Error("hex string expected, got "+typeof t);return BigInt(t===""?"0":`0x${t}`)}function ft(t){if(typeof t!="string")throw new Error("hex string expected, got "+typeof t);let e=t.length;if(e%2)throw new Error("padded hex string expected, got unpadded hex of length "+e);let n=new Uint8Array(e/2);for(let r=0;r<n.length;r++){let o=r*2,i=t.slice(o,o+2),f=Number.parseInt(i,16);if(Number.isNaN(f)||f<0)throw new Error("Invalid byte sequence");n[r]=f}return n}function C(t){return Xt(ct(t))}function Nt(t){if(!Tt(t))throw new Error("Uint8Array expected");return Xt(ct(Uint8Array.from(t).reverse()))}function G(t,e){return ft(t.toString(16).padStart(e*2,"0"))}function qt(t,e){return G(t,e).reverse()}function an(t){return ft(Ue(t))}function _(t,e,n){let r;if(typeof e=="string")try{r=ft(e)}catch(i){throw new Error(`${t} must be valid hex string, got "${e}". Cause: ${i}`)}else if(Tt(e))r=Uint8Array.from(e);else throw new Error(`${t} must be hex string or Uint8Array`);let o=r.length;if(typeof n=="number"&&o!==n)throw new Error(`${t} expected ${n} bytes, got ${o}`);return r}function Y(...t){let e=new Uint8Array(t.reduce((r,o)=>r+o.length,0)),n=0;return t.forEach(r=>{if(!Tt(r))throw new Error("Uint8Array expected");e.set(r,n),n+=r.length}),e}function un(t,e){if(t.length!==e.length)return!1;for(let n=0;n<t.length;n++)if(t[n]!==e[n])return!1;return!0}function ln(t){if(typeof t!="string")throw new Error(`utf8ToBytes expected string, got ${typeof t}`);return new Uint8Array(new TextEncoder().encode(t))}function dn(t){let e;for(e=0;t>Le;t>>=Ut,e+=1);return e}function hn(t,e){return t>>BigInt(e)&Ut}var pn=(t,e,n)=>t|(n?Ut:Le)<<BigInt(e),mt=t=>(cn<<BigInt(t-1))-Ut,Yt=t=>new Uint8Array(t),Oe=t=>Uint8Array.from(t);function Qt(t,e,n){if(typeof t!="number"||t<2)throw new Error("hashLen must be a number");if(typeof e!="number"||e<2)throw new Error("qByteLen must be a number");if(typeof n!="function")throw new Error("hmacFn must be a function");let r=Yt(t),o=Yt(t),i=0,f=()=>{r.fill(1),o.fill(0),i=0},s=(...a)=>n(o,r,...a),c=(a=Yt())=>{o=s(Oe([0]),a),r=s(),a.length!==0&&(o=s(Oe([1]),a),r=s())},u=()=>{if(i++>=1e3)throw new Error("drbg: tried 1000 values");let a=0,y=[];for(;a<e;){r=s();let E=r.slice();y.push(E),a+=r.length}return Y(...y)};return(a,y)=>{f(),c(a);let E;for(;!(E=y(u()));)c();return f(),E}}var bn={bigint:t=>typeof t=="bigint",function:t=>typeof t=="function",boolean:t=>typeof t=="boolean",string:t=>typeof t=="string",stringOrUint8Array:t=>typeof t=="string"||t instanceof Uint8Array,isSafeInteger:t=>Number.isSafeInteger(t),array:t=>Array.isArray(t),field:(t,e)=>e.Fp.isValid(t),hash:t=>typeof t=="function"&&Number.isSafeInteger(t.outputLen)};function rt(t,e,n={}){let r=(o,i,f)=>{let s=bn[i];if(typeof s!="function")throw new Error(`Invalid validator "${i}", expected function`);let c=t[o];if(!(f&&c===void 0)&&!s(c,t))throw new Error(`Invalid param ${String(o)}=${c} (${typeof c}), expected ${i}`)};for(let[o,i]of Object.entries(e))r(o,i,!1);for(let[o,i]of Object.entries(n))r(o,i,!0);return t}var k=BigInt(0),q=BigInt(1),at=BigInt(2),gn=BigInt(3),Ft=BigInt(4),Te=BigInt(5),Ne=BigInt(8),xn=BigInt(9),wn=BigInt(16);function H(t,e){let n=t%e;return n>=k?n:e+n}function yn(t,e,n){if(n<=k||e<k)throw new Error("Expected power/modulo > 0");if(n===q)return k;let r=q;for(;e>k;)e&q&&(r=r*t%n),t=t*t%n,e>>=q;return r}function D(t,e,n){let r=t;for(;e-- >k;)r*=r,r%=n;return r}function _t(t,e){if(t===k||e<=k)throw new Error(`invert: expected positive integers, got n=${t} mod=${e}`);let n=H(t,e),r=e,o=k,i=q,f=q,s=k;for(;n!==k;){let u=r/n,h=r%n,a=o-f*u,y=i-s*u;r=n,n=h,o=f,i=s,f=a,s=y}if(r!==q)throw new Error("invert: does not exist");return H(o,e)}function mn(t){let e=(t-q)/at,n,r,o;for(n=t-q,r=0;n%at===k;n/=at,r++);for(o=at;o<t&&yn(o,e,t)!==t-q;o++);if(r===1){let f=(t+q)/Ft;return function(c,u){let h=c.pow(u,f);if(!c.eql(c.sqr(h),u))throw new Error("Cannot find square root");return h}}let i=(n+q)/at;return function(s,c){if(s.pow(c,e)===s.neg(s.ONE))throw new Error("Cannot find square root");let u=r,h=s.pow(s.mul(s.ONE,o),n),a=s.pow(c,i),y=s.pow(c,n);for(;!s.eql(y,s.ONE);){if(s.eql(y,s.ZERO))return s.ZERO;let E=1;for(let l=s.sqr(y);E<u&&!s.eql(l,s.ONE);E++)l=s.sqr(l);let x=s.pow(h,q<<BigInt(u-E-1));h=s.sqr(x),a=s.mul(a,x),y=s.mul(y,h),u=E}return a}}function En(t){if(t%Ft===gn){let e=(t+q)/Ft;return function(r,o){let i=r.pow(o,e);if(!r.eql(r.sqr(i),o))throw new Error("Cannot find square root");return i}}if(t%Ne===Te){let e=(t-Te)/Ne;return function(r,o){let i=r.mul(o,at),f=r.pow(i,e),s=r.mul(o,f),c=r.mul(r.mul(s,at),f),u=r.mul(s,r.sub(c,r.ONE));if(!r.eql(r.sqr(u),o))throw new Error("Cannot find square root");return u}}return t%wn,mn(t)}var Bn=["create","isValid","is0","neg","inv","sqrt","sqr","eql","add","sub","mul","pow","div","addN","subN","mulN","sqrN"];function te(t){let e={ORDER:"bigint",MASK:"bigint",BYTES:"isSafeInteger",BITS:"isSafeInteger"},n=Bn.reduce((r,o)=>(r[o]="function",r),e);return rt(t,n)}function vn(t,e,n){if(n<k)throw new Error("Expected power > 0");if(n===k)return t.ONE;if(n===q)return e;let r=t.ONE,o=e;for(;n>k;)n&q&&(r=t.mul(r,o)),o=t.sqr(o),n>>=q;return r}function An(t,e){let n=new Array(e.length),r=e.reduce((i,f,s)=>t.is0(f)?i:(n[s]=i,t.mul(i,f)),t.ONE),o=t.inv(r);return e.reduceRight((i,f,s)=>t.is0(f)?i:(n[s]=t.mul(i,n[s]),t.mul(i,f)),o),n}function ee(t,e){let n=e!==void 0?e:t.toString(2).length,r=Math.ceil(n/8);return{nBitLength:n,nByteLength:r}}function qe(t,e,n=!1,r={}){if(t<=k)throw new Error(`Expected Field ORDER > 0, got ${t}`);let{nBitLength:o,nByteLength:i}=ee(t,e);if(i>2048)throw new Error("Field lengths over 2048 bytes are not supported");let f=En(t),s=Object.freeze({ORDER:t,BITS:o,BYTES:i,MASK:mt(o),ZERO:k,ONE:q,create:c=>H(c,t),isValid:c=>{if(typeof c!="bigint")throw new Error(`Invalid field element: expected bigint, got ${typeof c}`);return k<=c&&c<t},is0:c=>c===k,isOdd:c=>(c&q)===q,neg:c=>H(-c,t),eql:(c,u)=>c===u,sqr:c=>H(c*c,t),add:(c,u)=>H(c+u,t),sub:(c,u)=>H(c-u,t),mul:(c,u)=>H(c*u,t),pow:(c,u)=>vn(s,c,u),div:(c,u)=>H(c*_t(u,t),t),sqrN:c=>c*c,addN:(c,u)=>c+u,subN:(c,u)=>c-u,mulN:(c,u)=>c*u,inv:c=>_t(c,t),sqrt:r.sqrt||(c=>f(s,c)),invertBatch:c=>An(s,c),cmov:(c,u,h)=>h?u:c,toBytes:c=>n?qt(c,i):G(c,i),fromBytes:c=>{if(c.length!==i)throw new Error(`Fp.fromBytes: expected ${i}, got ${c.length}`);return n?Nt(c):C(c)}});return Object.freeze(s)}function _e(t){if(typeof t!="bigint")throw new Error("field order must be bigint");let e=t.toString(2).length;return Math.ceil(e/8)}function ne(t){let e=_e(t);return e+Math.ceil(e/2)}function He(t,e,n=!1){let r=t.length,o=_e(e),i=ne(e);if(r<16||r<i||r>1024)throw new Error(`expected ${i}-1024 bytes of input, got ${r}`);let f=n?C(t):Nt(t),s=H(f,e-q)+q;return n?qt(s,o):G(s,o)}var In=BigInt(0),re=BigInt(1);function ke(t,e){let n=(o,i)=>{let f=i.negate();return o?f:i},r=o=>{let i=Math.ceil(e/o)+1,f=2**(o-1);return{windows:i,windowSize:f}};return{constTimeNegate:n,unsafeLadder(o,i){let f=t.ZERO,s=o;for(;i>In;)i&re&&(f=f.add(s)),s=s.double(),i>>=re;return f},precomputeWindow(o,i){let{windows:f,windowSize:s}=r(i),c=[],u=o,h=u;for(let a=0;a<f;a++){h=u,c.push(h);for(let y=1;y<s;y++)h=h.add(u),c.push(h);u=h.double()}return c},wNAF(o,i,f){let{windows:s,windowSize:c}=r(o),u=t.ZERO,h=t.BASE,a=BigInt(2**o-1),y=2**o,E=BigInt(o);for(let x=0;x<s;x++){let l=x*c,p=Number(f&a);f>>=E,p>c&&(p-=y,f+=re);let b=l,m=l+Math.abs(p)-1,v=x%2!==0,O=p<0;p===0?h=h.add(n(v,i[b])):u=u.add(n(O,i[m]))}return{p:u,f:h}},wNAFCached(o,i,f,s){let c=o._WINDOW_SIZE||1,u=i.get(o);return u||(u=this.precomputeWindow(o,c),c!==1&&i.set(o,s(u))),this.wNAF(c,u,f)}}}function oe(t){return te(t.Fp),rt(t,{n:"bigint",h:"bigint",Gx:"field",Gy:"field"},{nBitLength:"isSafeInteger",nByteLength:"isSafeInteger"}),Object.freeze({...ee(t.n,t.nBitLength),...t,p:t.Fp.ORDER})}function On(t){let e=oe(t);rt(e,{a:"field",b:"field"},{allowedPrivateKeyLengths:"array",wrapPrivateKey:"boolean",isTorsionFree:"function",clearCofactor:"function",allowInfinityPoint:"boolean",fromBytes:"function",toBytes:"function"});let{endo:n,Fp:r,a:o}=e;if(n){if(!r.eql(o,r.ZERO))throw new Error("Endomorphism can only be defined for Koblitz curves that have a=0");if(typeof n!="object"||typeof n.beta!="bigint"||typeof n.splitScalar!="function")throw new Error("Expected endomorphism with beta: bigint and splitScalar: function")}return Object.freeze({...e})}var{bytesToNumberBE:Ln,hexToBytes:Un}=Jt,ut={Err:class extends Error{constructor(e=""){super(e)}},_parseInt(t){let{Err:e}=ut;if(t.length<2||t[0]!==2)throw new e("Invalid signature integer tag");let n=t[1],r=t.subarray(2,n+2);if(!n||r.length!==n)throw new e("Invalid signature integer: wrong length");if(r[0]&128)throw new e("Invalid signature integer: negative");if(r[0]===0&&!(r[1]&128))throw new e("Invalid signature integer: unnecessary leading zero");return{d:Ln(r),l:t.subarray(n+2)}},toSig(t){let{Err:e}=ut,n=typeof t=="string"?Un(t):t;if(!(n instanceof Uint8Array))throw new Error("ui8a expected");let r=n.length;if(r<2||n[0]!=48)throw new e("Invalid signature tag");if(n[1]!==r-2)throw new e("Invalid signature: incorrect length");let{d:o,l:i}=ut._parseInt(n.subarray(2)),{d:f,l:s}=ut._parseInt(i);if(s.length)throw new e("Invalid signature: left bytes after parsing");return{r:o,s:f}},hexFromSig(t){let e=u=>Number.parseInt(u[0],16)&8?"00"+u:u,n=u=>{let h=u.toString(16);return h.length&1?`0${h}`:h},r=e(n(t.s)),o=e(n(t.r)),i=r.length/2,f=o.length/2,s=n(i),c=n(f);return`30${n(f+i+4)}02${c}${o}02${s}${r}`}},X=BigInt(0),z=BigInt(1),mr=BigInt(2),Re=BigInt(3),Er=BigInt(4);function Tn(t){let e=On(t),{Fp:n}=e,r=e.toBytes||((x,l,p)=>{let b=l.toAffine();return Y(Uint8Array.from([4]),n.toBytes(b.x),n.toBytes(b.y))}),o=e.fromBytes||(x=>{let l=x.subarray(1),p=n.fromBytes(l.subarray(0,n.BYTES)),b=n.fromBytes(l.subarray(n.BYTES,2*n.BYTES));return{x:p,y:b}});function i(x){let{a:l,b:p}=e,b=n.sqr(x),m=n.mul(b,x);return n.add(n.add(m,n.mul(x,l)),p)}if(!n.eql(n.sqr(e.Gy),i(e.Gx)))throw new Error("bad generator point: equation left != right");function f(x){return typeof x=="bigint"&&X<x&&x<e.n}function s(x){if(!f(x))throw new Error("Expected valid bigint: 0 < bigint < curve.n")}function c(x){let{allowedPrivateKeyLengths:l,nByteLength:p,wrapPrivateKey:b,n:m}=e;if(l&&typeof x!="bigint"){if(x instanceof Uint8Array&&(x=ct(x)),typeof x!="string"||!l.includes(x.length))throw new Error("Invalid key");x=x.padStart(p*2,"0")}let v;try{v=typeof x=="bigint"?x:C(_("private key",x,p))}catch{throw new Error(`private key must be ${p} bytes, hex or bigint, not ${typeof x}`)}return b&&(v=H(v,m)),s(v),v}let u=new Map;function h(x){if(!(x instanceof a))throw new Error("ProjectivePoint expected")}class a{constructor(l,p,b){if(this.px=l,this.py=p,this.pz=b,l==null||!n.isValid(l))throw new Error("x required");if(p==null||!n.isValid(p))throw new Error("y required");if(b==null||!n.isValid(b))throw new Error("z required")}static fromAffine(l){let{x:p,y:b}=l||{};if(!l||!n.isValid(p)||!n.isValid(b))throw new Error("invalid affine point");if(l instanceof a)throw new Error("projective point not allowed");let m=v=>n.eql(v,n.ZERO);return m(p)&&m(b)?a.ZERO:new a(p,b,n.ONE)}get x(){return this.toAffine().x}get y(){return this.toAffine().y}static normalizeZ(l){let p=n.invertBatch(l.map(b=>b.pz));return l.map((b,m)=>b.toAffine(p[m])).map(a.fromAffine)}static fromHex(l){let p=a.fromAffine(o(_("pointHex",l)));return p.assertValidity(),p}static fromPrivateKey(l){return a.BASE.multiply(c(l))}_setWindowSize(l){this._WINDOW_SIZE=l,u.delete(this)}assertValidity(){if(this.is0()){if(e.allowInfinityPoint&&!n.is0(this.py))return;throw new Error("bad point: ZERO")}let{x:l,y:p}=this.toAffine();if(!n.isValid(l)||!n.isValid(p))throw new Error("bad point: x or y not FE");let b=n.sqr(p),m=i(l);if(!n.eql(b,m))throw new Error("bad point: equation left != right");if(!this.isTorsionFree())throw new Error("bad point: not in prime-order subgroup")}hasEvenY(){let{y:l}=this.toAffine();if(n.isOdd)return!n.isOdd(l);throw new Error("Field doesn't support isOdd")}equals(l){h(l);let{px:p,py:b,pz:m}=this,{px:v,py:O,pz:I}=l,w=n.eql(n.mul(p,I),n.mul(v,m)),B=n.eql(n.mul(b,I),n.mul(O,m));return w&&B}negate(){return new a(this.px,n.neg(this.py),this.pz)}double(){let{a:l,b:p}=e,b=n.mul(p,Re),{px:m,py:v,pz:O}=this,I=n.ZERO,w=n.ZERO,B=n.ZERO,S=n.mul(m,m),P=n.mul(v,v),N=n.mul(O,O),L=n.mul(m,v);return L=n.add(L,L),B=n.mul(m,O),B=n.add(B,B),I=n.mul(l,B),w=n.mul(b,N),w=n.add(I,w),I=n.sub(P,w),w=n.add(P,w),w=n.mul(I,w),I=n.mul(L,I),B=n.mul(b,B),N=n.mul(l,N),L=n.sub(S,N),L=n.mul(l,L),L=n.add(L,B),B=n.add(S,S),S=n.add(B,S),S=n.add(S,N),S=n.mul(S,L),w=n.add(w,S),N=n.mul(v,O),N=n.add(N,N),S=n.mul(N,L),I=n.sub(I,S),B=n.mul(N,P),B=n.add(B,B),B=n.add(B,B),new a(I,w,B)}add(l){h(l);let{px:p,py:b,pz:m}=this,{px:v,py:O,pz:I}=l,w=n.ZERO,B=n.ZERO,S=n.ZERO,P=e.a,N=n.mul(e.b,Re),L=n.mul(p,v),$=n.mul(b,O),V=n.mul(m,I),Q=n.add(p,b),d=n.add(v,O);Q=n.mul(Q,d),d=n.add(L,$),Q=n.sub(Q,d),d=n.add(p,m);let g=n.add(v,I);return d=n.mul(d,g),g=n.add(L,V),d=n.sub(d,g),g=n.add(b,m),w=n.add(O,I),g=n.mul(g,w),w=n.add($,V),g=n.sub(g,w),S=n.mul(P,d),w=n.mul(N,V),S=n.add(w,S),w=n.sub($,S),S=n.add($,S),B=n.mul(w,S),$=n.add(L,L),$=n.add($,L),V=n.mul(P,V),d=n.mul(N,d),$=n.add($,V),V=n.sub(L,V),V=n.mul(P,V),d=n.add(d,V),L=n.mul($,d),B=n.add(B,L),L=n.mul(g,d),w=n.mul(Q,w),w=n.sub(w,L),L=n.mul(Q,$),S=n.mul(g,S),S=n.add(S,L),new a(w,B,S)}subtract(l){return this.add(l.negate())}is0(){return this.equals(a.ZERO)}wNAF(l){return E.wNAFCached(this,u,l,p=>{let b=n.invertBatch(p.map(m=>m.pz));return p.map((m,v)=>m.toAffine(b[v])).map(a.fromAffine)})}multiplyUnsafe(l){let p=a.ZERO;if(l===X)return p;if(s(l),l===z)return this;let{endo:b}=e;if(!b)return E.unsafeLadder(this,l);let{k1neg:m,k1:v,k2neg:O,k2:I}=b.splitScalar(l),w=p,B=p,S=this;for(;v>X||I>X;)v&z&&(w=w.add(S)),I&z&&(B=B.add(S)),S=S.double(),v>>=z,I>>=z;return m&&(w=w.negate()),O&&(B=B.negate()),B=new a(n.mul(B.px,b.beta),B.py,B.pz),w.add(B)}multiply(l){s(l);let p=l,b,m,{endo:v}=e;if(v){let{k1neg:O,k1:I,k2neg:w,k2:B}=v.splitScalar(p),{p:S,f:P}=this.wNAF(I),{p:N,f:L}=this.wNAF(B);S=E.constTimeNegate(O,S),N=E.constTimeNegate(w,N),N=new a(n.mul(N.px,v.beta),N.py,N.pz),b=S.add(N),m=P.add(L)}else{let{p:O,f:I}=this.wNAF(p);b=O,m=I}return a.normalizeZ([b,m])[0]}multiplyAndAddUnsafe(l,p,b){let m=a.BASE,v=(I,w)=>w===X||w===z||!I.equals(m)?I.multiplyUnsafe(w):I.multiply(w),O=v(this,p).add(v(l,b));return O.is0()?void 0:O}toAffine(l){let{px:p,py:b,pz:m}=this,v=this.is0();l==null&&(l=v?n.ONE:n.inv(m));let O=n.mul(p,l),I=n.mul(b,l),w=n.mul(m,l);if(v)return{x:n.ZERO,y:n.ZERO};if(!n.eql(w,n.ONE))throw new Error("invZ was invalid");return{x:O,y:I}}isTorsionFree(){let{h:l,isTorsionFree:p}=e;if(l===z)return!0;if(p)return p(a,this);throw new Error("isTorsionFree() has not been declared for the elliptic curve")}clearCofactor(){let{h:l,clearCofactor:p}=e;return l===z?this:p?p(a,this):this.multiplyUnsafe(e.h)}toRawBytes(l=!0){return this.assertValidity(),r(a,this,l)}toHex(l=!0){return ct(this.toRawBytes(l))}}a.BASE=new a(e.Gx,e.Gy,n.ONE),a.ZERO=new a(n.ZERO,n.ONE,n.ZERO);let y=e.nBitLength,E=ke(a,e.endo?Math.ceil(y/2):y);return{CURVE:e,ProjectivePoint:a,normPrivateKeyToScalar:c,weierstrassEquation:i,isWithinCurveOrder:f}}function Nn(t){let e=oe(t);return rt(e,{hash:"hash",hmac:"function",randomBytes:"function"},{bits2int:"function",bits2int_modN:"function",lowS:"boolean"}),Object.freeze({lowS:!0,...e})}function Ce(t){let e=Nn(t),{Fp:n,n:r}=e,o=n.BYTES+1,i=2*n.BYTES+1;function f(d){return X<d&&d<n.ORDER}function s(d){return H(d,r)}function c(d){return _t(d,r)}let{ProjectivePoint:u,normPrivateKeyToScalar:h,weierstrassEquation:a,isWithinCurveOrder:y}=Tn({...e,toBytes(d,g,A){let T=g.toAffine(),U=n.toBytes(T.x),R=Y;return A?R(Uint8Array.from([g.hasEvenY()?2:3]),U):R(Uint8Array.from([4]),U,n.toBytes(T.y))},fromBytes(d){let g=d.length,A=d[0],T=d.subarray(1);if(g===o&&(A===2||A===3)){let U=C(T);if(!f(U))throw new Error("Point is not on curve");let R=a(U),j=n.sqrt(R),Z=(j&z)===z;return(A&1)===1!==Z&&(j=n.neg(j)),{x:U,y:j}}else if(g===i&&A===4){let U=n.fromBytes(T.subarray(0,n.BYTES)),R=n.fromBytes(T.subarray(n.BYTES,2*n.BYTES));return{x:U,y:R}}else throw new Error(`Point of length ${g} was invalid. Expected ${o} compressed bytes or ${i} uncompressed bytes`)}}),E=d=>ct(G(d,e.nByteLength));function x(d){let g=r>>z;return d>g}function l(d){return x(d)?s(-d):d}let p=(d,g,A)=>C(d.slice(g,A));class b{constructor(g,A,T){this.r=g,this.s=A,this.recovery=T,this.assertValidity()}static fromCompact(g){let A=e.nByteLength;return g=_("compactSignature",g,A*2),new b(p(g,0,A),p(g,A,2*A))}static fromDER(g){let{r:A,s:T}=ut.toSig(_("DER",g));return new b(A,T)}assertValidity(){if(!y(this.r))throw new Error("r must be 0 < r < CURVE.n");if(!y(this.s))throw new Error("s must be 0 < s < CURVE.n")}addRecoveryBit(g){return new b(this.r,this.s,g)}recoverPublicKey(g){let{r:A,s:T,recovery:U}=this,R=B(_("msgHash",g));if(U==null||![0,1,2,3].includes(U))throw new Error("recovery id invalid");let j=U===2||U===3?A+e.n:A;if(j>=n.ORDER)throw new Error("recovery id 2 or 3 invalid");let Z=U&1?"03":"02",J=u.fromHex(Z+E(j)),F=c(j),lt=s(-R*F),wt=s(T*F),tt=u.BASE.multiplyAndAddUnsafe(J,lt,wt);if(!tt)throw new Error("point at infinify");return tt.assertValidity(),tt}hasHighS(){return x(this.s)}normalizeS(){return this.hasHighS()?new b(this.r,s(-this.s),this.recovery):this}toDERRawBytes(){return ft(this.toDERHex())}toDERHex(){return ut.hexFromSig({r:this.r,s:this.s})}toCompactRawBytes(){return ft(this.toCompactHex())}toCompactHex(){return E(this.r)+E(this.s)}}let m={isValidPrivateKey(d){try{return h(d),!0}catch{return!1}},normPrivateKeyToScalar:h,randomPrivateKey:()=>{let d=ne(e.n);return He(e.randomBytes(d),e.n)},precompute(d=8,g=u.BASE){return g._setWindowSize(d),g.multiply(BigInt(3)),g}};function v(d,g=!0){return u.fromPrivateKey(d).toRawBytes(g)}function O(d){let g=d instanceof Uint8Array,A=typeof d=="string",T=(g||A)&&d.length;return g?T===o||T===i:A?T===2*o||T===2*i:d instanceof u}function I(d,g,A=!0){if(O(d))throw new Error("first arg must be private key");if(!O(g))throw new Error("second arg must be public key");return u.fromHex(g).multiply(h(d)).toRawBytes(A)}let w=e.bits2int||function(d){let g=C(d),A=d.length*8-e.nBitLength;return A>0?g>>BigInt(A):g},B=e.bits2int_modN||function(d){return s(w(d))},S=mt(e.nBitLength);function P(d){if(typeof d!="bigint")throw new Error("bigint expected");if(!(X<=d&&d<S))throw new Error(`bigint expected < 2^${e.nBitLength}`);return G(d,e.nByteLength)}function N(d,g,A=L){if(["recovered","canonical"].some(it=>it in A))throw new Error("sign() legacy options not supported");let{hash:T,randomBytes:U}=e,{lowS:R,prehash:j,extraEntropy:Z}=A;R==null&&(R=!0),d=_("msgHash",d),j&&(d=_("prehashed msgHash",T(d)));let J=B(d),F=h(g),lt=[P(F),P(J)];if(Z!=null){let it=Z===!0?U(n.BYTES):Z;lt.push(_("extraEntropy",it))}let wt=Y(...lt),tt=J;function Gt(it){let dt=w(it);if(!y(dt))return;let we=c(dt),M=u.BASE.multiply(dt).toAffine(),ht=s(M.x);if(ht===X)return;let vt=s(we*s(tt+ht*F));if(vt===X)return;let ye=(M.x===ht?0:2)|Number(M.y&z),me=vt;return R&&x(vt)&&(me=l(vt),ye^=1),new b(ht,me,ye)}return{seed:wt,k2sig:Gt}}let L={lowS:e.lowS,prehash:!1},$={lowS:e.lowS,prehash:!1};function V(d,g,A=L){let{seed:T,k2sig:U}=N(d,g,A),R=e;return Qt(R.hash.outputLen,R.nByteLength,R.hmac)(T,U)}u.BASE._setWindowSize(8);function Q(d,g,A,T=$){let U=d;if(g=_("msgHash",g),A=_("publicKey",A),"strict"in T)throw new Error("options.strict was renamed to lowS");let{lowS:R,prehash:j}=T,Z,J;try{if(typeof U=="string"||U instanceof Uint8Array)try{Z=b.fromDER(U)}catch(M){if(!(M instanceof ut.Err))throw M;Z=b.fromCompact(U)}else if(typeof U=="object"&&typeof U.r=="bigint"&&typeof U.s=="bigint"){let{r:M,s:ht}=U;Z=new b(M,ht)}else throw new Error("PARSE");J=u.fromHex(A)}catch(M){if(M.message==="PARSE")throw new Error("signature must be Signature instance, Uint8Array or hex string");return!1}if(R&&Z.hasHighS())return!1;j&&(g=e.hash(g));let{r:F,s:lt}=Z,wt=B(g),tt=c(lt),Gt=s(wt*tt),it=s(F*tt),dt=u.BASE.multiplyAndAddUnsafe(J,Gt,it)?.toAffine();return dt?s(dt.x)===F:!1}return{CURVE:e,getPublicKey:v,getSharedSecret:I,sign:V,verify:Q,ProjectivePoint:u,Signature:b,utils:m}}var Ht=class extends bt{constructor(e,n){super(),this.finished=!1,this.destroyed=!1,Be(e);let r=yt(n);if(this.iHash=e.create(),typeof this.iHash.update!="function")throw new Error("Expected instance of class which extends utils.Hash");this.blockLen=this.iHash.blockLen,this.outputLen=this.iHash.outputLen;let o=this.blockLen,i=new Uint8Array(o);i.set(r.length>o?e.create().update(r).digest():r);for(let f=0;f<i.length;f++)i[f]^=54;this.iHash.update(i),this.oHash=e.create();for(let f=0;f<i.length;f++)i[f]^=106;this.oHash.update(i),i.fill(0)}update(e){return pt(this),this.iHash.update(e),this}digestInto(e){pt(this),Wt(e,this.outputLen),this.finished=!0,this.iHash.digestInto(e),this.oHash.update(e),this.oHash.digestInto(e),this.destroy()}digest(){let e=new Uint8Array(this.oHash.outputLen);return this.digestInto(e),e}_cloneInto(e){e||(e=Object.create(Object.getPrototypeOf(this),{}));let{oHash:n,iHash:r,finished:o,destroyed:i,blockLen:f,outputLen:s}=this;return e=e,e.finished=o,e.destroyed=i,e.blockLen=f,e.outputLen=s,e.oHash=n._cloneInto(e.oHash),e.iHash=r._cloneInto(e.iHash),e}destroy(){this.destroyed=!0,this.oHash.destroy(),this.iHash.destroy()}},se=(t,e,n)=>new Ht(t,e).update(n).digest();se.create=(t,e)=>new Ht(t,e);function qn(t){return{hash:t,hmac:(e,...n)=>se(t,e,Se(...n)),randomBytes:It}}function $e(t,e){let n=r=>Ce({...t,...qn(r)});return Object.freeze({...n(e),create:n})}var $t=BigInt("0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f"),kt=BigInt("0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141"),Ze=BigInt(1),Rt=BigInt(2),Ve=(t,e)=>(t+e/Rt)/e;function De(t){let e=$t,n=BigInt(3),r=BigInt(6),o=BigInt(11),i=BigInt(22),f=BigInt(23),s=BigInt(44),c=BigInt(88),u=t*t*t%e,h=u*u*t%e,a=D(h,n,e)*h%e,y=D(a,n,e)*h%e,E=D(y,Rt,e)*u%e,x=D(E,o,e)*E%e,l=D(x,i,e)*x%e,p=D(l,s,e)*l%e,b=D(p,c,e)*p%e,m=D(b,s,e)*l%e,v=D(m,n,e)*h%e,O=D(v,f,e)*x%e,I=D(O,r,e)*u%e,w=D(I,Rt,e);if(!ce.eql(ce.sqr(w),t))throw new Error("Cannot find square root");return w}var ce=qe($t,void 0,void 0,{sqrt:De}),ue=$e({a:BigInt(0),b:BigInt(7),Fp:ce,n:kt,Gx:BigInt("55066263022277343669578718895168534326250603453777594175500187360389116729240"),Gy:BigInt("32670510020758816978083085130507043184471273380659243275938904335757337482424"),h:BigInt(1),lowS:!0,endo:{beta:BigInt("0x7ae96a2b657c07106e64479eac3434e99cf0497512f58995c1396c28719501ee"),splitScalar:t=>{let e=kt,n=BigInt("0x3086d221a7d46bcde86c90e49284eb15"),r=-Ze*BigInt("0xe4437ed6010e88286f547fa90abfe4c3"),o=BigInt("0x114ca50f7a8e2f3f657c1108d9d44cfd8"),i=n,f=BigInt("0x100000000000000000000000000000000"),s=Ve(i*t,e),c=Ve(-r*t,e),u=H(t-s*n-c*o,e),h=H(-s*r-c*i,e),a=u>f,y=h>f;if(a&&(u=e-u),y&&(h=e-h),u>f||h>f)throw new Error("splitScalar: Endomorphism failed, k="+t);return{k1neg:a,k1:u,k2neg:y,k2:h}}}},Lt),Vt=BigInt(0),Pe=t=>typeof t=="bigint"&&Vt<t&&t<$t,_n=t=>typeof t=="bigint"&&Vt<t&&t<kt,je={};function Ct(t,...e){let n=je[t];if(n===void 0){let r=Lt(Uint8Array.from(t,o=>o.charCodeAt(0)));n=Y(r,r),je[t]=n}return Lt(Y(n,...e))}var le=t=>t.toRawBytes(!0).slice(1),fe=t=>G(t,32),ie=t=>H(t,$t),Et=t=>H(t,kt),de=ue.ProjectivePoint,Hn=(t,e,n)=>de.BASE.multiplyAndAddUnsafe(t,e,n);function ae(t){let e=ue.utils.normPrivateKeyToScalar(t),n=de.fromPrivateKey(e);return{scalar:n.hasEvenY()?e:Et(-e),bytes:le(n)}}function ze(t){if(!Pe(t))throw new Error("bad x: need 0 < x < p");let e=ie(t*t),n=ie(e*t+BigInt(7)),r=De(n);r%Rt!==Vt&&(r=ie(-r));let o=new de(t,r,Ze);return o.assertValidity(),o}function Ke(...t){return Et(C(Ct("BIP0340/challenge",...t)))}function kn(t){return ae(t).bytes}function Rn(t,e,n=It(32)){let r=_("message",t),{bytes:o,scalar:i}=ae(e),f=_("auxRand",n,32),s=fe(i^C(Ct("BIP0340/aux",f))),c=Ct("BIP0340/nonce",s,o,r),u=Et(C(c));if(u===Vt)throw new Error("sign failed: k is zero");let{bytes:h,scalar:a}=ae(u),y=Ke(h,o,r),E=new Uint8Array(64);if(E.set(h,0),E.set(fe(Et(a+y*i)),32),!Ge(E,r,o))throw new Error("sign: Invalid signature produced");return E}function Ge(t,e,n){let r=_("signature",t,64),o=_("message",e),i=_("publicKey",n,32);try{let f=ze(C(i)),s=C(r.subarray(0,32));if(!Pe(s))return!1;let c=C(r.subarray(32,64));if(!_n(c))return!1;let u=Ke(fe(s),le(f),o),h=Hn(f,c,Et(-u));return!(!h||!h.hasEvenY()||h.toAffine().x!==s)}catch{return!1}}var gt={getPublicKey:kn,sign:Rn,verify:Ge,utils:{randomPrivateKey:ue.utils.randomPrivateKey,lift_x:ze,pointToBytes:le,numberToBytesBE:G,bytesToNumberBE:C,taggedHash:Ct,mod:H}};var Cn=typeof globalThis=="object"&&"crypto"in globalThis?globalThis.crypto:void 0;var We=t=>t instanceof Uint8Array;var Zt=t=>new DataView(t.buffer,t.byteOffset,t.byteLength),W=(t,e)=>t<<32-e|t>>>e,$n=new Uint8Array(new Uint32Array([287454020]).buffer)[0]===68;if(!$n)throw new Error("Non little-endian hardware is not supported");var Vn=Array.from({length:256},(t,e)=>e.toString(16).padStart(2,"0"));function Bt(t){if(!We(t))throw new Error("Uint8Array expected");let e="";for(let n=0;n<t.length;n++)e+=Vn[t[n]];return e}function jn(t){if(typeof t!="string")throw new Error(`utf8ToBytes expected string, got ${typeof t}`);return new Uint8Array(new TextEncoder().encode(t))}function he(t){if(typeof t=="string"&&(t=jn(t)),!We(t))throw new Error(`expected Uint8Array, got ${typeof t}`);return t}var jt=class{clone(){return this._cloneInto()}};function pe(t){let e=r=>t().update(he(r)).digest(),n=t();return e.outputLen=n.outputLen,e.blockLen=n.blockLen,e.create=()=>t(),e}function be(t){if(!Number.isSafeInteger(t)||t<0)throw new Error(`Wrong positive integer: ${t}`)}function Zn(t){if(typeof t!="boolean")throw new Error(`Expected boolean, not ${t}`)}function Me(t,...e){if(!(t instanceof Uint8Array))throw new Error("Expected Uint8Array");if(e.length>0&&!e.includes(t.length))throw new Error(`Expected Uint8Array of length ${e}, not of length=${t.length}`)}function Dn(t){if(typeof t!="function"||typeof t.create!="function")throw new Error("Hash should be wrapped by utils.wrapConstructor");be(t.outputLen),be(t.blockLen)}function Pn(t,e=!0){if(t.destroyed)throw new Error("Hash instance has been destroyed");if(e&&t.finished)throw new Error("Hash#digest() has already been called")}function zn(t,e){Me(t);let n=e.outputLen;if(t.length<n)throw new Error(`digestInto() expects output buffer of length at least ${n}`)}var Kn={number:be,bool:Zn,bytes:Me,hash:Dn,exists:Pn,output:zn},Dt=Kn;function Gn(t,e,n,r){if(typeof t.setBigUint64=="function")return t.setBigUint64(e,n,r);let o=BigInt(32),i=BigInt(4294967295),f=Number(n>>o&i),s=Number(n&i),c=r?4:0,u=r?0:4;t.setUint32(e+c,f,r),t.setUint32(e+u,s,r)}var Pt=class extends jt{constructor(e,n,r,o){super(),this.blockLen=e,this.outputLen=n,this.padOffset=r,this.isLE=o,this.finished=!1,this.length=0,this.pos=0,this.destroyed=!1,this.buffer=new Uint8Array(e),this.view=Zt(this.buffer)}update(e){Dt.exists(this);let{view:n,buffer:r,blockLen:o}=this;e=he(e);let i=e.length;for(let f=0;f<i;){let s=Math.min(o-this.pos,i-f);if(s===o){let c=Zt(e);for(;o<=i-f;f+=o)this.process(c,f);continue}r.set(e.subarray(f,f+s),this.pos),this.pos+=s,f+=s,this.pos===o&&(this.process(n,0),this.pos=0)}return this.length+=e.length,this.roundClean(),this}digestInto(e){Dt.exists(this),Dt.output(e,this),this.finished=!0;let{buffer:n,view:r,blockLen:o,isLE:i}=this,{pos:f}=this;n[f++]=128,this.buffer.subarray(f).fill(0),this.padOffset>o-f&&(this.process(r,0),f=0);for(let a=f;a<o;a++)n[a]=0;Gn(r,o-8,BigInt(this.length*8),i),this.process(r,0);let s=Zt(e),c=this.outputLen;if(c%4)throw new Error("_sha2: outputLen should be aligned to 32bit");let u=c/4,h=this.get();if(u>h.length)throw new Error("_sha2: outputLen bigger than state");for(let a=0;a<u;a++)s.setUint32(4*a,h[a],i)}digest(){let{buffer:e,outputLen:n}=this;this.digestInto(e);let r=e.slice(0,n);return this.destroy(),r}_cloneInto(e){e||(e=new this.constructor),e.set(...this.get());let{blockLen:n,buffer:r,length:o,finished:i,destroyed:f,pos:s}=this;return e.length=o,e.pos=s,e.finished=i,e.destroyed=f,o%n&&e.buffer.set(r),e}};var Wn=(t,e,n)=>t&e^~t&n,Mn=(t,e,n)=>t&e^t&n^e&n,Yn=new Uint32Array([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298]),ot=new Uint32Array([1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225]),st=new Uint32Array(64),zt=class extends Pt{constructor(){super(64,32,8,!1),this.A=ot[0]|0,this.B=ot[1]|0,this.C=ot[2]|0,this.D=ot[3]|0,this.E=ot[4]|0,this.F=ot[5]|0,this.G=ot[6]|0,this.H=ot[7]|0}get(){let{A:e,B:n,C:r,D:o,E:i,F:f,G:s,H:c}=this;return[e,n,r,o,i,f,s,c]}set(e,n,r,o,i,f,s,c){this.A=e|0,this.B=n|0,this.C=r|0,this.D=o|0,this.E=i|0,this.F=f|0,this.G=s|0,this.H=c|0}process(e,n){for(let a=0;a<16;a++,n+=4)st[a]=e.getUint32(n,!1);for(let a=16;a<64;a++){let y=st[a-15],E=st[a-2],x=W(y,7)^W(y,18)^y>>>3,l=W(E,17)^W(E,19)^E>>>10;st[a]=l+st[a-7]+x+st[a-16]|0}let{A:r,B:o,C:i,D:f,E:s,F:c,G:u,H:h}=this;for(let a=0;a<64;a++){let y=W(s,6)^W(s,11)^W(s,25),E=h+y+Wn(s,c,u)+Yn[a]+st[a]|0,l=(W(r,2)^W(r,13)^W(r,22))+Mn(r,o,i)|0;h=u,u=c,c=s,s=f+E|0,f=i,i=o,o=r,r=E+l|0}r=r+this.A|0,o=o+this.B|0,i=i+this.C|0,f=f+this.D|0,s=s+this.E|0,c=c+this.F|0,u=u+this.G|0,h=h+this.H|0,this.set(r,o,i,f,s,c,u,h)}roundClean(){st.fill(0)}destroy(){this.set(0,0,0,0,0,0,0,0),this.buffer.fill(0)}},ge=class extends zt{constructor(){super(),this.A=-1056596264,this.B=914150663,this.C=812702999,this.D=-150054599,this.E=-4191439,this.F=1750603025,this.G=1694076839,this.H=-1090891868,this.outputLen=28}},Ye=pe(()=>new zt),Kr=pe(()=>new ge);var xt=Symbol("verified"),Xn=t=>t instanceof Object;function Qn(t){if(!Xn(t)||typeof t.kind!="number"||typeof t.content!="string"||typeof t.created_at!="number"||typeof t.pubkey!="string"||!t.pubkey.match(/^[a-f0-9]{64}$/)||!Array.isArray(t.tags))return!1;for(let e=0;e<t.tags.length;e++){let n=t.tags[e];if(!Array.isArray(n))return!1;for(let r=0;r<n.length;r++)if(typeof n[r]=="object")return!1}return!0}var Xr=new TextDecoder("utf-8"),Jn=new TextEncoder,Fn=class{generateSecretKey(){return gt.utils.randomPrivateKey()}getPublicKey(t){return Bt(gt.getPublicKey(t))}finalizeEvent(t,e){let n=t;return n.pubkey=Bt(gt.getPublicKey(e)),n.id=xe(n),n.sig=Bt(gt.sign(xe(n),e)),n[xt]=!0,n}verifyEvent(t){if(typeof t[xt]=="boolean")return t[xt];let e=xe(t);if(e!==t.id)return t[xt]=!1,!1;try{let n=gt.verify(t.sig,e,t.pubkey);return t[xt]=n,n}catch{return t[xt]=!1,!1}}};function tr(t){if(!Qn(t))throw new Error("can't serialize event with wrong or missing properties");return JSON.stringify([0,t.pubkey,t.created_at,t.kind,t.tags,t.content])}function xe(t){let e=Ye(Jn.encode(tr(t)));return Bt(e)}var Kt=new Fn,Xe=Kt.generateSecretKey,Qr=Kt.getPublicKey,Qe=Kt.finalizeEvent,Jr=Kt.verifyEvent;window.nsign=(t,e)=>Qe(e,t);window.nkey=Xe;})();
+</script>
 <script>
 /*ENGINE*/
-const ROUNDS=10,ANTE=2;
+const ANTE=2,MAXP=6;
 function rng(str){let h=2166136261;for(const c of str){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}
   return()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 // 카드 c: 0~51. 무늬는 c/13, 숫자는 2~14(A)
 const rank=c=>c%13+2;
 function shuffle(key){const r=rng(key),d=[...Array(52).keys()];
   for(let i=51;i>0;i--){const j=Math.floor(r()*(i+1));[d[i],d[j]]=[d[j],d[i]]}return d}
-const live=s=>[0,1,2].filter(i=>!s.out[i]&&!s.fold[i]);
+const roundsFor=n=>Math.min(10,Math.floor(52/n));
+const all=s=>[...Array(s.n).keys()];
+const live=s=>all(s).filter(i=>!s.out[i]&&!s.fold[i]);
 const level=s=>Math.max(...s.bet);
 const cap=s=>Math.min(...live(s).map(i=>s.chips[i]+s.bet[i]));
-function newGame(seed,g){const s={seed,g,round:0,chips:[100,100,100],out:[false,false,false],again:[false,false,false],carry:0,deck:shuffle(seed+'/'+g),pos:0,used:[],cards:[]};startRound(s);return s}
-function startRound(s){
-  s.used=s.deck.slice(0,s.pos);
-  s.round++;s.phase='bet';s.fold=[false,false,false];s.bet=[0,0,0];s.acted=[false,false,false];s.last=['','',''];s.res=null;s.quick=false;
-  s.pot=s.carry;s.carry=0;s.cards=[null,null,null];
-  for(let i=0;i<3;i++){if(s.out[i])continue;
+function newGame(seed,n){const f=v=>Array(n).fill(v),s={n,rounds:roundsFor(n),round:0,chips:f(100),out:f(false),again:f(false),carry:0,deck:shuffle(seed),pos:0,used:[]};startRound(s);return s}
+function startRound(s){const f=v=>Array(s.n).fill(v);
+  s.used=s.deck.slice(0,s.pos);s.round++;s.phase='bet';s.fold=f(false);s.bet=f(0);s.acted=f(false);s.last=f('');s.cards=f(null);s.res=null;s.quick=false;
+  s.pot=s.carry;s.carry=0;
+  for(const i of all(s)){if(s.out[i])continue;
     if(s.chips[i]<1){if(s.again[i]){s.out[i]=true;continue}s.again[i]=true;s.chips[i]=50}
     const a=Math.min(ANTE,s.chips[i]);s.chips[i]-=a;s.pot+=a;s.cards[i]=s.deck[s.pos++]}
-  s.turn=(s.round-1)%3;while(s.out[s.turn])s.turn=(s.turn+1)%3;
+  s.turn=(s.round-1)%s.n;while(s.out[s.turn])s.turn=(s.turn+1)%s.n;
   if(cap(s)<1){s.quick=true;show(s)}
 }
 function show(s){
-  s.phase='show';const L=live(s),pen=[0,0,0],award=[0,0,0];
-  for(let i=0;i<3;i++)if(!s.out[i]&&s.fold[i]&&rank(s.cards[i])===14){const p=Math.min(10,s.chips[i]);s.chips[i]-=p;s.pot+=p;pen[i]=p}
+  s.phase='show';const L=live(s),pen=Array(s.n).fill(0),award=Array(s.n).fill(0);
+  for(const i of all(s))if(!s.out[i]&&s.fold[i]&&rank(s.cards[i])===14){const p=Math.min(10,s.chips[i]);s.chips[i]-=p;s.pot+=p;pen[i]=p}
   const top=Math.max(...L.map(i=>rank(s.cards[i]))),w=L.filter(i=>rank(s.cards[i])===top),pot=s.pot;
   if(w.length===1){award[w[0]]=pot;s.chips[w[0]]+=pot}
   const can=i=>!s.out[i]&&(s.chips[i]>0||!s.again[i]);
-  s.over=s.round>=ROUNDS||[0,1,2].filter(can).length<2;
+  s.over=s.round>=s.rounds||all(s).filter(can).length<2;
   if(w.length>1){if(s.over)w.forEach((i,k)=>{award[i]=Math.floor(pot/w.length)+(k<pot%w.length?1:0);s.chips[i]+=award[i]});else s.carry=pot}
   s.res={w,pot,pen,award};
 }
-const KIND={ping:'삥',half:'하프',full:'풀'};
+// 행동 한 글자: c 체크·콜, f 다이, p 삥, h 하프, u 풀, n 다음 판
+const KIND={p:'삥',h:'하프',u:'풀'};
 function raiseBy(s,k){const top=level(s),P=s.pot+top-s.bet[s.turn];
-  return Math.min(cap(s)-top,Math.max(1,k==='ping'?ANTE:k==='half'?Math.floor(P/2):P))}
+  return Math.min(cap(s)-top,Math.max(1,k==='p'?ANTE:k==='h'?Math.floor(P/2):P))}
 function step(s,a){
-  if(a.t==='again')return s.phase==='end'?newGame(s.seed,s.g+1):s;
-  if(a.t==='next'){if(s.phase!=='show')return s;if(s.over)s.phase='end';else startRound(s);return s}
-  const i=a.s;if(s.phase!=='bet'||i!==s.turn)return s;
-  const top=level(s);
-  if(a.t==='fold'){s.fold[i]=true;s.last[i]='다이'}
-  else if(a.t==='call'){const d=top-s.bet[i];s.chips[i]-=d;s.bet[i]+=d;s.pot+=d;s.last[i]=d?'콜':'체크'}
-  else if(a.t==='raise'){if(!Object.hasOwn(KIND,a.k))return s;const v=raiseBy(s,a.k);if(v<1)return s;
-    const d=top+v-s.bet[i];s.chips[i]-=d;s.bet[i]+=d;s.pot+=d;s.last[i]=KIND[a.k]+' +'+v;s.acted=[false,false,false]}
+  if(a==='n'){if(s.phase==='show'){if(s.over)s.phase='end';else startRound(s)}return s}
+  if(s.phase!=='bet')return s;
+  const i=s.turn,top=level(s);
+  if(a==='f'){s.fold[i]=true;s.last[i]='다이'}
+  else if(a==='c'){const d=top-s.bet[i];s.chips[i]-=d;s.bet[i]+=d;s.pot+=d;s.last[i]=d?'콜':'체크'}
+  else if(KIND[a]){const v=raiseBy(s,a);if(v<1)return s;
+    const d=top+v-s.bet[i];s.chips[i]-=d;s.bet[i]+=d;s.pot+=d;s.last[i]=KIND[a]+' +'+v;s.acted.fill(false)}
   else return s;
   s.acted[i]=true;const L=live(s);
   if(L.length===1||L.every(k=>s.acted[k]))show(s);
-  else do s.turn=(s.turn+1)%3;while(s.out[s.turn]||s.fold[s.turn]);
+  else do s.turn=(s.turn+1)%s.n;while(s.out[s.turn]||s.fold[s.turn]);
   return s}
-const replay=(seed,log)=>log.reduce(step,newGame(seed,1));
-// i번이 볼 수 있는 정보만으로 계산: 지난 판 카드와 상대 카드를 뺀 나머지가 내 카드 후보
-function odds(s,i){
-  const seen=new Set([...s.used,...s.cards.filter((c,k)=>k!==i&&c!=null)]),cnt=Array(15).fill(0);
-  for(let c=0;c<52;c++)if(!seen.has(c))cnt[rank(c)]++;
-  const opp=live(s).filter(k=>k!==i),top=opp.length?Math.max(...opp.map(k=>rank(s.cards[k]))):0,n=52-seen.size;
-  let w=0;for(let r=top+1;r<15;r++)w+=cnt[r];
-  return{seen,cnt,top,n,win:w/n,tie:cnt[top]/n}}
-function botMove(s,i){ // 봇도 자기 카드는 보지 않아요
-  const o=odds(s,i),p=o.win+o.tie/2,cost=level(s)-s.bet[i],room=cap(s)-level(s),r=Math.random();
-  if(cost>0&&p<cost/(s.pot+cost)+(r-.5)*.3)return{s:i,t:'fold'};
-  if(room>0&&level(s)<60&&r<p*.55+.06)return{s:i,t:'raise',k:p>.7&&Math.random()<.4?'full':Math.random()<.5?'half':'ping'};
-  return{s:i,t:'call'}}
+const replay=(seed,n,log)=>[...log].reduce(step,newGame(seed,n));
+function botMove(s){ // 봇도 자기 카드는 보지 않아요
+  const i=s.turn,seen=new Set([...s.used,...s.cards.filter((c,k)=>k!==i&&c!=null)]),opp=live(s).filter(k=>k!==i),top=Math.max(...opp.map(k=>rank(s.cards[k])));
+  let w=0,t=0;for(let c=0;c<52;c++)if(!seen.has(c)){if(rank(c)>top)w++;else if(rank(c)===top)t++}
+  const p=(w+t/2)/(52-seen.size),cost=level(s)-s.bet[i],room=cap(s)-level(s),r=Math.random();
+  if(cost>0&&p<cost/(s.pot+cost)+(r-.5)*.3)return'f';
+  if(room>0&&level(s)<60&&r<p*.55+.06)return p>.7&&Math.random()<.4?'u':Math.random()<.5?'h':'p';
+  return'c'}
 /*END*/
 </script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const KEY='ip3-session2',store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-const rand4=()=>String(1000+Math.floor(Math.random()*9000));
-let pid=store.get('ip3-pid');if(!pid){pid=Math.random().toString(36).slice(2)+Date.now().toString(36);store.set('ip3-pid',pid)}
-let ses=null,S=null,db=null,subs=[],synced=false,busy=false,botT=0,confirmLeave=false;
-let prev=null,revKey='',revT=0,awT=0; // 화면 연출 상태
+const box=st=>({get(k){try{return JSON.parse(st().getItem(k))}catch{return null}},set(k,v){try{v==null?st().removeItem(k):st().setItem(k,JSON.stringify(v))}catch{}}});
+const store=box(()=>localStorage),tab=box(()=>sessionStorage),KEY='ip6-session';
+const rnd=()=>Math.random().toString(36).slice(2,12);
+let ses=null,S=null,botT=0,confirmLeave=false; // ses: {mode,code,pid,name,ok,join,st}, st: {g,seed,who:[[pid,이름]],log}
+let prev=null,revKey='',revT=0,awT=0,seats=[];
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 
 /* 카드와 얼굴 */
@@ -233,44 +233,118 @@ const SUIT=['♠','♦','♥','♣'],RN=r=>r===14?'A':r===13?'K':r===12?'Q':r===
 const VS='\uFE0E',front=c=>`<i>${RN(rank(c))}</i><u>${SUIT[c/13|0]+VS}</u>`;
 const cardHtml=c=>`<div class="cd${c==null?'':' up'}"><div><span class="bk"></span><span class="fr${c!=null&&red(c)?' r':''}">${c==null?'':front(c)}</span></div></div>`;
 $('art').innerHTML=cardHtml(12)+cardHtml(null)+cardHtml(36);
+const G='<g fill="none" stroke="#1a1f27" stroke-width="3"><circle cx="46" cy="90" r="11"/><circle cx="74" cy="90" r="11"/><path d="M57 89h6"/></g>',LONG='M20 112Q14 26 60 26Q106 26 100 112Z',SHORT='M26 70Q20 34 44 28Q60 14 80 28Q102 36 94 70Z',CURL='M10 44A16 16 0 0 1 40 34Q60 24 80 34A16 16 0 0 1 110 44Q108 62 92 62L28 62Q12 62 10 44Z';
 const looks=[
- {skin:'#e8b88f',shade:'#cb9168',hair:'#2a1714',top:'#4e88a5',back:'M20 112Q14 26 60 26Q106 26 100 112Z',extra:''},
- {skin:'#c98a5e',shade:'#a96c43',hair:'#10181f',top:'#8c3a48',back:'M26 70Q20 34 44 28Q60 14 80 28Q102 36 94 70Z',extra:'<path d="M48 111Q60 105 72 111Q60 118 48 111Z" fill="#10181f"/>'},
- {skin:'#efc9a8',shade:'#d3a07a',hair:'#a4562a',top:'#b9b2a3',back:'M10 44A16 16 0 0 1 40 34Q60 24 80 34A16 16 0 0 1 110 44Q108 62 92 62L28 62Q12 62 10 44Z',extra:'<g fill="none" stroke="#1a1f27" stroke-width="3"><circle cx="46" cy="90" r="11"/><circle cx="74" cy="90" r="11"/><path d="M57 89h6"/></g>'}];
+ {skin:'#e8b88f',shade:'#cb9168',hair:'#2a1714',top:'#4e88a5',back:LONG,extra:''},
+ {skin:'#c98a5e',shade:'#a96c43',hair:'#10181f',top:'#8c3a48',back:SHORT,extra:'<path d="M48 111Q60 105 72 111Q60 118 48 111Z" fill="#10181f"/>'},
+ {skin:'#efc9a8',shade:'#d3a07a',hair:'#a4562a',top:'#b9b2a3',back:CURL,extra:G},
+ {skin:'#8f5a3c',shade:'#70432b',hair:'#1b1210',top:'#c9a24a',back:CURL,extra:''},
+ {skin:'#f0cdb0',shade:'#d6a684',hair:'#d8c08a',top:'#6b4d8f',back:LONG,extra:''},
+ {skin:'#dba67c',shade:'#bb8158',hair:'#8d949c',top:'#2f6b57',back:SHORT,extra:G+'<path d="M40 114Q60 138 80 114Q74 130 60 130Q46 130 40 114Z" fill="#8d949c"/>'}];
 const face=i=>{const f=looks[i];return `<svg viewBox="4 22 112 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${f.back}" fill="${f.hair}"/><path d="M4 160Q10 134 44 130V116H76V130Q110 134 116 160Z" fill="${f.top}"/><path d="M47 116H73V130Q60 140 47 130Z" fill="${f.shade}"/><path d="M30 70Q30 42 60 42Q90 42 90 70V97Q90 127 60 127Q30 127 30 97Z" fill="${f.skin}"/><path d="M90 70V97Q90 127 60 127Q80 118 80 60Z" fill="${f.shade}" opacity=".6"/><path d="M29 76Q26 38 60 38Q94 38 91 76Q84 58 66 56Q44 62 29 76Z" fill="${f.hair}"/><circle cx="46" cy="90" r="4" fill="#14100f"/><circle cx="74" cy="90" r="4" fill="#14100f"/>${f.extra}<path d="M52 116Q61 121 69 114" fill="none" stroke="#14100f" stroke-width="3" stroke-linecap="round"/></svg>`};
 
 const view=v=>{for(const k of['home','lobby','game'])$(k).hidden=k!==v;scrollTo(0,0)};
-const panel=p=>{for(const k of['modes','fnet','fspot'])$(k).hidden=k!==p;note('');$('take').innerHTML=''};
+const panel=p=>{for(const k of['modes','fnet','fbot'])$(k).hidden=k!==p;note('')};
 const note=(t,w='hmsg')=>{$(w).textContent=t;$(w).hidden=!t};
-const save=()=>{if(ses)store.set(KEY,ses.mode==='net'?{...ses,log:[]}:ses)};
+const save=()=>{if(!ses)return;store.set(KEY,ses);tab.set(KEY,ses)};
 
 /* 규칙 창 */
 let after=null;
-function rules(cb){after=cb||null;$('spotrule').hidden=ses?.mode!=='spot';if(!$('rules').open)$('rules').showModal();$('rules').scrollTop=0}
+function rules(cb){after=cb||null;if(!$('rules').open)$('rules').showModal();$('rules').scrollTop=0}
 $('rules').addEventListener('cancel',e=>{if(after)e.preventDefault()});
 $('rok').onclick=()=>{$('rules').close();const f=after;after=null;f?.()};
-$('grule').onclick=()=>rules();
+$('grule').onclick=$('lrule').onclick=()=>rules();
+
+/* 연결: 서버는 말만 전해 주고, 게임 상태는 각자 폰이 통째로 들고 있어요.
+   여러 무료 서버에 동시에 보내므로 하나가 막혀도 이어지고, 놓친 사람은 다른 폰이 다시 알려줘요. */
+const MQ=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],RELAY=['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub','wss://relay.damus.io'],ROOT='ip6kr-';
+function openBus(code,take,changed){
+  const topic=ROOT+code,mq=[],rl=[],sk=nkey(),seen=new Set();let dead=false,stamp=0;
+  const feed=(s,at)=>{let m;try{m=JSON.parse(s)}catch{return}if(!dead&&m&&typeof m==='object')take(m,at)};
+  for(const u of MQ){try{const c=mqtt.connect(u,{clean:true,keepalive:20,reconnectPeriod:3000,connectTimeout:9000,queueQoSZero:false,resubscribe:false});
+    c.on('error',()=>{});c.on('close',()=>changed());c.on('connect',()=>c.subscribe(topic,{qos:0},()=>changed(true)));c.on('message',(t,b)=>feed(b.toString(),Date.now()));mq.push(c)}catch{}}
+  // 443 포트를 쓰는 예비 통로. 마지막 상태를 잠깐 보관해 줘서 늦게 온 친구도 볼 수 있어요
+  const dial=r=>{clearTimeout(r.t);if(dead)return;try{const w=r.w=new WebSocket(r.u);
+      w.onopen=()=>{if(w!==r.w)return;r.up=true;w.send(JSON.stringify(['REQ','g',{kinds:[30078,25078],'#t':[topic],since:Math.floor(Date.now()/1000)-7200}]));changed(true)};
+      w.onmessage=e=>{let j;try{j=JSON.parse(e.data)}catch{return}if(j[0]!=='EVENT'||typeof j[2]?.content!=='string'||seen.has(j[2].id))return;seen.add(j[2].id);feed(j[2].content,Math.min(Date.now(),j[2].created_at*1000))};
+      w.onclose=()=>{if(w!==r.w)return;r.up=false;changed();r.t=setTimeout(()=>dial(r),5000)}}catch{r.t=setTimeout(()=>dial(r),5000)}};
+  for(const u of RELAY){const r={u,up:false};rl.push(r);dial(r)}
+  const fast=()=>mq.some(c=>c.connected);
+  return{fast,up:()=>fast()||rl.some(r=>r.up),
+    // keep: 나중에 들어온 폰도 볼 수 있게 보관되는 통로로도 보내기
+    send(m,keep){const s=JSON.stringify(m);for(const c of mq)if(c.connected)try{c.publish(topic,s,{qos:0})}catch{}
+      if(!keep&&fast())return;
+      const sec=Math.floor(Date.now()/1000);stamp=Math.max(sec,stamp+1);const tags=[['t',topic]];if(keep)tags.push(['d',topic+(m.k==='st'?'-s':'-h')],['expiration',String(sec+7200)]);
+      const ev=JSON.stringify(['EVENT',nsign(sk,{kind:keep?30078:25078,created_at:stamp,tags,content:s})]);for(const r of rl)if(r.up)try{r.w.send(ev)}catch{}},
+    wake(){for(const c of mq)try{c.reconnect()}catch{}for(const r of rl){const w=r.w;r.w=null;r.up=false;try{w?.close()}catch{}dial(r)}},
+    close(){dead=true;for(const c of mq)try{c.end(true)}catch{}for(const r of rl){clearTimeout(r.t);try{r.w?.close()}catch{}}}}}
+
+let bus=null,people=new Map(),beat=0,tick=0,lastHi=0,lastSt=0,stT=0,shown='';
+const now=()=>Date.now();
+const away=p=>{const x=people.get(p);return p!==ses.pid&&(!x||now()-x.at>(x.m?20000:50000))};
+const hi=keep=>{if(!bus||!ses)return;lastHi=now();bus.send({k:'hi',p:ses.pid,n:ses.name,j:ses.join,ok:ses.ok,m:bus.fast()?1:0,g:ses.st?.g||0,c:ses.st?.log.length||0},keep)};
+const tell=keep=>{if(bus&&ses?.st){lastSt=now();bus.send({k:'st',p:ses.pid,...ses.st},keep)}};
+const okSt=m=>Number.isFinite(m.g)&&now()-m.g<4*3600e3&&m.g<now()+3600e3&&typeof m.seed==='string'&&typeof m.log==='string'&&/^[cfphun]{0,3000}$/.test(m.log)&&Array.isArray(m.who)&&m.who.length>=2&&m.who.length<=MAXP&&m.who.every(w=>Array.isArray(w)&&typeof w[0]==='string'&&typeof w[1]==='string');
+const newer=(a,b)=>!b||a.g>b.g||a.g===b.g&&(a.seed!==b.seed?a.seed>b.seed:a.log.length>b.log.length||a.log.length===b.log.length&&a.log<b.log);
+function take(m,at){
+  if(!ses||ses.mode!=='net'||typeof m.p!=='string'||m.p===ses.pid)return;
+  if(m.k==='hi'){const old=people.get(m.p);if(old&&old.at>at)return;
+    if(!old&&(now()-at>1800e3))return;
+    people.set(m.p,{n:String(m.n||'').slice(0,8),j:+m.j||0,ok:!!m.ok,m:!!m.m,at});
+    const g=ses.st?.g||0,c=ses.st?.log.length||0,live=now()-at<15000;
+    if(live&&(m.g<g||m.g===g&&m.c<c)){if(!stT)stT=setTimeout(()=>{stT=0;tell(false)},150+Math.random()*500)}
+    else if(live&&(m.g>g||m.g===g&&m.c>c)&&now()-lastHi>1200)hi();
+    if(!old&&live)setTimeout(()=>{if(now()-lastHi>500)hi()},200+Math.random()*500);
+    look()}
+  else if(m.k==='bye'){const old=people.get(m.p);if(old&&old.at<=at+1500){people.delete(m.p);look()}}
+  else if(m.k==='st'&&okSt(m)){const x=people.get(m.p);if(x&&at>x.at)x.at=at;
+    const st={g:m.g,seed:m.seed,who:m.who.map(w=>[w[0],w[1].slice(0,8)]),log:m.log};if(newer(st,ses.st))adopt(st)}
+}
+function adopt(st){const fresh=!ses.st||ses.st.g!==st.g||ses.st.seed!==st.seed;ses.st=st;save();
+  const seat=st.who.findIndex(w=>w[0]===ses.pid);
+  if(seat<0||!ses.ok){if($('lobby').hidden)view('lobby');look();return}
+  if(fresh||$('game').hidden){if($('rules').open&&!after)$('rules').close();play()}else{S=replay(st.seed,st.who.length,st.log);draw()}}
+// 지금 같이 할 수 있는 사람: 규칙을 확인했고 접속해 있는 순서대로 6명
+const ready=()=>[[ses.pid,{n:ses.name,j:ses.join,ok:ses.ok}],...[...people].filter(([p,x])=>x.ok&&!away(p))].filter(([,x])=>x.ok).sort((a,b)=>a[1].j-b[1].j||(a[0]<b[0]?-1:1)).slice(0,MAXP);
+function start(){const r=ready();if(r.length<2)return;const st={g:Math.max(now(),(ses.st?.g||0)+1),seed:rnd()+rnd(),who:r.map(([p,x])=>[p,x.n]),log:''};adopt(st);tell(true)}
+function look(){ // 바뀐 게 있을 때만 다시 그려요
+  if(!ses||ses.mode!=='net')return;
+  if(!$('game').hidden){const t=S?.phase==='bet'?ses.st.who[S.turn][0]:'',k=[S?.phase==='end'?ready().length:'',t&&away(t)].join();if(k!==shown){shown=k;draw()}return}
+  const list=[[ses.pid,{n:ses.name,j:ses.join,ok:ses.ok}],...people].sort((a,b)=>a[1].j-b[1].j),n=ready().length,st=ses.st;
+  const run=st&&!st.who.some(w=>w[0]===ses.pid)&&replay(st.seed,st.who.length,st.log).phase!=='end'&&st.who.some(w=>!away(w[0]));
+  const h=list.map(([p,x])=>`<div><strong>${esc(x.n||'이름 없음')}${p===ses.pid?' (나)':''}</strong><span>${away(p)?'자리 비움':x.ok?'준비 완료':'규칙 읽는 중'}</span></div>`).join('');
+  if($('seats').innerHTML!==h&&$('seats').dataset.h!==h){$('seats').innerHTML=h;$('seats').dataset.h=h}
+  $('lgo').disabled=n<2||run;$('lgo').textContent=n<2?'한 명 더 들어오면 시작할 수 있어요':`${n}명으로 시작하기`;
+  note(run?'친구들이 먼저 시작했어요. 이번 게임이 끝나고 “한 번 더”를 누르면 같이 할 수 있어요.':'','lmsg');
+  $('net').textContent=bus?.up()?(list.length<2?'연결됐어요. 친구를 기다리는 중이에요. 코드로 들어왔다면 숫자가 맞는지 확인해 주세요.':'연결됐어요.'):'서버에 연결하는 중이에요…';
+}
+let awake=null;const stayOn=async()=>{try{if(ses&&document.visibilityState==='visible')awake=await navigator.wakeLock?.request('screen')}catch{}};
+function enter(s){ // 방에 들어가기: 방 존재 여부를 묻지 않고 바로 대기실로
+  leave(false);ses=s;save();people=new Map();shown='';$('seats').dataset.h='';$('lcode').textContent=s.code;view('lobby');
+  try{history.replaceState(null,'','#'+s.code)}catch{}
+  let first=true;
+  bus=openBus(s.code,take,on=>{if(on){hi(first);first=false}look()});
+  beat=setInterval(()=>{if(document.visibilityState==='visible'&&now()-lastHi>(bus.fast()?4500:15000))hi()},1000);tick=setInterval(look,1000);
+  look();stayOn();
+  if(ses.st&&ses.ok&&ses.st.who.some(w=>w[0]===ses.pid)&&now()-ses.st.g<4*3600e3)play();
+  if(!ses.ok)rules(()=>{ses.ok=true;save();hi(true);if(ses.st)adopt(ses.st);else look()});
+}
+function leave(bye){if(bus){if(bye)bus.send({k:'bye',p:ses.pid},true);const b=bus;bus=null;setTimeout(()=>b.close(),bye?400:0)}clearInterval(beat);clearInterval(tick);clearTimeout(stT);stT=0;try{awake?.release()}catch{}}
+let hid=0;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){hid=now();return}if(!bus)return;stayOn();if(now()-hid>8000)bus.wake();hi()});
+addEventListener('online',()=>bus?.wake());
 
 /* 진행 */
-const key=()=>S.g+'/'+S.round;
-function begin(s){ses=s;save();rules(()=>{ses.ok=true;save();play()})}
+const key=()=>ses.st.g+'/'+S.round,meSeat=()=>ses.st.who.findIndex(w=>w[0]===ses.pid),nm=i=>ses.st.who[i][1]||(i+1)+'번';
 function still(){clearTimeout(botT);clearTimeout(revT);clearTimeout(awT);revT=0;document.querySelectorAll('.fly').forEach(e=>e.remove())}
-function play(){still();prev=null;revKey='';S=replay(ses.seed,ses.log);
-  for(let k=0;k<3;k++){const i=(ses.seat+k)%3;$('s'+k).innerHTML=cardHtml(null)+`<div class="w">${face(i)}<strong></strong><span></span><em></em></div>`}
+function play(){still();prev=null;revKey='';const{seed,who,log}=ses.st,n=who.length,me=meSeat();S=replay(seed,n,log);
+  const o=$('opps');o.className=n>3?n===5?'many four':'many':'';o.style.setProperty('--k',n-1);o.innerHTML=Array.from({length:n-1},(_,k)=>`<div class="p o${n===6?k+1:0}"></div>`).join('');
+  seats=[$('me'),...o.children];
+  seats.forEach((e,k)=>e.innerHTML=cardHtml(null)+`<div class="w">${face((me+k)%n)}<strong></strong><span></span><em></em></div>`);
   view('game');draw()}
-async function send(a){
-  if(busy)return;
-  if(ses.mode!=='net'){ses.log.push(a);S=step(S,a);save();draw();return}
-  if(!synced)return;
-  busy=true;draw();
-  try{await db.doc(`rooms2/${ses.code}/acts/${String(ses.log.length).padStart(5,'0')}`).set(a);busy=false;draw()}
-  catch(e){busy=false;draw();$('say').textContent=why(e)}
-}
-const why=e=>'연결이 잠깐 끊겼어요. 다시 눌러 주세요.';
-const nm=i=>ses.names[i]||(i+1)+'번';
+function send(a){ses.st={...ses.st,log:ses.st.log+a};S=step(S,a);save();draw();if(ses.mode==='net')tell(true)}
 
 /* 모션 */
-const seatEl=i=>$('s'+(i-ses.seat+3)%3),mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+const seatEl=i=>seats[(i-meSeat()+S.n)%S.n],mid=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 function fly(from,to,amt,delay=0){
   if(calm.matches||amt<1)return;const[a,b]=mid(from),[c,d]=mid(to),n=Math.min(10,Math.max(3,Math.ceil(amt/4)));
   for(let k=0;k<n;k++){const e=document.createElement('div');e.className='chip fly';e.style.setProperty('--c',['#b22a33','#23745a','#2c5f94'][k%3]);document.body.append(e);
@@ -282,168 +356,88 @@ function setCard(i,c,instant){const el=seatEl(i).querySelector('.cd'),f=el.query
   el.classList.toggle('now',!!instant);if(c!=null){f.innerHTML=front(c);f.classList.toggle('r',red(c))}
   if(instant)void el.offsetWidth;el.classList.toggle('up',c!=null);if(c==null)f.innerHTML=''}
 function dealCards(){
-  const[dx,dy]=mid($('deck').firstElementChild);let k=0;
-  for(let q=0;q<3;q++){const i=(S.round-1+q)%3,el=seatEl(i).querySelector('.cd');el.style.visibility=S.out[i]?'hidden':'';if(S.out[i])continue;
-    setCard(i,null,true);el.classList.remove('now');const c=i===ses.seat?null:S.cards[i],t=250+k++*260,round=key();
+  const[dx,dy]=mid($('deck').firstElementChild),me=meSeat();let k=0;
+  for(let q=0;q<S.n;q++){const i=(S.round-1+q)%S.n,el=seatEl(i).querySelector('.cd');el.style.visibility=S.out[i]?'hidden':'';if(S.out[i])continue;
+    setCard(i,null,true);el.classList.remove('now');const c=i===me?null:S.cards[i],t=250+k++*220,round=key();
     if(calm.matches){if(c!=null)setCard(i,c,true);continue}
     const[x,y]=mid(el);
     el.animate([{transform:`translate(${dx-x}px,${dy-y}px) rotate(-150deg) scale(.5)`,opacity:0},{opacity:1,offset:.1},{transform:'translate(0,-6px) rotate(6deg) scale(1.06)',offset:.85},{transform:'none'}],{duration:560,delay:t,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
-    if(c!=null)setTimeout(()=>{if(S&&!$('game').hidden&&key()===round)setCard(i,c)},t+600)}
+    if(c!=null)setTimeout(()=>{if(S&&ses&&!$('game').hidden&&key()===round)setCard(i,c)},t+600)}
 }
 
 function draw(){
-  if(!S||$('game').hidden)return;clearTimeout(botT);
-  const me=ses.seat,K=key(),fresh=!prev||prev.key!==K,open=S.phase!=='bet',R=S.res,spot=ses.mode==='spot';
+  if(!S||!ses||$('game').hidden)return;clearTimeout(botT);
+  const me=meSeat(),K=key(),fresh=!prev||prev.key!==K,open=S.phase!=='bet',R=S.res,net=ses.mode==='net',dealT=1300+S.n*220;
   if(fresh||!open){clearTimeout(revT);clearTimeout(awT);revT=0}
   if(!open)revKey='';else if(S.phase==='end')revKey=K;
-  else if(revKey!==K&&!revT)revT=setTimeout(()=>{revT=0;revKey=K;draw();awT=setTimeout(()=>{for(let i=0;i<3;i++)fly($('pile'),seatEl(i),R.award[i])},450)},fresh?2100:1000);
+  else if(revKey!==K&&!revT)revT=setTimeout(()=>{revT=0;revKey=K;draw();awT=setTimeout(()=>{for(const i of all(S))fly($('pile'),seatEl(i),R.award[i])},450)},fresh?dealT:1000);
   const rev=open&&revKey===K;
   // 공개 전에는 결과가 미리 보이지 않게 정산 전 숫자를 보여줘요
   const chips=S.chips.map((c,i)=>open&&!rev?c-R.award[i]+R.pen[i]:c),pot=!open?S.pot:rev?S.carry:R.pot-R.pen.reduce((a,b)=>a+b);
-  const t=S.turn;
-  for(let i=0;i<3;i++){const e=seatEl(i),w=e.querySelector('.w');
-    e.className='p'+(!open&&t===i||rev&&R.w.includes(i)?' on':'')+(S.out[i]||S.fold[i]?' off':'');
-    w.querySelector('strong').textContent=nm(i)+(i===me&&ses.mode!=='bot'?' (나)':'');w.querySelector('span').textContent='칩 '+chips[i]+'개';
+  const t=S.turn,gone=net&&!open&&away(ses.st.who[t][0]);
+  for(const i of all(S)){const e=seatEl(i),w=e.querySelector('.w');
+    for(const[c,v]of Object.entries({on:!open&&t===i||rev&&R.w.includes(i),off:S.out[i]||S.fold[i]}))e.classList.toggle(c,!!v);
+    w.querySelector('strong').textContent=nm(i)+(i===me&&net?' (나)':'');w.querySelector('span').textContent='칩 '+chips[i]+'개';
     w.querySelector('em').textContent=S.out[i]?'탈락':rev&&R.pen[i]?`벌칙 −${R.pen[i]}`:rev&&R.award[i]?`+${R.award[i]}`:S.last[i]}
   if(fresh)dealCards();
   if(!S.out[me]){const up=seatEl(me).querySelector('.cd').classList.contains('up');if(rev&&!up)setCard(me,S.cards[me]);else if(!rev&&up)setCard(me,null)}
-  for(let i=0;i<3;i++){if(S.out[i])continue;const d=fresh?ANTE:prev.chips[i]-chips[i];if(d>0&&!(rev&&!prev.rev&&!R.pen[i]))fly(seatEl(i),$('pile'),d,fresh?150:0)}
+  for(const i of all(S)){if(S.out[i])continue;const d=fresh?ANTE:prev.chips[i]-chips[i];if(d>0&&!(rev&&!prev.rev&&!R.pen[i]))fly(seatEl(i),$('pile'),d,fresh?150:0)}
   prev={key:K,chips,rev};
   $('left').textContent=`남은 ${52-S.pos}장`;$('pot').textContent=pot;
   const nc=Math.min(18,Math.ceil(pot/5));$('pile').innerHTML=[0,1,2].map(c=>`<div>${`<b class="chip" style="--c:${['#b22a33','#23745a','#2c5f94'][c]}"></b>`.repeat(Math.floor((nc+2-c)/3))}</div>`).join('');
-  let chk=7;for(const c of JSON.stringify([ses.log,S.round,S.pot]))chk=(chk*31+c.charCodeAt(0))%90;
-  $('info').textContent=`${S.round} / ${ROUNDS}판`+(spot?` · 확인 번호 ${chk+10}`:ses.mode==='net'?` · 방 ${ses.code}`:'');
-  let say='',h='';$('acts').className=S.phase==='bet'?'bet':'';
+  $('info').textContent=`${S.round} / ${S.rounds}판`+(net?` · 방 ${ses.code}`:'');
+  let say='',h='';$('acts').className=!open?'bet':'';
   if(!open){
-    const mine=t===me,need=level(S)-S.bet[t],room=cap(S)-level(S);
-    say=mine?'내 차례예요':`${nm(t)} 차례예요`;
-    const act=mine||spot,d=!act||busy||(ses.mode==='net'&&!synced)?'disabled':'';
-    if(spot)say+='. 말한 대로 셋 다 누르세요';
-    h='<div class="row">'+Object.entries(KIND).map(([k,v])=>`<button data-a="raise" data-k="${k}" ${room<1?'disabled':d}>${v}<small>${room<1?'한도':'+'+raiseBy(S,k)}</small></button>`).join('')+'</div>'
-     +`<div class="row"><button class="red" data-a="fold" ${d}>다이</button><button class="sky" data-a="call" ${d}>${need?`콜<small>${need}개</small>`:'체크'}</button></div>`;
-    if(ses.mode==='bot'&&!mine)botT=setTimeout(()=>send(botMove(S,S.turn)),fresh?2300:1300);
+    const mine=t===me,need=level(S)-S.bet[t],room=cap(S)-level(S),d=mine?'':'disabled';
+    say=mine?'내 차례예요':gone?`${nm(t)} 님이 자리를 비웠어요`:`${nm(t)} 차례예요`;
+    h='<div class="row">'+Object.entries(KIND).map(([k,v])=>`<button data-a="${k}" ${room<1?'disabled':d}>${v}<small>${room<1?'한도':'+'+raiseBy(S,k)}</small></button>`).join('')+'</div>'
+     +`<div class="row"><button class="red" data-a="f" ${d}>다이</button><button class="sky" data-a="c" ${d}>${need?`콜<small>${need}개</small>`:'체크'}</button></div>`;
+    if(gone){$('acts').className='';h=`<button class="red" data-a="f">${esc(nm(t))} 님 다이 처리하고 계속하기</button>`}
+    if(!net&&!mine)botT=setTimeout(()=>send(botMove(S)),fresh?dealT+200:1200);
   }else if(S.phase==='show'){
     if(!rev)say=S.quick?'더 걸 수 없어 바로 공개해요':'카드를 공개해요';
     else{say=R.w.length===1?`${nm(R.w[0])} 승리! 칩 ${R.pot}개 획득`:S.over?`무승부! 칩 ${R.pot}개를 나눠요`:`무승부! ${R.pot}개는 다음 판으로`;
       if(R.pen.some(Boolean))say+=' (A 다이 벌칙 포함)'}
-    h=`<button class="sky" data-a="next" ${busy||!rev?'disabled':''}>${S.over?'최종 결과 보기':'다음 판'}</button>`;
+    h=`<button class="sky" data-a="n" ${rev?'':'disabled'}>${S.over?'최종 결과 보기':'다음 판'}</button>`;
   }else{
-    const rk=[0,1,2].sort((a,b)=>S.chips[b]-S.chips[a]),best=rk.filter(i=>S.chips[i]===S.chips[rk[0]]);
+    const rk=all(S).sort((a,b)=>S.chips[b]-S.chips[a]),best=rk.filter(i=>S.chips[i]===S.chips[rk[0]]),n=net?ready().length:S.n;
     say=best.length>1?`${best.map(nm).join(', ')} 공동 우승!`:`${nm(best[0])} 최종 우승!`;
-    h=`<div id="rank">${rk.map(i=>`<div><span>${esc(nm(i))}${S.again[i]?' (칩 다시 받음)':''}</span><span>${S.chips[i]}개</span></div>`).join('')}</div><button class="sky" data-a="again" ${busy?'disabled':''}>카드 다시 섞고 한 번 더</button>`;
+    h=`<div id="rank">${rk.map(i=>`<div><span>${esc(nm(i))}${S.again[i]?' (칩 다시 받음)':''}</span><span>${S.chips[i]}개</span></div>`).join('')}</div><button class="sky" data-a="again" ${n<2?'disabled':''}>${n<2?'친구를 기다리는 중이에요':`${n}명으로 한 번 더`}</button>`;
   }
-  if(spot&&ses.log.length)h+='<button class="deep" data-a="undo" style="grid-column:1/-1;min-height:44px;font-size:15px">잘못 눌렀어요, 하나 되돌리기</button>';
   $('say').textContent=say;$('acts').innerHTML=h;
 }
-$('acts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.a;
-  if(t==='undo'){ses.log.pop();S=replay(ses.seed,ses.log);save();draw()}
-  else if(t==='next'||t==='again')send({t});
-  else send(t==='raise'?{s:S.turn,t,k:b.dataset.k}:{s:S.turn,t})};
+$('acts').onclick=e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
+  if(a!=='again')send(a);else if(ses.mode==='net')start();else bots(S.n)};
 
-function home(){subs.forEach(f=>f());subs=[];still();const old=store.get(KEY);ses=null;S=null;busy=synced=false;panel('modes');$('resume').hidden=!old;view('home')}
-$('lout').onclick=home;
-$('gout').onclick=()=>{if(!confirmLeave){confirmLeave=true;$('gout').textContent='정말 나가기';setTimeout(()=>{confirmLeave=false;$('gout').textContent='나가기'},2500)}else{confirmLeave=false;$('gout').textContent='나가기';home()}};
+function home(){leave(true);still();ses=null;S=null;tab.set(KEY,null);const o=store.get(KEY);$('resume').hidden=!(o&&o.st&&now()-o.st.g<4*3600e3);$('mk').hidden=false;panel('modes');view('home')}
+const clearHash=()=>{try{history.replaceState(null,'',location.pathname)}catch{}};
+$('lout').onclick=()=>{clearHash();home()};
+$('gout').onclick=()=>{if(!confirmLeave){confirmLeave=true;$('gout').textContent='정말 나가기';setTimeout(()=>{confirmLeave=false;$('gout').textContent='나가기'},2500)}else{confirmLeave=false;$('gout').textContent='나가기';clearHash();home()}};
 
 /* 처음 화면 */
-$('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m)return;$('mk').hidden=false;
-  if(m==='bot')return begin({mode:'bot',seed:'B'+Math.random(),seat:0,names:['나','봇 하루','봇 모모'],log:[]});
-  if(m==='spot'){$('scode').value=rand4();return panel('fspot')}
-  $('nick').value=store.get('ip3-name')||'';panel('fnet')};
-document.querySelectorAll('.back').forEach(b=>b.onclick=()=>panel('modes'));
-$('fspot').onclick=e=>{const k=e.target.closest('button')?.dataset.seat;if(k==null)return;const c=$('scode').value.trim();
-  if(!/^\d{4}$/.test(c))return note('숫자 4자리 코드를 입력해 주세요.');
-  begin({mode:'spot',code:c,seed:'L'+c,seat:+k,names:['1번','2번','3번'],log:[]})};
+$('pick').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}">${n}명</button>`).join('');
+function bots(n,ok=true){const go=()=>{ses={mode:'bot',pid:'me',ok:true,st:{g:now(),seed:rnd()+rnd(),who:[['me','나'],...['봇 하루','봇 모모','봇 단비','봇 라온','봇 누리'].slice(0,n-1).map((x,i)=>['b'+i,x])],log:''}};save();play()};ok?go():rules(go)}
+$('pick').onclick=e=>{const n=+e.target.closest('button')?.dataset.n;if(n)bots(n,false)};
+$('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m==='bot')panel('fbot');else if(m){$('nick').value=store.get('ip3-name')||'';panel('fnet')}};
+document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{clearHash();$('mk').hidden=false;panel('modes')});
+function join(code){const name=$('nick').value.trim();if(!name){note('이름을 먼저 입력해 주세요.');$('nick').focus();return}
+  if(!/^\d{4}$/.test(code)){note('방 코드 숫자 4자리를 입력해 주세요.');return}
+  store.set('ip3-name',name);const o=store.get(KEY),same=o?.mode==='net'&&o.code===code&&o.name===name&&o.st; // 같은 방에 같은 이름이면 내 자리로
+  enter(same?{...o}:{mode:'net',code,pid:rnd()+rnd(),name,ok:false,join:now(),st:null})}
+$('mk').onclick=()=>join(String(1000+Math.floor(Math.random()*9000)));
+$('jn').onclick=()=>join($('code').value.trim());
+$('lgo').onclick=start;
+const resume=o=>{if(o.mode==='net')enter(o);else{ses=o;save();play()}};
 $('resume').onclick=()=>{const o=store.get(KEY);if(o)resume(o)};
-function resume(o){ses=o;if(o.mode==='net')reconnect();else if(o.ok)play();else begin(o)}
-
-/* 온라인 방 */
-const wait=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),ms))]);
-/* 연결: 무료 공개 MQTT 중계 서버. 방 데이터는 하루 뒤 자동으로 지워져요.
-   방 코드 첫 숫자가 1~4면 첫 번째 서버, 5~8이면 두 번째 서버를 써요. */
-const SERVERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],ROOT='indian-poker-3-kr/',conns=[];
-let srv=0;
-const roomCode=()=>String(srv*4+1+Math.floor(Math.random()*4))+String(Math.floor(Math.random()*1000)).padStart(3,'0');
-const later=ms=>new Promise(r=>setTimeout(r,ms));
-function open(n){
-  if(conns[n])return conns[n];
-  return conns[n]=new Promise((ok,no)=>{
-    const c=mqtt.connect(SERVERS[n],{protocolVersion:5,clean:true,keepalive:30,reconnectPeriod:1500,connectTimeout:7000}),data=new Map(),rooms=new Map(),subs=new Set(),waits=new Map();
-    const lost=setTimeout(()=>{if(!c.connected){c.end(true);conns[n]=null;no({code:'nodb'})}},8000);
-    c.on('error',()=>{});
-    const tell=p=>subs.forEach(s=>{if(p.startsWith(s.col+'/'))s.go()});
-    c.on('message',(topic,buf)=>{const p=topic.slice(ROOT.length);
-      if(p.includes('/_sync/')){waits.get(p)?.();return}
-      let v;try{v=JSON.parse(buf.toString())}catch{return}
-      if(!v||typeof v!=='object'||Array.isArray(v))return;data.set(p,v);tell(p)});
-    // 방 하나를 구독하고, 저장돼 있던 내용이 다 도착할 때까지 기다려요
-    const room=p=>{const r=p.split('/').slice(0,2).join('/');
-      if(!rooms.has(r)){const job=(async()=>{await c.subscribeAsync(ROOT+r+'/#',{qos:1});await c.subscribeAsync(ROOT+r,{qos:1});
-        const k=r+'/_sync/'+Math.random().toString(36).slice(2),back=new Promise(f=>waits.set(k,f));await c.publishAsync(ROOT+k,'1',{qos:1});await back;waits.delete(k);await later(500)})();
-        rooms.set(r,job);job.catch(()=>rooms.delete(r))}
-      return rooms.get(r)};
-    const snap=p=>({id:p.split('/').pop(),exists:data.has(p),data:()=>data.get(p)});
-    const put=(p,v)=>c.publishAsync(ROOT+p,JSON.stringify(v),{qos:1,retain:true,properties:{messageExpiryInterval:86400}}).then(()=>{});
-    const api={doc:p=>({get:async()=>{await room(p);return snap(p)},set:v=>wait(put(p,v),10000),update:async v=>{await room(p);await wait(put(p,{...data.get(p),...v}),10000)}}),
-      collection:col=>({onSnapshot(f,bad){let live=false;const go=()=>{if(live)f({docs:[...data.keys()].filter(p=>p.startsWith(col+'/')).sort().map(snap),metadata:{fromCache:false}})},s={col,go};
-        subs.add(s);room(col).then(()=>{live=true;if(subs.has(s))go()},bad);return()=>subs.delete(s)}})};
-    c.on('connect',()=>{clearTimeout(lost);document.body.classList.remove('lost');ok(api)});
-    let gone=0;c.on('close',()=>{clearTimeout(gone);gone=setTimeout(()=>{if(!c.connected&&conns[n])document.body.classList.add('lost')},2500)});
-  })}
-async function getDb(code){
-  if(code){srv=code[0]>='5'?1:0;return db=await open(srv)}
-  try{srv=0;return db=await open(0)}catch{srv=1;return db=await open(1)}}
-const fail=e=>note(e?.code==='nodb'?'연결 서버에 닿지 않아요. 인터넷을 확인하고 다시 눌러 주세요. 계속 안 되면 “같은 자리에서 하기”로 할 수 있어요.':e?.text||why(e));
-async function work(f){for(const k of['mk','jn'])$(k).disabled=true;note('연결 중이에요…');try{await f();note('')}catch(e){fail(e)}for(const k of['mk','jn'])$(k).disabled=false}
-function nick(){const n=$('nick').value.trim();if(!n)throw{text:'이름을 먼저 입력해 주세요.'};store.set('ip3-name',n);return n}
-$('mk').onclick=()=>work(async()=>{const n=nick();await getDb();let c,k=0;
-  do c=roomCode();while((await wait(db.doc('rooms2/'+c).get(),10000)).exists&&++k<8);
-  if(k>=8)throw{text:'방을 못 만들었어요. 다시 눌러 주세요.'};
-  const seed='N'+c+Math.random().toString(36).slice(2);await wait(db.doc('rooms2/'+c).set({seed,at:Date.now()}),10000);await sit(c,seed,n)});
-$('jn').onclick=()=>work(async()=>{const n=nick(),c=$('code').value.trim();if(!/^\d{4}$/.test(c))throw{text:'방 코드 숫자 4자리를 입력해 주세요.'};
-  await getDb(c);const r=await wait(db.doc('rooms2/'+c).get(),10000);if(!r.exists)throw{text:'그 코드의 방이 없어요. 코드를 다시 확인해 주세요.'};
-  await sit(c,r.data().seed,n)});
-async function sit(c,seed,n){
-  const ref=i=>db.doc(`rooms2/${c}/seats/${i}`),all=await wait(Promise.all([0,1,2].map(i=>ref(i).get())),10000),d=all.map(x=>x.data()||{});
-  let i=d.findIndex(x=>x.pid===pid);
-  if(i<0)for(let k=0;k<3;k++){if(d[k].pid)continue;
-    if((await ref(k).get()).data()?.pid)continue;
-    await ref(k).set({pid,name:n,ok:false});await later(700); // 동시에 앉았으면 마지막 사람이 그 자리를 가져가요
-    if((await ref(k).get()).data()?.pid===pid){i=k;break}}
-  if(i>=0)return enter(c,seed,i,!!d[i].ok);
-  $('take').innerHTML='<p>자리가 다 찼어요. 다시 들어온 거라면 내 이름을 누르세요.</p>'+d.map((x,k)=>`<button data-k="${k}">${esc(x.name||(k+1)+'번')}</button>`).join('');
-  $('take').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k!=null)work(async()=>{await ref(k).update({pid});enter(c,seed,+k,!!d[k].ok)})};
-}
-async function reconnect(){const o=ses;panel('fnet');$('nick').value=store.get('ip3-name')||'';$('code').value=o.code;view('home');$('resume').hidden=true;
-  work(async()=>{await getDb(o.code);enter(o.code,o.seed,o.seat,o.ok)})}
 $('linv').onclick=async()=>{const url=location.href.split('#')[0]+'#'+ses.code,b=$('linv');
-  if(navigator.share){try{await navigator.share({title:'셋이서 인디언 포커',text:`방 코드 ${ses.code}`,url});return}catch(e){if(e.name==='AbortError')return}}
+  if(navigator.share){try{await navigator.share({title:'인디언 포커',text:`인디언 포커 한 판! 방 코드 ${ses.code}`,url});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);b.textContent='링크를 복사했어요'}catch{b.textContent=url}
   setTimeout(()=>b.textContent='친구에게 초대 링크 보내기',4000)};
-function enter(c,seed,seat,ok){
-  subs.forEach(f=>f());ses={mode:'net',code:c,seed,seat,names:['','',''],log:[],ok};synced=false;save();
-  $('lcode').textContent=c;note('','lmsg');view('lobby');$('seats').innerHTML='';
-  let ready=false;
-  const dead=()=>{const t='연결이 끊겼어요. 나가서 “이어서 하기”를 눌러 주세요.';note(t,'lmsg');$('say').textContent=t};
-  const slow=setTimeout(()=>note('아직 연결 중이에요. 인터넷 상태를 확인해 주세요.','lmsg'),10000);
-  const go=()=>{if(!ready||!synced)return;if($('rules').open&&after)return;
-    if($('game').hidden){if(!$('lobby').hidden)play()}else{S=replay(ses.seed,ses.log);draw()}};
-  subs=[db.collection(`rooms2/${c}/seats`).onSnapshot(q=>{
-      const m=[{},{},{}];q.docs.forEach(x=>{if(m[+x.id])m[+x.id]=x.data()||{}});
-      ses.names=m.map(x=>typeof x.name==='string'?x.name.slice(0,8):'');if(m[seat].ok)ses.ok=true;ready=m.every(x=>x.pid&&x.ok);
-      $('seats').innerHTML=m.map((x,i)=>`<div><strong>${x.pid?esc(ses.names[i])+(i===seat?' (나)':''):'빈자리'}</strong><span>${!x.pid?'기다리는 중':x.ok?'확인 완료':'규칙 읽는 중'}</span></div>`).join('');
-      $('lrule').textContent=ses.ok?'규칙 다시 보기':'규칙 보고 확인하기';go()},dead),
-    db.collection(`rooms2/${c}/acts`).onSnapshot(q=>{
-      if(!q.metadata.fromCache){synced=true;clearTimeout(slow);note('','lmsg')}
-      const m={};q.docs.forEach(x=>m[+x.id]=x.data());const L=[];while(m[L.length])L.push(m[L.length]);ses.log=L;go()},dead),
-    ()=>clearTimeout(slow)];
-  const okay=async()=>{try{await db.doc(`rooms2/${c}/seats/${seat}`).update({ok:true});ses.ok=true;save();go()}catch(e){note(why(e),'lmsg')}};
-  $('lrule').onclick=()=>rules(ses.ok?null:okay);
-  if(!ok)rules(okay);
-}
-
-home();
-const invited=()=>{const c=location.hash.slice(1);if(!/^\d{4}$/.test(c)||ses)return;$('nick').value=store.get('ip3-name')||'';panel('fnet');$('code').value=c;$('mk').hidden=true;note('초대받은 방이에요. 이름을 쓰고 들어가세요.')};
-invited();addEventListener('hashchange',invited);
+const invited=()=>{const c=location.hash.slice(1);if(!/^\d{4}$/.test(c)||ses)return;$('nick').value=store.get('ip3-name')||'';panel('fnet');$('code').value=c;$('mk').hidden=true;note('초대받은 방이에요. 이름을 쓰고 “방 들어가기”를 누르세요.')};
+addEventListener('hashchange',invited);
+// 카톡에 다녀오는 사이 브라우저가 페이지를 새로 열어도 하던 방으로 바로 돌아가요
+const mineTab=tab.get(KEY),hash=location.hash.slice(1);
+if(mineTab?.mode&&(!hash||mineTab.code===hash))resume(mineTab);else{home();invited()}
 }
 </script>
 </body></html>
