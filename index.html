@@ -13,7 +13,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all}
 h1,h2,b.n{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
 button{font:700 17px/1.2 "Noto Sans KR",sans-serif;min-height:50px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#22344a;color:var(--ink);cursor:pointer;touch-action:manipulation}
-button.sky{background:var(--sky);color:var(--dark);border-color:var(--sky)}button.deep{background:var(--deep)}button.red{background:#7c1d24;border-color:#a5323a}
+button.sky{background:var(--sky);color:var(--dark);border-color:var(--sky)}button.deep{background:var(--deep)}button.red{background:#7c1d24;border-color:#a5323a}button.gold{background:#c79a35;border-color:#e3bd62;color:var(--dark)}
 button:disabled{opacity:.4}button:active:not(:disabled){transform:translateY(2px)}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 input{font:700 18px "Noto Sans KR",sans-serif;width:100%;height:50px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--deep);color:var(--ink)}
@@ -39,6 +39,7 @@ main{max-width:560px;min-height:100%;margin:auto;padding:16px;display:flex;flex-
 #home .art{display:flex;justify-content:center;margin:0 -16px;padding:26px 0 22px;background:radial-gradient(ellipse at 50% 40%,#1c4256,#0a1722 75%);border-block:8px solid #21150f}
 #art .cd{--w:clamp(76px,24vw,112px);margin:0 -7px}#art .cd:first-child{transform:rotate(-11deg) translateY(8px)}#art .cd:last-child{transform:rotate(11deg) translateY(8px)}
 .modes{display:grid;gap:10px}.modes button{text-align:left}.modes small{display:block;font-weight:400;font-size:14px;margin-top:3px}
+.chars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.chars button{padding:0 0 4px;text-align:center;font-size:13px;overflow:hidden;background:var(--deep)}.chars svg{display:block;width:100%;background:#24384b}.chars [aria-checked=true]{border-color:var(--sky);box-shadow:0 0 0 2px var(--sky);background:#24566f}
 .pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.pick button{padding:8px 2px;text-align:center}
 </style>
 <main id="home">
@@ -53,12 +54,14 @@ main{max-width:560px;min-height:100%;margin:auto;padding:16px;display:flex;flex-
   </div>
   <div class="modes" id="fnet" hidden>
     <label for="nick">내 이름<input id="nick" maxlength="8" autocomplete="off"></label>
+    <div class="chars" role="radiogroup" aria-label="캐릭터 고르기"></div>
     <button class="sky" id="mk" style="text-align:center">새 방 만들기</button>
     <label for="code">친구가 알려준 방 코드<input id="code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="숫자 4자리"></label>
     <button id="jn" style="text-align:center">방 들어가기</button>
     <button class="deep back" style="text-align:center">뒤로</button>
   </div>
   <div class="modes" id="fbot" hidden>
+    <div class="chars" role="radiogroup" aria-label="캐릭터 고르기"></div>
     <p>나를 포함해 몇 명으로 할까요?</p>
     <div class="pick" id="pick"></div>
     <button class="deep back" style="text-align:center">뒤로</button>
@@ -69,6 +72,7 @@ main{max-width:560px;min-height:100%;margin:auto;padding:16px;display:flex;flex-
 <style>
 #lobby{justify-content:center}#lobby h2{font-size:28px}#lcode{font-size:84px;letter-spacing:.06em;color:var(--sky)}
 #seats{display:grid;gap:8px}#seats div{display:flex;justify-content:space-between;gap:10px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:14px}#seats span{color:var(--soft)}
+#seats svg{width:44px;height:44px;border-radius:50%;background:#24384b;flex:none}#seats div{align-items:center;padding:7px 14px}#seats strong{flex:1}
 #net{font-size:14px;color:var(--soft);margin:0}
 </style>
 <main id="lobby" hidden>
@@ -89,11 +93,11 @@ main{max-width:560px;min-height:100%;margin:auto;padding:16px;display:flex;flex-
 #tbl{flex:1;display:flex;flex-direction:column;gap:8px;padding:10px;border:9px solid #21150f;border-radius:34px;background:radial-gradient(ellipse at 50% 42%,#1b3f53,#0d202e 55%,#070f17);box-shadow:inset 0 0 26px #000c,0 0 0 1px #3a271c}
 #opps{display:grid;gap:8px;grid-template-columns:repeat(var(--k),minmax(0,1fr))}
 .p{display:flex;align-items:center;gap:8px;padding:7px;border-radius:16px;border:2px solid transparent;background:#04090f8c}
-.p.on{border-color:var(--sky);box-shadow:0 0 16px #86c9ec55}.p.off .cd,.p.off svg{opacity:.35}
+.p.on{border-color:var(--sky);box-shadow:0 0 16px #86c9ec55}.p.off .cd{opacity:.35}.p.off svg{opacity:.7}
 .p .w{flex:1;line-height:1.3}.p svg{display:block;width:42px;height:42px;border-radius:50%;background:#24384b}
 .p strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p em{font-style:normal;font-weight:700;color:var(--sky);display:block;min-height:21px;white-space:nowrap;font-size:14px}
-#me{align-self:center;width:min(100%,330px)}#me .cd{--w:70px}#me .w{display:grid;grid-template-columns:46px minmax(0,1fr);column-gap:8px;align-items:center}#me .w svg{grid-row:1/4}
-#mid{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:4px 18px}
+#me{align-self:center;width:min(100%,330px)}#me .cd{--w:70px}#me .w{display:grid;grid-template-columns:66px minmax(0,1fr);column-gap:8px;align-items:center}#me .w .pic{grid-row:1/4;width:64px;height:64px}
+#mid{flex:1;display:flex;align-items:center;gap:8px}#heap{flex:1;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;gap:4px 18px}
 #deck{text-align:center;font-size:13px;color:var(--soft)}#deck .cd{--w:34px;margin:0 auto 2px;}#deck .bk{box-shadow:1px 1px 0 #c9c3b6,2px 2px 0 #6f6a60,3px 3px 0 #c9c3b6,4px 4px 0 #6f6a60}#left{position:relative;top:3px}
 #pile{display:flex;align-items:flex-end;justify-content:center;gap:3px;width:92px;height:46px}#pile div{display:flex;flex-direction:column-reverse}#pile .chip{margin-top:-15px}
 .chip{width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#f6f3ec 0 28%,transparent 30%),repeating-conic-gradient(#f6f3ec 0 20deg,var(--c,#b22a33) 20deg 60deg);box-shadow:0 2px 0 #0009,inset 0 0 0 1px #0006;flex:none}
@@ -101,20 +105,35 @@ main{max-width:560px;min-height:100%;margin:auto;padding:16px;display:flex;flex-
 .potn{text-align:center;font-size:14px;color:var(--soft);line-height:1.1}.potn b{display:block;font-size:34px;color:var(--ink)}
 #say{flex-basis:100%;min-height:24px;text-align:center;font-weight:700}
 #acts{display:grid;gap:8px}
+#tbl{position:relative}
+#board{--rh:26px;position:relative;list-style:none;margin:0;padding:8px;width:210px;flex:none;box-sizing:content-box;background:#04090fb0;border:1px solid var(--line);border-radius:12px;font-size:15px}
+#board li{position:absolute;left:4px;right:4px;top:6px;height:var(--rh);display:flex;gap:6px;align-items:center;padding:0 6px;border-radius:6px;transform:translateY(calc(var(--i)*var(--rh)));transition:transform .6s cubic-bezier(.3,.7,.3,1);white-space:nowrap}
+#board li span{flex:1;overflow:hidden;text-overflow:ellipsis}#board li b{width:2.1em}#board .top1{font-weight:700;color:var(--sky)}#board .mine{background:#24566f;color:#fff}#board .dead{opacity:.45}
+.pic{width:42px;height:42px}#opps .pic{width:60px;height:60px}.p .pic svg{width:100%;height:100%}
+#cut{position:absolute;inset:0;z-index:8;display:flex;align-items:center;overflow:hidden;border-radius:inherit;pointer-events:none}
+#cut>div{width:100%;height:190px;display:flex;align-items:flex-end;justify-content:center;gap:10px;background:linear-gradient(90deg,transparent,var(--cb) 18% 82%,transparent);animation:cutin .32s cubic-bezier(.2,.8,.3,1)}
+#cut svg{height:210px;flex:none;filter:drop-shadow(0 6px 8px #0009)}#cut b{align-self:center;font-size:34px;max-width:46%;text-shadow:0 3px 0 #0008}
+#cut.allin{--cb:#8e1c26}#cut.die{--cb:#2b3542}#cut.win{--cb:#7a5a12}
+#cut.allin svg{animation:push .5s .15s ease-in-out 2}#cut.die svg{animation:drop .8s ease-out both}#cut.win svg{animation:hop .42s ease-in-out 4}
+@keyframes cutin{from{transform:translateX(-70%);opacity:0}}
+@keyframes push{40%{transform:translateY(12px) scale(1.09)}}
+@keyframes drop{0%{transform:translateY(-14px)}35%{transform:translateY(6px) rotate(3deg)}60%{transform:translateY(6px) rotate(-3deg)}100%{transform:translateY(12px)}}
+@keyframes hop{50%{transform:translateY(-16px)}}
 #acts small{display:block;font-weight:400;font-size:13px}
 #rank{display:grid;gap:6px}#rank div{display:flex;justify-content:space-between;background:var(--deep);border-radius:12px;padding:10px 14px;font-weight:700}
 #rank div:first-child{background:var(--sky);color:var(--dark)}
 @media(min-width:680px){#tbl{border-radius:56px;padding:14px 18px}#acts.bet{grid-template-columns:3fr 2fr}}
-@media(max-width:679px){#game{gap:6px;padding:6px 8px}#tbl{border-width:6px;padding:6px;gap:4px;border-radius:28px}.p{padding:5px;gap:6px}.p .w{line-height:1.22}#opps{gap:4px}#opps svg{width:32px;height:32px}#opps .cd{--w:58px}#me .cd{--w:58px}#acts{gap:6px}#acts button{min-height:46px;padding-block:5px}#mid{gap:2px 16px}
+@media(max-width:679px){#game{gap:6px;padding:6px 8px}#tbl{border-width:6px;padding:6px;gap:4px;border-radius:28px}.p{padding:5px;gap:6px}.p .w{line-height:1.22}#opps{gap:4px}#opps .cd{--w:58px}#me .cd{--w:58px}#acts{gap:6px}#acts button{min-height:46px;padding-block:5px}#mid{gap:4px}#heap{gap:2px 10px}#pile{width:62px;gap:0}#pile .chip{width:20px;height:20px;margin-top:-13px}#board{--rh:18px;width:128px;padding:5px 4px;font-size:13px}#board li{padding:0 4px;gap:3px;top:5px}#opps .pic{width:44px;height:44px}#cut>div{height:150px}#cut svg{height:168px}#cut b{font-size:27px}#acts{position:sticky;bottom:0;background:var(--bg);padding:2px 0 4px;z-index:3}#acts .row{gap:6px}#acts .row button{padding-inline:4px}
 #opps.many{grid-template-columns:repeat(6,minmax(0,1fr))}#opps.many .p{grid-column:span 2;display:grid;grid-template-columns:auto 1fr;gap:2px 5px;padding:4px}#opps.many .o4,#opps.many .o5{grid-column:span 3}
-#opps.many .cd{--w:42px;grid-row:1}#opps.many .w{display:contents}#opps.many svg{width:30px;height:30px;justify-self:center}#opps.many strong,#opps.many .w span,#opps.many em{grid-column:1/-1;font-size:14px;text-align:center;line-height:1.2;min-height:17px}
+#opps.many .cd{--w:42px;grid-row:1}#opps.many .w{display:contents}#opps.many .pic{width:58px;height:58px;justify-self:center}#opps.many strong,#opps.many .w span,#opps.many em{grid-column:1/-1;font-size:14px;text-align:center;line-height:1.2;min-height:17px}
 #opps.four .p{grid-column:span 3}}
 </style>
 <main id="game" hidden>
   <div class="top"><span id="info"></span><button class="deep snd"></button><button class="deep" id="grule">규칙</button><button class="deep" id="gout">나가기</button></div>
   <div id="tbl">
     <div id="opps"></div>
-    <div id="mid"><div id="deck"><div class="cd"><div><span class="bk"></span></div></div><span id="left"></span></div><div id="pile" aria-hidden="true"></div><div class="potn">판돈<b class="n" id="pot"></b></div><div id="say" role="status" aria-live="polite"></div></div>
+    <div id="cut" aria-hidden="true" hidden></div>
+    <div id="mid"><div id="heap"><div id="deck"><div class="cd"><div><span class="bk"></span></div></div><span id="left"></span></div><div id="pile" aria-hidden="true"></div><div class="potn">판돈<b class="n" id="pot"></b></div><div id="say" role="status" aria-live="polite"></div></div><ol id="board" aria-label="실시간 순위"></ol></div>
     <div class="p" id="me"></div>
   </div>
   <div id="acts"></div>
@@ -133,11 +152,11 @@ dialog footer{position:sticky;bottom:0;background:#111b28;padding:10px 20px 18px
     <li><b>카드</b> ♠ ♦ ♥ ♣ 52장으로 한 장씩 받아요. 2가 가장 낮고 A가 가장 높아요. <b>내 카드는 나만 못 봐요.</b></li>
     <li><b>한 번 나온 카드는</b> 다시 안 나와요. 52장을 거의 다 쓰면 새로 섞어요. 어떤 카드가 나왔는지 기억해 두면 유리해요.</li>
     <li><b>시작</b> 칩은 100개씩. 매 판 2개를 기본으로 내요.</li>
-    <li><b>내 차례</b>에 하나를 골라요.<br>체크·콜: 앞사람 금액에 맞추기<br>삥: 2개 올리기<br>하프: 판돈의 절반 올리기<br>풀: 판돈만큼 올리기<br>다이: 이번 판 포기하기</li>
+    <li><b>내 차례</b>에 하나를 골라요.<br>체크·콜: 앞사람 금액에 맞추기<br>삥: 2개 올리기<br>하프: 판돈의 절반 올리기<br>풀: 판돈만큼 올리기<br>올인: 가진 칩을 전부 걸기<br>다이: 이번 판 포기하기</li>
     <li><b>승리</b> 남은 사람 중 숫자가 가장 높으면 판돈을 다 가져가요. 모두 포기하면 남은 한 명이 이겨요.</li>
     <li><b>같은 숫자면</b> 무늬와 상관없이 무승부라 판돈이 다음 판으로 넘어가요. 비긴 사람 중 칩이 0개인 사람이 있으면 바로 나눠 가져요.</li>
     <li><b>A를 들고 다이하면</b> 벌칙으로 칩 10개를 상대에게 줘요. 상대가 여러 명이면 똑같이 나누고 소수점은 버려요.</li>
-    <li><b>베팅 한도</b> 칩이 가장 적은 사람이 따라올 수 있는 만큼만 올릴 수 있어요. 올릴 수 없으면 바로 공개해요.</li>
+    <li><b>올인</b> 칩이 모자라도 올인으로 따라갈 수 있어요. 대신 내가 낸 만큼만 상대에게서 딸 수 있고, 아무도 못 따라온 칩은 주인에게 돌려줘요.</li>
     <li><b>칩이 다 떨어지면</b> 바로 탈락이에요. 남은 게임은 구경할 수 있어요.</li>
     <li><b>마지막 한 명</b>이 남을 때까지 계속해요. 그 사람이 최종 승자예요.</li>
   </ol>
@@ -171,58 +190,70 @@ function shuffle(key){const r=rng(key),d=[...Array(52).keys()];
 const all=s=>[...Array(s.n).keys()];
 const live=s=>all(s).filter(i=>!s.out[i]&&!s.fold[i]);
 const level=s=>Math.max(...s.bet);
-const cap=s=>Math.min(...live(s).map(i=>s.chips[i]+s.bet[i]));
-function newGame(seed,n){const f=v=>Array(n).fill(v),s={n,seed,round:0,chips:f(100),out:f(false),outAt:f(0),carry:0,deck:shuffle(seed),decks:1,pos:0,used:[]};startRound(s);return s}
+// 아직 베팅할 수 있는(칩이 남은) 사람
+const movers=s=>live(s).filter(i=>s.chips[i]>0);
+function newGame(seed,n){const f=v=>Array(n).fill(v),s={n,seed,round:0,chips:f(100),out:f(false),outAt:f(0),ev:[],carry:0,deck:shuffle(seed),decks:1,pos:0,used:[]};startRound(s);return s}
 function startRound(s){const f=v=>Array(s.n).fill(v);
-  s.round++;s.phase='bet';s.fold=f(false);s.bet=f(0);s.acted=f(false);s.last=f('');s.cards=f(null);s.res=null;s.quick=false;s.mixed=false;
+  s.round++;s.phase='bet';s.fold=f(false);s.bet=f(0);s.acted=f(false);s.last=f('');s.allin=f(false);s.inv=f(0);s.dead=s.carry;s.cards=f(null);s.res=null;s.quick=false;s.mixed=false;
   s.pot=s.carry;s.carry=0;
   for(const i of all(s))if(s.chips[i]<1)s.out[i]=true;
   const m=s.out.filter(o=>!o).length;
   if(s.pos+m>52){s.deck=shuffle(s.seed+'/'+(++s.decks));s.pos=0;s.mixed=true} // 남은 카드가 모자라면 52장을 다시 섞어요
   s.used=s.deck.slice(0,s.pos);
   for(const i of all(s)){if(s.out[i])continue;
-    const a=Math.min(ANTE,s.chips[i]);s.chips[i]-=a;s.pot+=a;s.cards[i]=s.deck[s.pos++]}
-  s.turn=(s.round-1)%s.n;while(s.out[s.turn])s.turn=(s.turn+1)%s.n;
-  if(cap(s)<1){s.quick=true;show(s)}
+    const a=Math.min(ANTE,s.chips[i]);s.chips[i]-=a;s.pot+=a;s.inv[i]=a;s.allin[i]=s.chips[i]<1;s.cards[i]=s.deck[s.pos++]}
+  if(movers(s).length<2){s.quick=true;show(s);return}
+  s.turn=(s.round-1)%s.n;while(s.out[s.turn]||s.chips[s.turn]<1)s.turn=(s.turn+1)%s.n;
 }
 function show(s){
-  const z=()=>Array(s.n).fill(0),L=live(s),pen=z(),gain=z(),award=z();s.phase='show';
-  const top=Math.max(...L.map(i=>rank(s.cards[i]))),w=L.filter(i=>rank(s.cards[i])===top),pot=s.pot;
+  const z=()=>Array(s.n).fill(0),L=live(s),pen=z(),gain=z(),award=z(),back=z();s.phase='show';
+  // 아무도 못 따라온 칩은 돌려줘요
+  const top=Math.max(...L.map(i=>s.inv[i])),lead=L.filter(i=>s.inv[i]===top);
+  if(lead.length===1){const o=Math.max(0,...all(s).filter(i=>i!==lead[0]).map(i=>s.inv[i])),x=top-o;if(x>0){back[lead[0]]=x;s.inv[lead[0]]-=x;s.pot-=x}}
+  // 낸 만큼만 겨루기: 적게 낸 사람 금액부터 층층이 나눠 층마다 승자를 정해요
+  const pot=s.pot,ties=[];let low=0,main=null;const lv=[...new Set(L.map(i=>s.inv[i]))].sort((a,b)=>a-b);
+  lv.forEach((v,k)=>{const last=k===lv.length-1;let sum=k?0:s.dead;for(const i of all(s))sum+=Math.max(0,(last?s.inv[i]:Math.min(s.inv[i],v))-low);low=v;
+    const E=L.filter(i=>s.inv[i]>=v),b=Math.max(...E.map(i=>rank(s.cards[i]))),w=E.filter(i=>rank(s.cards[i])===b);main??=w;
+    if(w.length===1)award[w[0]]+=sum;else ties.push([w,sum])});
   // 무승부는 다음 판으로 넘기되, 비긴 사람 중 칩이 0개인 사람이 있으면 바로 나눠요
-  const split=w.length>1&&w.some(i=>s.chips[i]<1);
-  if(w.length===1)award[w[0]]=pot;else if(split)w.forEach((i,k)=>award[i]=Math.floor(pot/w.length)+(k<pot%w.length?1:0));else s.carry=pot;
+  let split=false;for(const[w,sum]of ties){if(w.some(i=>s.chips[i]+back[i]+award[i]<1)||split){split=true;w.forEach((i,k)=>award[i]+=Math.floor(sum/w.length)+(k<sum%w.length?1:0))}else s.carry+=sum}
   // A를 들고 다이: 10개를 상대 수로 나눠 주고 나머지는 버려요
   for(const i of all(s))if(!s.out[i]&&s.fold[i]&&rank(s.cards[i])===14){const to=all(s).filter(k=>k!==i&&!s.out[k]&&!s.kick?.includes(k)),p=Math.min(10,s.chips[i]),e=Math.floor(p/to.length);pen[i]+=p;for(const k of to)gain[k]+=e}
-  for(const i of all(s)){s.chips[i]+=award[i]+gain[i]-pen[i];if(!s.out[i]&&s.chips[i]<1)s.outAt[i]=s.round}
+  for(const i of all(s)){s.chips[i]+=award[i]+gain[i]+back[i]-pen[i];if(!s.out[i]&&s.chips[i]<1)s.outAt[i]=s.round}
   s.over=s.chips.filter(c=>c>0).length<2;
   if(s.over&&s.carry){const k=s.chips.findIndex(c=>c>0);s.chips[k]+=s.carry;award[k]+=s.carry;s.carry=0}
-  s.res={w,pot,pen,gain,award,split};
+  const win=all(s).filter(i=>award[i]>0);
+  s.res={w:win.length?win:main,pot,pen,gain,award,back,split};
 }
-// 행동 한 글자: c 체크·콜, f 다이, p 삥, h 하프, u 풀, n 다음 판, k 내보내기
-const KIND={p:'삥',h:'하프',u:'풀'};
-function raiseBy(s,k){const top=level(s),P=s.pot+top-s.bet[s.turn];
-  return Math.min(cap(s)-top,Math.max(1,k==='p'?ANTE:k==='h'?Math.floor(P/2):P))}
+// 행동 한 글자: c 체크·콜, f 다이, p 삥, h 하프, u 풀, n 다음 판, k 내보내기, a 올인
+const KIND={p:'삥',h:'하프',u:'풀',a:'올인'};
+const canRaise=s=>s.chips[s.turn]>level(s)-s.bet[s.turn]&&movers(s).length>1;
+function raiseBy(s,k){const i=s.turn,need=level(s)-s.bet[i],P=s.pot+need,max=s.chips[i]-need;
+  return k==='a'?max:Math.min(max,Math.max(1,k==='p'?ANTE:k==='h'?Math.floor(P/2):P))}
 function step(s,a){
   if(a==='n'){if(s.phase==='show'){if(s.over)s.phase='end';else startRound(s)}return s}
   if(s.phase!=='bet')return s;
   const i=s.turn,top=level(s);
-  if(a==='k'){s.pot+=s.chips[i];s.chips[i]=0;s.fold[i]=true;s.kick=[...(s.kick||[]),i];s.last[i]='나감'}
-  else if(a==='f'){s.fold[i]=true;s.last[i]='다이'}
-  else if(a==='c'){const d=top-s.bet[i];s.chips[i]-=d;s.bet[i]+=d;s.pot+=d;s.last[i]=d?'콜':'체크'}
-  else if(KIND[a]){const v=raiseBy(s,a);if(v<1)return s;
-    const d=top+v-s.bet[i];s.chips[i]-=d;s.bet[i]+=d;s.pot+=d;s.last[i]=KIND[a]+' +'+v;s.acted.fill(false)}
+  if(a==='a'&&!canRaise(s))a='c';
+  if(a==='k'){s.pot+=s.chips[i];s.dead+=s.chips[i];s.chips[i]=0;s.fold[i]=true;s.kick=[...(s.kick||[]),i];s.last[i]='나감'}
+  else if(a==='f'){s.fold[i]=true;s.last[i]='다이';s.ev.push(['die',i])}
+  else if(a==='c'||KIND[a]){let d=Math.min(top-s.bet[i],s.chips[i]),v=0;
+    if(a!=='c'){if(!canRaise(s))return s;v=raiseBy(s,a);d+=v;s.acted.fill(false)}
+    s.chips[i]-=d;s.bet[i]+=d;s.inv[i]+=d;s.pot+=d;
+    if(d&&s.chips[i]<1){s.allin[i]=true;s.last[i]='올인';s.ev.push(['allin',i])}
+    else s.last[i]=v?KIND[a]+' +'+v:d?'콜':'체크'}
   else return s;
-  s.acted[i]=true;const L=live(s);
-  if(L.length===1||L.every(k=>s.acted[k]))show(s);
-  else do s.turn=(s.turn+1)%s.n;while(s.out[s.turn]||s.fold[s.turn]);
+  s.acted[i]=true;const L=live(s),M=movers(s),lv=level(s);
+  if(L.length===1||M.every(k=>s.bet[k]>=lv&&(s.acted[k]||M.length===1)))show(s);
+  else do s.turn=(s.turn+1)%s.n;while(s.out[s.turn]||s.fold[s.turn]||s.chips[s.turn]<1);
   return s}
 const replay=(seed,n,log)=>[...log].reduce(step,newGame(seed,n));
 function botMove(s){ // 봇도 자기 카드는 보지 않아요
   const i=s.turn,seen=new Set([...s.used,...s.cards.filter((c,k)=>k!==i&&c!=null)]),opp=live(s).filter(k=>k!==i),top=Math.max(...opp.map(k=>rank(s.cards[k])));
   let w=0,t=0;for(let c=0;c<52;c++)if(!seen.has(c)){if(rank(c)>top)w++;else if(rank(c)===top)t++}
-  const p=(w+t/2)/(52-seen.size),cost=level(s)-s.bet[i],room=cap(s)-level(s),r=Math.random();
+  const p=(w+t/2)/(52-seen.size),cost=Math.min(level(s)-s.bet[i],s.chips[i]),r=Math.random();
   if(cost>0&&p<cost/(s.pot+cost)+(r-.5)*.3)return'f';
-  if(room>0&&level(s)<60&&r<p*.55+.06)return p>.7&&Math.random()<.4?'u':Math.random()<.5?'h':'p';
+  if(canRaise(s)&&level(s)<60&&r<p*.55+.06)return p>.85&&Math.random()<.25?'a':p>.7&&Math.random()<.4?'u':Math.random()<.5?'h':'p';
   return'c'}
 /*END*/
 </script>
@@ -230,7 +261,7 @@ function botMove(s){ // 봇도 자기 카드는 보지 않아요
 {
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const box=st=>({get(k){try{return JSON.parse(st().getItem(k))}catch{return null}},set(k,v){try{v==null?st().removeItem(k):st().setItem(k,JSON.stringify(v))}catch{}}});
-const store=box(()=>localStorage),tab=box(()=>sessionStorage),KEY='ip7-session';
+const store=box(()=>localStorage),tab=box(()=>sessionStorage),KEY='ip8-session';
 const rnd=()=>Math.random().toString(36).slice(2,12);
 let ses=null,S=null,botT=0,confirmLeave=false; // ses: {mode,code,pid,name,ok,join,st}, st: {g,seed,who:[[pid,이름]],log}
 let prev=null,revKey='',revT=0,awT=0,seats=[];
@@ -241,16 +272,51 @@ const SUIT=['♠','♦','♥','♣'],RN=r=>r===14?'A':r===13?'K':r===12?'Q':r===
 const VS='\uFE0E',front=c=>`<i>${RN(rank(c))}</i><u>${SUIT[c/13|0]+VS}</u>`;
 const cardHtml=c=>`<div class="cd${c==null?'':' up'}"><div><span class="bk"></span><span class="fr${c!=null&&red(c)?' r':''}">${c==null?'':front(c)}</span></div></div>`;
 $('art').innerHTML=cardHtml(12)+cardHtml(null)+cardHtml(36);
-const G='<g fill="none" stroke="#1a1f27" stroke-width="3"><circle cx="46" cy="90" r="11"/><circle cx="74" cy="90" r="11"/><path d="M57 89h6"/></g>',LONG='M20 112Q14 26 60 26Q106 26 100 112Z',SHORT='M26 70Q20 34 44 28Q60 14 80 28Q102 36 94 70Z',CURL='M10 44A16 16 0 0 1 40 34Q60 24 80 34A16 16 0 0 1 110 44Q108 62 92 62L28 62Q12 62 10 44Z';
-const looks=[
- {skin:'#e8b88f',shade:'#cb9168',hair:'#2a1714',top:'#4e88a5',back:LONG,extra:''},
- {skin:'#c98a5e',shade:'#a96c43',hair:'#10181f',top:'#8c3a48',back:SHORT,extra:'<path d="M48 111Q60 105 72 111Q60 118 48 111Z" fill="#10181f"/>'},
- {skin:'#efc9a8',shade:'#d3a07a',hair:'#a4562a',top:'#b9b2a3',back:CURL,extra:G},
- {skin:'#8f5a3c',shade:'#70432b',hair:'#1b1210',top:'#c9a24a',back:CURL,extra:''},
- {skin:'#f0cdb0',shade:'#d6a684',hair:'#d8c08a',top:'#6b4d8f',back:LONG,extra:''},
- {skin:'#dba67c',shade:'#bb8158',hair:'#8d949c',top:'#2f6b57',back:SHORT,extra:G+'<path d="M40 114Q60 138 80 114Q74 130 60 130Q46 130 40 114Z" fill="#8d949c"/>'}];
-const face=i=>{const f=looks[i];return `<svg viewBox="4 22 112 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="${f.back}" fill="${f.hair}"/><path d="M4 160Q10 134 44 130V116H76V130Q110 134 116 160Z" fill="${f.top}"/><path d="M47 116H73V130Q60 140 47 130Z" fill="${f.shade}"/><path d="M30 70Q30 42 60 42Q90 42 90 70V97Q90 127 60 127Q30 127 30 97Z" fill="${f.skin}"/><path d="M90 70V97Q90 127 60 127Q80 118 80 60Z" fill="${f.shade}" opacity=".6"/><path d="M29 76Q26 38 60 38Q94 38 91 76Q84 58 66 56Q44 62 29 76Z" fill="${f.hair}"/><circle cx="46" cy="90" r="4" fill="#14100f"/><circle cx="74" cy="90" r="4" fill="#14100f"/>${f.extra}<path d="M52 116Q61 121 69 114" fill="none" stroke="#14100f" stroke-width="3" stroke-linecap="round"/></svg>`};
-
+/* 캐릭터 6명: 코드로 그린 그림. 자세는 idle, allin, die, win */
+const CH=[
+ {n:'레오',d:'서양 남자',v:.75,skin:'#f0c4a2',sh:'#d39a76',hair:'#7a5230',hl:'#a27546',eye:'#3f7fa8',lip:'#b8705c',cloth:'#2d3a52',cs:'#1d2739',inn:'#eef0f2',acc:'#9c2b35',m:1,
+  back:'',front:'M66 76Q58 34 94 27Q136 20 136 60Q136 70 133 78Q131 62 123 55Q102 58 84 47Q73 56 70 78Z',shine:'M80 40Q98 29 120 36Q100 36 86 46Z'},
+ {n:'클로이',d:'서양 여자',v:1.25,skin:'#f8d6bf',sh:'#e0a98b',hair:'#a5472a',hl:'#cf7044',eye:'#3f8c68',lip:'#c43d4b',cloth:'#0f6b57',cs:'#0a4a3d',inn:'',acc:'#f1e3c0',m:0,
+  back:'M100 24Q54 24 57 76Q46 100 56 122Q48 142 62 154Q78 156 86 134L114 134Q122 156 138 154Q152 142 144 122Q154 100 143 76Q146 24 100 24Z',front:'M66 84Q62 42 92 34Q134 28 135 84Q131 62 112 48Q104 44 94 42Q88 60 66 84Z',shine:'M76 52Q84 38 100 36Q88 44 82 58Z'},
+ {n:'준',d:'동양 남자',v:.85,skin:'#efc6a0',sh:'#d09c74',hair:'#17191f',hl:'#3b4150',eye:'#3a2418',lip:'#b56a58',cloth:'#4a4f5a',cs:'#343842',inn:'#15171c',acc:'',m:1,
+  back:'',front:'M65 78Q56 28 100 26Q144 28 135 78Q133 66 129 60Q121 64 116 55Q110 66 100 60Q92 66 88 54Q82 64 72 61Q67 66 65 78Z',shine:'M78 42Q92 31 114 36Q96 38 84 48Z'},
+ {n:'유나',d:'동양 여자',v:1.35,skin:'#f6d3b4',sh:'#dca583',hair:'#1b171c',hl:'#4a3f50',eye:'#40281c',lip:'#c93a52',cloth:'#a01f3a',cs:'#741428',inn:'#f4eee6',acc:'#e9d9a8',m:0,
+  back:'M100 25Q56 24 58 80L55 146Q68 152 80 144L120 144Q132 152 145 146L142 80Q144 24 100 25Z',front:'M66 82Q60 32 100 31Q140 32 134 82Q131 66 126 62Q118 65 110 63Q100 66 90 63Q80 65 74 62Q69 66 66 82Z',shine:'M76 47Q98 37 124 47Q100 43 78 53Z'},
+ {n:'마커스',d:'흑인 남자',v:.6,skin:'#80502f',sh:'#5f381f',hair:'#15100e',hl:'#2f2521',eye:'#2a1710',lip:'#7a3f33',cloth:'#c08a2b',cs:'#94681c',inn:'#17181c',acc:'',m:1,
+  back:'',front:'M67 68Q64 33 100 31Q136 33 133 68Q129 52 119 49Q100 46 81 49Q71 52 67 68Z',shine:'',beard:'M69 84Q73 109 90 118Q100 122 110 118Q127 109 131 84Q127 98 117 99Q100 94 83 99Q73 98 69 84Z'},
+ {n:'니아',d:'흑인 여자',v:1.15,skin:'#9a6240',sh:'#744527',hair:'#231613',hl:'#4a322b',eye:'#33190f',lip:'#a8324a',cloth:'#64388c',cs:'#472566',inn:'',acc:'#e8c25a',m:0,
+  back:'M100 8Q118 4 130 16Q148 18 150 36Q164 48 156 64Q162 82 148 92Q142 108 126 104L74 104Q58 108 52 92Q38 82 44 64Q36 48 50 36Q52 18 70 16Q82 4 100 8Z',front:'M66 74Q62 40 100 38Q138 40 134 74Q131 62 122 56Q112 60 100 55Q88 60 78 56Q69 62 66 74Z',shine:'M62 40Q74 24 92 22Q74 32 68 48Z'}];
+let uid=0;
+function person(c,pose='idle',crop){
+  const p=CH[c]||CH[0],id='k'+(++uid),I='#17110f',female=!p.m,up=pose==='win',dn=pose==='die',go=pose==='allin';
+  const face=female?'M69 70Q68 38 100 38Q132 38 131 70L130 84Q126 106 108 117Q100 121 92 117Q74 106 70 84Z':'M68 70Q67 38 100 38Q133 38 132 70L131 88Q128 109 111 118Q100 122 89 118Q72 109 69 88Z';
+  const eye=x=>{if(dn)return`<path d="M${x-7} 79q7 5 14 0" fill="none" stroke="${I}" stroke-width="2.600" stroke-linecap="round"/>`;
+    if(up)return`<path d="M${x-7} 81q7-8 14 0" fill="none" stroke="${I}" stroke-width="2.800" stroke-linecap="round"/>`;
+    const s=x<100?-1:1;return`<ellipse cx="${x}" cy="79" rx="6.600" ry="${go?3.8:4.6}" fill="#fff"/><circle cx="${x+(go?0:.6)}" cy="79" r="3.700" fill="${p.eye}"/><circle cx="${x+(go?0:.6)}" cy="79" r="1.900" fill="#0d0908"/><circle cx="${x+1.6}" cy="77.500" r="1.100" fill="#fff"/><path d="M${x-7.4} ${79-s*-.4}Q${x} ${go?72.5:71.5} ${x+7.4} ${79-s*.4}" fill="none" stroke="${I}" stroke-width="${female?2.8:2}" stroke-linecap="round"/>${female?`<path d="M${x+s*6.6} 77.500l${s*3.6}-3" stroke="${I}" stroke-width="2" stroke-linecap="round"/>`:''}`};
+  const bw=female?2.4:3.6,by=up?64:66,brow=[[78,go?-3:dn?3:1,94,go?3:dn?-3:0],[106,go?3:dn?-3:0,122,go?-3:dn?3:1]].map(([a,ya,b,yb])=>`<path d="M${a} ${by+ya}Q${(a+b)/2} ${by-3+(ya+yb)/2} ${b} ${by+yb}" fill="none" stroke="${p.hair}" stroke-width="${bw}" stroke-linecap="round"/>`).join('');
+  const mouth=up||go?`<path d="M${go?89:87} ${go?101:99}Q100 ${go?103:102} ${go?113:113} ${go?98:99}Q${go?110:109} 112 100 112Q91 111 ${go?89:87} ${go?101:99}Z" fill="#5a1a1c"/><path d="M${go?91:89} ${go?102:100.5}Q100 ${go?104:103} ${go?111.5:111} ${go?99.5:100.5}L${go?110:109} 104.500Q100 107 92 105Z" fill="#fff"/>`
+    :dn?`<path d="M91 106Q100 100 109 106" fill="none" stroke="${p.lip}" stroke-width="3" stroke-linecap="round"/>`
+    :female?`<path d="M90 102Q95 98.500 100 100.500Q105 98.500 110 102Q100 109 90 102Z" fill="${p.lip}"/><path d="M90 102Q100 104 110 102" fill="none" stroke="#0005" stroke-width="1"/>`:`<path d="M90 103Q100 107 111 102" fill="none" stroke="${p.lip}" stroke-width="3" stroke-linecap="round"/>`;
+  const body=`<path d="M24 204Q27 148 72 137L87 130H113L128 137Q173 148 176 204Z" fill="${p.cloth}"/><path d="M128 137Q173 148 176 204H140Q146 164 128 137Z" fill="${p.cs}"/>`;
+  const neck=`<path d="M86 106H114V134Q100 146 86 134Z" fill="${p.skin}"/><path d="M86 114Q102 128 114 112V126Q100 132 86 124Z" fill="${p.sh}"/>`;
+  const wear=c===0?`<path d="M84 130L100 156L116 130Z" fill="${p.inn}"/><path d="M84 131L100 172L116 131L124 137L104 204H96L76 137Z" fill="${p.inn}"/><path d="M95 146h10l2 8-4 46h-6l-4-46Z" fill="${p.acc}"/><path d="M76 136L68 158L82 164L98 200L88 200L58 158Z M124 136L132 158L118 164L102 200L112 200L142 158Z" fill="${p.cs}"/>`
+    :c===1?`<path d="M74 136L87 129Q100 142 113 129L126 136Q120 166 100 170Q80 166 74 136Z" fill="${p.skin}"/><path d="M76 134Q100 158 124 134" fill="none" stroke="${p.acc}" stroke-width="2.500"/><circle cx="100" cy="148" r="4" fill="#e9c863"/>`
+    :c===2?`<path d="M84 122Q100 131 116 122L118 140L108 204H92L82 140Z" fill="${p.inn}"/><path d="M80 134L70 162L96 204H84L58 160Z M120 134L130 162L104 204H116L142 160Z" fill="${p.cs}"/>`
+    :c===3?`<path d="M82 131L100 160L118 131Z" fill="${p.inn}"/><path d="M80 134L100 166L120 134L126 138L104 204H96L74 138Z" fill="${p.inn}"/><path d="M78 134L66 158L98 204H86L56 156Z M122 134L134 158L102 204H114L144 156Z" fill="${p.cs}"/>`
+    :c===4?`<path d="M84 130L100 156L116 130Z" fill="${p.inn}"/><path d="M84 129L100 160L116 129L124 137L104 204H96L76 137Z" fill="${p.inn}"/><path d="M76 136L68 158L82 164L98 200H88L58 158Z M124 136L132 158L118 164L102 200H112L142 158Z" fill="${p.cs}"/><path d="M36 168l14-5 1 9-14 4Z" fill="#f6f3ec" opacity="0"/>`
+    :`<path d="M66 140L87 129Q100 140 113 129L134 140Q124 160 100 160Q76 160 66 140Z" fill="${p.skin}"/><path d="M82 132Q100 152 118 132" fill="none" stroke="${p.acc}" stroke-width="3"/>`;
+  const ring=female&&p.acc?(c===5?`<g fill="none" stroke="${p.acc}" stroke-width="2.600"><circle cx="66" cy="102" r="8"/><circle cx="134" cy="102" r="8"/></g>`:`<g fill="${p.acc}"><circle cx="67" cy="96" r="3.200"/><circle cx="133" cy="96" r="3.200"/></g>`):'';
+  const arm=(d,s)=>`<path d="${d}" fill="none" stroke="${s?p.cs:p.cloth}" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const hand=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-10 8V-4Q-10-9-6-9T-3-5V-9Q-2-13 1-12T4-8Q6-12 9-9T10-2V8Q6 14 0 14T-10 8Z" fill="${p.skin}"/><path d="M-3-5V2M4-8V2" stroke="${p.sh}" stroke-width="1.600" stroke-linecap="round"/><path d="M-10 2Q-15-1-14-6T-9-5" fill="${p.skin}"/></g>`;
+  const chip=(x,y,n,col)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x} ${y-i*6})"><ellipse cy="4" rx="16" ry="6" fill="#0006"/><ellipse cy="2" rx="16" ry="6" fill="${col}"/><ellipse rx="16" ry="6" fill="#f6f3ec"/><ellipse rx="12" ry="4.300" fill="${col}"/></g>`).join('');
+  const arms=go?arm('M50 160Q24 180 60 186')+arm('M150 160Q176 180 140 186',1)+chip(82,194,4,'#b22a33')+chip(118,194,5,'#23745a')+chip(100,200,3,'#2c5f94')+hand(62,184,62,1.15)+`<g transform="matrix(-1 0 0 1 200 0)">${hand(62,184,62,1.15)}</g>`
+    :dn?arm('M50 160Q28 188 58 194')+`<g transform="translate(66 186) rotate(-24)"><rect x="-13" y="-19" width="27" height="38" rx="4" fill="#f6f3ec"/><rect x="-10" y="-16" width="21" height="32" rx="2" fill="#7c1d24"/></g>`+hand(58,196,40)+arm('M150 164Q182 128 146 88',1)+hand(130,68,-62,1.2)
+    :up?arm('M50 158Q14 140 28 78')+arm('M150 158Q186 140 172 78',1)+`<g>${hand(28,62,8,1.2)}<g transform="matrix(-1 0 0 1 200 0)">${hand(28,62,8,1.2)}</g></g>`
+    :'';
+  const head=`<g${dn?' transform="rotate(9 100 118) translate(0 5)"':go?' transform="translate(0 4)"':up?' transform="rotate(-4 100 118)"':''}><ellipse cx="68" cy="84" rx="6" ry="9" fill="${p.sh}"/><ellipse cx="132" cy="84" rx="6" ry="9" fill="${p.sh}"/>${ring}<path d="${face}" fill="${p.skin}"/><clipPath id="${id}"><path d="${face}"/></clipPath><g clip-path="url(#${id})"><path d="M118 34H140V126H96Q126 112 118 34Z" fill="${p.sh}" opacity=".45"/>${female?`<circle cx="80" cy="94" r="8" fill="${p.lip}" opacity=".16"/><circle cx="120" cy="94" r="8" fill="${p.lip}" opacity=".16"/>`:''}</g>${p.beard?`<path d="${p.beard}" fill="${p.hair}" opacity=".88"/><path d="M89 97Q100 92 111 97L110 100Q100 96 90 100Z" fill="${p.hair}"/>`:''}${eye(86)}${eye(114)}${brow}<path d="M101 80Q97 91 99 93Q102 95 105 93" fill="none" stroke="${p.sh}" stroke-width="2.200" stroke-linecap="round"/>${mouth}<path d="${p.front}" fill="${p.hair}"/>${p.shine?`<path d="${p.shine}" fill="${p.hl}" opacity=".75"/>`:''}${dn?'<path d="M140 50q6 9 0 12q-6-3 0-12Z" fill="#8fd0f0"/>':''}</g>`;
+  const bk=p.back?`<path d="${p.back}" fill="${p.hair}"${dn?' transform="rotate(5 100 118)"':''}/>`:'';
+  return `<svg viewBox="${crop?(pose==='idle'?'38 16 124 124':'16 8 168 168'):'0 0 200 204'}" aria-hidden="true">${bk}${body}${neck}${wear}${head}${arms}</svg>`}
+let pickCh=store.get('ip8-ch')??0;if(!CH[pickCh])pickCh=0;
 const view=v=>{for(const k of['home','lobby','game'])$(k).hidden=k!==v;scrollTo(0,0)};
 const panel=p=>{for(const k of['modes','fnet','fbot'])$(k).hidden=k!==p;note('')};
 const note=(t,w='hmsg')=>{$(w).textContent=t;$(w).hidden=!t};
@@ -265,7 +331,7 @@ $('grule').onclick=$('lrule').onclick=()=>rules();
 
 /* 연결: 서버는 말만 전해 주고, 게임 상태는 각자 폰이 통째로 들고 있어요.
    여러 무료 서버에 동시에 보내므로 하나가 막혀도 이어지고, 놓친 사람은 다른 폰이 다시 알려줘요. */
-const MQ=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],RELAY=['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub','wss://relay.damus.io'],ROOT='ip7kr-';
+const MQ=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],RELAY=['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub','wss://relay.damus.io'],ROOT='ip8kr-';
 function openBus(code,take,changed){
   const topic=ROOT+code,mq=[],rl=[],sk=nkey(),seen=new Set();let dead=false,stamp=0;
   const feed=(s,at)=>{let m;try{m=JSON.parse(s)}catch{return}if(!dead&&m&&typeof m==='object')take(m,at)};
@@ -291,15 +357,15 @@ let bus=null,people=new Map(),beat=0,tick=0,lastHi=0,lastSt=0,stT=0,shown='';
 const now=()=>Date.now();
 let entered=0;const left=new Set(); // 막 들어왔을 땐 아직 소식을 못 들은 사람을 자리 비움으로 보지 않아요
 const away=p=>{const x=people.get(p);return p!==ses.pid&&(left.has(p)||now()-(x?x.at:entered)>(!x||x.m?20000:50000)&&now()-entered>8000)};
-const hi=keep=>{if(!bus||!ses)return;lastHi=now();bus.send({k:'hi',p:ses.pid,n:ses.name,j:ses.join,ok:ses.ok,m:bus.fast()?1:0,g:ses.st?.g||0,c:ses.st?.log.length||0},keep)};
+const hi=keep=>{if(!bus||!ses)return;lastHi=now();bus.send({k:'hi',p:ses.pid,n:ses.name,a:ses.ch,j:ses.join,ok:ses.ok,m:bus.fast()?1:0,g:ses.st?.g||0,c:ses.st?.log.length||0},keep)};
 const tell=keep=>{if(bus&&ses?.st){lastSt=now();bus.send({k:'st',p:ses.pid,...ses.st},keep)}};
-const okSt=m=>Number.isFinite(m.g)&&now()-m.g<12*3600e3&&m.g<now()+3600e3&&typeof m.seed==='string'&&typeof m.log==='string'&&m.log.length<30000&&/^[cfphunk]*$/.test(m.log)&&Array.isArray(m.who)&&m.who.length>=2&&m.who.length<=MAXP&&m.who.every(w=>Array.isArray(w)&&typeof w[0]==='string'&&typeof w[1]==='string');
+const okSt=m=>Number.isFinite(m.g)&&now()-m.g<12*3600e3&&m.g<now()+3600e3&&typeof m.seed==='string'&&typeof m.log==='string'&&m.log.length<30000&&/^[cfphunka]*$/.test(m.log)&&Array.isArray(m.who)&&m.who.length>=2&&m.who.length<=MAXP&&m.who.every(w=>Array.isArray(w)&&typeof w[0]==='string'&&typeof w[1]==='string'&&CH[w[2]]);
 const newer=(a,b)=>!b||a.g>b.g||a.g===b.g&&(a.seed!==b.seed?a.seed>b.seed:a.log.length>b.log.length||a.log.length===b.log.length&&a.log<b.log);
 function take(m,at){
   if(!ses||ses.mode!=='net'||typeof m.p!=='string'||m.p===ses.pid)return;
   if(m.k==='hi'){const old=people.get(m.p);if(old&&old.at>at)return;
     if(!old&&(now()-at>1800e3))return;
-    left.delete(m.p);people.set(m.p,{n:String(m.n||'').slice(0,8),j:+m.j||0,ok:!!m.ok,m:!!m.m,at});
+    left.delete(m.p);people.set(m.p,{n:String(m.n||'').slice(0,8),a:CH[m.a]?m.a:0,j:+m.j||0,ok:!!m.ok,m:!!m.m,at});
     const g=ses.st?.g||0,c=ses.st?.log.length||0,live=now()-at<15000;
     if(live&&(m.g<g||m.g===g&&m.c<c)){if(!stT)stT=setTimeout(()=>{stT=0;tell(false)},150+Math.random()*500)}
     else if(live&&(m.g>g||m.g===g&&m.c>c)&&now()-lastHi>1200)hi();
@@ -307,22 +373,22 @@ function take(m,at){
     look()}
   else if(m.k==='bye'){const old=people.get(m.p);if(old&&old.at<=at+1500){people.delete(m.p);left.add(m.p);look()}}
   else if(m.k==='st'&&okSt(m)){const x=people.get(m.p);if(x&&at>x.at)x.at=at;
-    const st={g:m.g,seed:m.seed,who:m.who.map(w=>[w[0],w[1].slice(0,8)]),log:m.log};if(newer(st,ses.st))adopt(st)}
+    const st={g:m.g,seed:m.seed,who:m.who.map(w=>[w[0],w[1].slice(0,8),w[2]]),log:m.log};if(newer(st,ses.st))adopt(st)}
 }
 function adopt(st){const fresh=!ses.st||ses.st.g!==st.g||ses.st.seed!==st.seed;ses.st=st;save();
   const seat=st.who.findIndex(w=>w[0]===ses.pid);
   if(seat<0||!ses.ok){if($('lobby').hidden)view('lobby');look();return}
   if(fresh||$('game').hidden){if($('rules').open&&!after)$('rules').close();play()}else{S=replay(st.seed,st.who.length,st.log);draw()}}
 // 지금 같이 할 수 있는 사람: 규칙을 확인했고 접속해 있는 순서대로 6명
-const ready=()=>[[ses.pid,{n:ses.name,j:ses.join,ok:ses.ok}],...[...people].filter(([p,x])=>x.ok&&!away(p))].filter(([,x])=>x.ok).sort((a,b)=>a[1].j-b[1].j||(a[0]<b[0]?-1:1)).slice(0,MAXP);
-function start(){const r=ready();if(r.length<2)return;const st={g:Math.max(now(),(ses.st?.g||0)+1),seed:rnd()+rnd(),who:r.map(([p,x])=>[p,x.n]),log:''};adopt(st);tell(true)}
+const ready=()=>[[ses.pid,{n:ses.name,a:ses.ch,j:ses.join,ok:ses.ok}],...[...people].filter(([p,x])=>x.ok&&!away(p))].filter(([,x])=>x.ok).sort((a,b)=>a[1].j-b[1].j||(a[0]<b[0]?-1:1)).slice(0,MAXP);
+function start(){const r=ready();if(r.length<2)return;const st={g:Math.max(now(),(ses.st?.g||0)+1),seed:rnd()+rnd(),who:r.map(([p,x])=>[p,x.n,x.a]),log:''};adopt(st);tell(true)}
 function look(){ // 바뀐 게 있을 때만 다시 그려요
   if(!ses||ses.mode!=='net')return;
   if(!$('game').hidden){const t=S?.phase==='bet'?ses.st.who[S.turn][0]:'',k=[S?.phase==='end'?ready().length:'',t&&away(t)].join();if(k!==shown){shown=k;draw()}return}
-  const list=[[ses.pid,{n:ses.name,j:ses.join,ok:ses.ok}],...people].sort((a,b)=>a[1].j-b[1].j),n=ready().length,st=ses.st;
+  const list=[[ses.pid,{n:ses.name,a:ses.ch,j:ses.join,ok:ses.ok}],...people].sort((a,b)=>a[1].j-b[1].j),n=ready().length,st=ses.st;
   const run=st&&!st.who.some(w=>w[0]===ses.pid)&&replay(st.seed,st.who.length,st.log).phase!=='end'&&st.who.some(w=>!away(w[0]));
-  const h=list.map(([p,x])=>`<div><strong>${esc(x.n||'이름 없음')}${p===ses.pid?' (나)':''}</strong><span>${away(p)?'자리 비움':x.ok?'준비 완료':'규칙 읽는 중'}</span></div>`).join('');
-  if($('seats').innerHTML!==h&&$('seats').dataset.h!==h){$('seats').innerHTML=h;$('seats').dataset.h=h}
+  const h=list.map(([p,x])=>`<div>${person(x.a,'idle',1)}<strong>${esc(x.n||'이름 없음')}${p===ses.pid?' (나)':''}</strong><span>${away(p)?'자리 비움':x.ok?'준비 완료':'규칙 읽는 중'}</span></div>`).join('');
+  const hk=JSON.stringify(list.map(([p,x])=>[p,x.n,x.a,x.ok,away(p)]));if($('seats').dataset.h!==hk){$('seats').innerHTML=h;$('seats').dataset.h=hk}
   $('lgo').disabled=n<2||run;$('lgo').textContent=n<2?'한 명 더 들어오면 시작할 수 있어요':`${n}명으로 시작하기`;
   note(run?'친구들이 먼저 시작했어요. 이번 게임이 끝나고 “한 번 더”를 누르면 같이 할 수 있어요.':'','lmsg');
   $('net').textContent=bus?.up()?(list.length<2?'연결됐어요. 친구를 기다리는 중이에요. 코드로 들어왔다면 숫자가 맞는지 확인해 주세요.':'연결됐어요.'):'서버에 연결하는 중이에요…';
@@ -345,11 +411,17 @@ addEventListener('online',()=>bus?.wake());
 /* 진행 */
 const key=()=>ses.st.g+'/'+S.round,meSeat=()=>ses.st.who.findIndex(w=>w[0]===ses.pid),nm=i=>ses.st.who[i][1]||(i+1)+'번';
 function still(){clearTimeout(botT);clearTimeout(revT);clearTimeout(awT);revT=0;document.querySelectorAll('.fly').forEach(e=>e.remove())}
-function play(){still();prev=null;revKey='';const{seed,who,log}=ses.st,n=who.length,me=meSeat();S=replay(seed,n,log);
+function play(){still();clearTimeout(cutT);$('cut').hidden=true;prev=null;revKey='';const{seed,who,log}=ses.st,n=who.length,me=meSeat();S=replay(seed,n,log);evAt=S.ev.length;
   const o=$('opps');o.className=n>3?n===5?'many four':'many':'';o.style.setProperty('--k',n-1);o.innerHTML=Array.from({length:n-1},(_,k)=>`<div class="p o${n===6?k+1:0}"></div>`).join('');
   seats=[$('me'),...o.children];
-  seats.forEach((e,k)=>e.innerHTML=cardHtml(null)+`<div class="w">${face((me+k)%n)}<strong></strong><span></span><em></em></div>`);
+  seats.forEach((e,k)=>e.innerHTML=cardHtml(null)+`<div class="w"><div class="pic"></div><strong></strong><span></span><em></em></div>`);
   view('game');draw()}
+// 캐릭터 자세: 다이, 올인, 승리 때 바뀌어요
+function pose(i,p){const e=seatEl(i).querySelector('.pic');if(e.dataset.p===p)return;e.dataset.p=p;e.innerHTML=person(ses.st.who[i][2],p,1)}
+let evAt=0,cutT=0;
+function cutIn(kind,i,extra=''){const c=ses.st.who[i][2],b=$('cut');cry(kind,c);if(!b)return;clearTimeout(cutT);
+  b.className=kind;b.innerHTML=`<div>${person(c,kind)}<b class="n">${esc(nm(i))}<br>${{allin:'올인!',die:'다이',win:'승리!'}[kind]}${extra}</b></div>`;b.hidden=false;
+  cutT=setTimeout(()=>b.hidden=true,kind==='die'?1000:1700)}
 function send(a){ses.st={...ses.st,log:ses.st.log+a};S=step(S,a);save();draw();if(ses.mode==='net')tell(true)}
 
 /* 모션 */
@@ -379,35 +451,44 @@ function draw(){
   const me=meSeat(),K=key(),fresh=!prev||prev.key!==K,open=S.phase!=='bet',R=S.res,net=ses.mode==='net',dealT=1300+S.n*220;
   if(fresh||!open){clearTimeout(revT);clearTimeout(awT);revT=0}
   if(!open)revKey='';else if(S.phase==='end')revKey=K;
-  else if(revKey!==K&&!revT)revT=setTimeout(()=>{revT=0;revKey=K;draw();awT=setTimeout(()=>{for(const i of all(S)){fly($('pile'),seatEl(i),R.award[i]);if(R.pen[i])for(const k of all(S))if(k!==i&&R.gain[k])fly(seatEl(i),seatEl(k),R.gain[k],500)}},450)},fresh?dealT:1000);
+  else if(revKey!==K&&!revT)revT=setTimeout(()=>{revT=0;revKey=K;draw();const bw=all(S).reduce((a,b)=>R.award[b]>R.award[a]?b:a);if(R.award[bw])cutIn('win',bw,` +${R.award[bw]}`);awT=setTimeout(()=>{for(const i of all(S)){fly($('pile'),seatEl(i),R.award[i]+R.back[i]);if(R.pen[i])for(const k of all(S))if(k!==i&&R.gain[k])fly(seatEl(i),seatEl(k),R.gain[k],500)}},450)},fresh?dealT:S.ev.length>evAt?1900:1000);
   const rev=open&&revKey===K;
   // 공개 전에는 결과가 미리 보이지 않게 정산 전 숫자를 보여줘요
-  const chips=S.chips.map((c,i)=>open&&!rev?c-R.award[i]-R.gain[i]+R.pen[i]:c),pot=!open?S.pot:rev?S.carry:R.pot;
+  const chips=S.chips.map((c,i)=>open&&!rev?c-R.award[i]-R.gain[i]-R.back[i]+R.pen[i]:c),pot=!open?S.pot:rev?S.carry:R.pot+R.back.reduce((a,b)=>a+b);
+  if(S.ev.length>evAt){const[k,i]=S.ev.at(-1);evAt=S.ev.length;cutIn(k,i)}else evAt=S.ev.length;
   const t=S.turn,gone=net&&!open&&away(ses.st.who[t][0]);
   for(const i of all(S)){const e=seatEl(i),w=e.querySelector('.w');
     for(const[c,v]of Object.entries({on:!open&&t===i||rev&&R.w.includes(i),off:S.out[i]||S.fold[i]}))e.classList.toggle(c,!!v);
     w.querySelector('strong').textContent=nm(i)+(i===me&&net?' (나)':'');w.querySelector('span').textContent='칩 '+chips[i]+'개';
-    w.querySelector('em').textContent=S.out[i]?'탈락':rev&&S.outAt[i]===S.round?'탈락':rev&&R.pen[i]?`벌칙 −${R.pen[i]}`:rev&&R.award[i]+R.gain[i]?`+${R.award[i]+R.gain[i]}`:S.last[i]}
+    w.querySelector('em').textContent=S.out[i]?'탈락':rev&&S.outAt[i]===S.round?'탈락':rev&&R.pen[i]?`벌칙 −${R.pen[i]}`:rev&&R.award[i]+R.gain[i]?`+${R.award[i]+R.gain[i]}`:rev&&R.back[i]?`반환 +${R.back[i]}`:S.last[i]}
+  for(const i of all(S))pose(i,S.out[i]||S.fold[i]||rev&&S.outAt[i]===S.round?'die':rev&&R.award[i]?'win':S.allin[i]&&S.phase!=='end'?'allin':S.phase==='end'&&chips[i]?'win':'idle');
+  // 실시간 순위: 칩이 많은 사람이 맨 위
+  const ord=all(S).sort((a,b)=>chips[b]-chips[a]||S.outAt[b]-S.outAt[a]||a-b),same=(a,b)=>chips[a]===chips[b]&&S.outAt[a]===S.outAt[b],place=ord.map((x,k)=>ord.findIndex(y=>same(x,y))+1),bd=$('board');
+  if(bd.children.length!==S.n||fresh&&!prev){bd.style.height=`calc(var(--rh)*${S.n})`;bd.innerHTML=all(S).map(i=>'<li><b></b><span></span><em style="font-style:normal"></em></li>').join('')}
+  ord.forEach((i,k)=>{const l=bd.children[i];l.style.setProperty('--i',k);l.className=(place[k]===1?'top1':'')+(i===me?' mine':'')+(S.out[i]?' dead':'');l.children[0].textContent=place[k]+'위';l.children[1].textContent=nm(i);l.children[2].textContent=chips[i]});
   if(fresh)dealCards();
   if(!S.out[me]){const up=seatEl(me).querySelector('.cd').classList.contains('up');if(rev&&!up)setCard(me,S.cards[me]);else if(!rev&&up)setCard(me,null)}
   for(const i of all(S)){if(S.out[i])continue;const d=fresh?ANTE:prev.chips[i]-chips[i];if(d>0&&!rev)fly(seatEl(i),$('pile'),d,fresh?150:0)}
   prev={key:K,chips,rev};
   $('left').textContent=`남은 ${52-S.pos}장`;$('pot').textContent=pot;
   const nc=Math.min(18,Math.ceil(pot/5));$('pile').innerHTML=[0,1,2].map(c=>`<div>${`<b class="chip" style="--c:${['#b22a33','#23745a','#2c5f94'][c]}"></b>`.repeat(Math.floor((nc+2-c)/3))}</div>`).join('');
-  $('info').textContent=`${S.round}판 · ${S.chips.filter((c,i)=>!S.out[i]).length}명 남음`+(net?` · 방 ${ses.code}`:'');
+  $('info').textContent=`${S.n}명 중 ${place[ord.indexOf(me)]}위 · ${S.round}판`+(net?` · 방 ${ses.code}`:'');
   let say='',h='';$('acts').className=!open?'bet':'';
   if(!open){
-    const mine=t===me,need=level(S)-S.bet[t],room=cap(S)-level(S),d=mine?'':'disabled';
+    const mine=t===me,need=Math.min(level(S)-S.bet[t],S.chips[t]),ok=canRaise(S),d=mine?'':'disabled';
     say=mine?'내 차례예요':gone?`${nm(t)} 님이 자리를 비웠어요`:`${nm(t)} 차례예요`;
-    h='<div class="row">'+Object.entries(KIND).map(([k,v])=>`<button data-a="${k}" ${room<1?'disabled':d}>${v}<small>${room<1?'한도':'+'+raiseBy(S,k)}</small></button>`).join('')+'</div>'
-     +`<div class="row"><button class="red" data-a="f" ${d}>다이</button><button class="sky" data-a="c" ${d}>${need?`콜<small>${need}개</small>`:'체크'}</button></div>`;
+    const all1=need>0&&need===S.chips[t];
+    h='<div class="row">'+['p','h','u'].map(k=>`<button data-a="${k}" ${ok?d:'disabled'}>${KIND[k]}<small>${ok?'+'+raiseBy(S,k):'불가'}</small></button>`).join('')+`<button class="gold" data-a="a" ${ok||all1?d:'disabled'}>올인<small>${S.chips[t]}개</small></button></div>`
+     +`<div class="row"><button class="red" data-a="f" ${d}>다이</button><button class="sky" data-a="c" ${d}>${need?`${all1?'올인 콜':'콜'}<small>${need}개</small>`:'체크'}</button></div>`;
     if(S.mixed&&!S.bet.some(Boolean)&&!S.acted.some(Boolean))say='카드를 새로 섞었어요. '+say;
     if(gone){$('acts').className='';h=`<div class="row"><button data-a="f">이번 판만 다이 처리</button><button class="red" data-a="k">${esc(nm(t))} 님 내보내기</button></div>`}
     else if(S.out[me]){$('acts').className='';h='<p class="msg" style="text-align:center">칩이 다 떨어져 탈락했어요. 끝날 때까지 구경할 수 있어요.</p>'}
-    if(!net&&!mine)botT=setTimeout(()=>send(botMove(S)),fresh?dealT+200:1200);
+    if(!net&&!mine)botT=setTimeout(()=>send(botMove(S)),fresh?dealT+200:S.last.some(x=>x==='올인'||x==='다이')?1700:1200);
   }else if(S.phase==='show'){
     if(!rev)say=S.quick?'더 걸 수 없어 바로 공개해요':'카드를 공개해요';
-    else{say=R.w.length===1?`${nm(R.w[0])} 승리! 칩 ${R.pot}개 획득`:R.split?`무승부! 칩 ${R.pot}개를 나눠요`:`무승부! ${R.pot}개는 다음 판으로`;
+    else{const wn=all(S).filter(i=>R.award[i]);
+      say=wn.length===1?`${nm(wn[0])} 승리! 칩 ${R.award[wn[0]]}개 획득`:wn.length?`${R.split?'무승부! ':''}${wn.map(i=>`${nm(i)} ${R.award[i]}개`).join(', ')} 획득`:'무승부!';
+      if(S.carry)say+=` ${S.carry}개는 다음 판으로`;
       for(const i of all(S))if(R.pen[i])say+=`. ${nm(i)}, A 다이 벌칙 ${R.pen[i]}개`;
       const dead=all(S).filter(i=>S.outAt[i]===S.round);if(dead.length)say+=`. ${dead.map(nm).join(', ')} 탈락`}
     h=`<button class="sky" data-a="n" ${rev?'':'disabled'}>${S.over?'최종 결과 보기':'다음 판'}</button>`;
@@ -436,6 +517,14 @@ function clink(n,delay=0){ // 칩이 겹쳐 떨어지는 짧은 "짤그락"
     [[1,1,.055],[1.52,.6,.04],[2.31,.35,.028]].forEach(([r,g,d])=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=base*r;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.0015);a.gain.exponentialRampToValueAtTime(.0004,t+d+.03);o.connect(a).connect(sfx);o.start(t);o.stop(t+.12)});
     const s=ac.createBufferSource(),f=ac.createBiquadFilter(),a=ac.createGain();s.buffer=clink.n??=noise(ac,.05);f.type='bandpass';f.frequency.value=4200;a.gain.setValueAtTime(v*1.3,t);a.gain.exponentialRampToValueAtTime(.0005,t+.022);s.connect(f).connect(a).connect(sfx);s.start(t);
     t+=.045+Math.random()*.04}}
+function tone(f,t,d,v,type='sine',to=f){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g).connect(sfx);o.start(t);o.stop(t+d+.03)}
+// 올인, 다이, 승리 효과음과 캐릭터 목소리(폰에 있는 한국어 음성을 캐릭터마다 다른 높이로)
+function cry(kind,c){if(snd===2)return;
+  if(ac?.state==='running'){const t=ac.currentTime+.02;
+    if(kind==='allin'){tone(150,t,.5,.5,'sine',42);tone(220,t+.05,.45,.09,'sawtooth',660);tone(330,t+.42,.6,.1,'triangle');tone(494,t+.42,.6,.09,'triangle');tone(75,t+.42,.6,.4,'sine',45);clink(7,300)}
+    else if(kind==='die'){tone(294,t,.24,.16,'triangle',277);tone(220,t+.2,.5,.16,'triangle',165)}
+    else[523,659,784,1047].forEach((f,k)=>{tone(f,t+k*.1,.5,.15,'triangle');tone(f*2,t+k*.1,.3,.04)})}
+  try{const y=window.speechSynthesis;if(!y)return;y.cancel();const u=new SpeechSynthesisUtterance({allin:'올인!',die:'다이',win:'이겼다!'}[kind]);u.lang='ko-KR';u.pitch=CH[c].v;u.rate=kind==='die'?.9:1.1;const v=y.getVoices().find(v=>v.lang.replace('_','-').startsWith('ko'));if(v)u.voice=v;y.speak(u)}catch{}}
 async function compose(){
   const R=32000,q=60/76,bars=16,len=bars*4*q,tail=3,O=window.OfflineAudioContext||window.webkitOfflineAudioContext,c=new O(2,Math.ceil((len+tail)*R),R),hz=m=>440*2**((m-69)/12);
   const out=c.createBiquadFilter();out.type='lowpass';out.frequency.value=5200;out.connect(c.destination);
@@ -458,7 +547,7 @@ async function compose(){
   for(let h=0;h<2;h++){const s=r.getChannelData(h),d=loop.getChannelData(h);d.set(s.subarray(0,n));for(let i=n;i<s.length;i++)d[i-n]+=s[i];for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(d[i]))}
   for(let h=0;h<2;h++){const d=loop.getChannelData(h);for(let i=0;i<n;i++)d[i]*=.85/pk}
   return loop}
-function mix(){document.querySelectorAll('.snd').forEach(b=>{b.textContent=SND[snd];b.setAttribute('aria-label','소리 설정: '+SND[snd])});if(bgm)bgm.gain.setTargetAtTime(snd?0:.5,ac.currentTime,.15)}
+function mix(){document.querySelectorAll('.snd').forEach(b=>{b.textContent=SND[snd];b.setAttribute('aria-label','소리 설정: '+SND[snd])});if(snd===2)try{speechSynthesis.cancel()}catch{}if(bgm)bgm.gain.setTargetAtTime(snd?0:.5,ac.currentTime,.15)}
 async function sound(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
   if(ac){if(ac.state!=='running'&&!document.hidden)ac.resume().catch(()=>{});return}
   try{ac=new C();ac.resume().catch(()=>{});sfx=ac.createGain();sfx.gain.value=.9;sfx.connect(ac.destination);const g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
@@ -468,15 +557,17 @@ document.addEventListener('visibilitychange',()=>{if(ac)(document.hidden?ac.susp
 document.querySelectorAll('.snd').forEach(b=>b.onclick=()=>{snd=(snd+1)%3;store.set('ip7-snd',snd);mix()});mix();
 
 /* 처음 화면 */
+const chars=()=>document.querySelectorAll('.chars').forEach(b=>b.innerHTML=CH.map((c,i)=>`<button role="radio" data-c="${i}" aria-checked="${i===pickCh}" aria-label="${c.n}, ${c.d}">${person(i,'idle',1)}${c.n}</button>`).join(''));chars();
+document.querySelectorAll('.chars').forEach(b=>b.onclick=e=>{const i=e.target.closest('button')?.dataset.c;if(i==null)return;pickCh=+i;store.set('ip8-ch',pickCh);chars();b.querySelector('[aria-checked=true]').focus({preventScroll:true})});
 $('pick').innerHTML=[2,3,4,5,6].map(n=>`<button data-n="${n}">${n}명</button>`).join('');
-function bots(n,ok=true){const go=()=>{ses={mode:'bot',pid:'me',ok:true,st:{g:now(),seed:rnd()+rnd(),who:[['me','나'],...['봇 하루','봇 모모','봇 단비','봇 라온','봇 누리'].slice(0,n-1).map((x,i)=>['b'+i,x])],log:''}};save();play()};ok?go():rules(go)}
+function bots(n,ok=true){const go=()=>{ses={mode:'bot',pid:'me',ok:true,st:{g:now(),seed:rnd()+rnd(),who:[['me','나',pickCh],...['봇 하루','봇 모모','봇 단비','봇 라온','봇 누리'].slice(0,n-1).map((x,i)=>['b'+i,x,(pickCh+1+i)%6])],log:''}};save();play()};ok?go():rules(go)}
 $('pick').onclick=e=>{const n=+e.target.closest('button')?.dataset.n;if(n)bots(n,false)};
 $('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(m==='bot')panel('fbot');else if(m){$('nick').value=store.get('ip3-name')||'';panel('fnet')}};
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{clearHash();$('mk').hidden=false;panel('modes')});
 function join(code){const name=$('nick').value.trim();if(!name){note('이름을 먼저 입력해 주세요.');$('nick').focus();return}
   if(!/^\d{4}$/.test(code)){note('방 코드 숫자 4자리를 입력해 주세요.');return}
   store.set('ip3-name',name);const o=store.get(KEY),same=o?.mode==='net'&&o.code===code&&o.name===name&&o.st; // 같은 방에 같은 이름이면 내 자리로
-  enter(same?{...o}:{mode:'net',code,pid:rnd()+rnd(),name,ok:false,join:now(),st:null})}
+  enter(same?{...o,ch:pickCh}:{mode:'net',code,pid:rnd()+rnd(),name,ch:pickCh,ok:false,join:now(),st:null})}
 $('mk').onclick=()=>join(String(1000+Math.floor(Math.random()*9000)));
 $('jn').onclick=()=>join($('code').value.trim());
 $('lgo').onclick=start;
