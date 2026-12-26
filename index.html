@@ -152,7 +152,7 @@ dialog footer{position:sticky;bottom:0;background:#111b28;padding:10px 20px 18px
     <li><b>카드</b> ♠ ♦ ♥ ♣ 52장으로 한 장씩 받아요. 2가 가장 낮고 A가 가장 높아요. <b>내 카드는 나만 못 봐요.</b></li>
     <li><b>한 번 나온 카드는</b> 다시 안 나와요. 52장을 거의 다 쓰면 새로 섞어요. 어떤 카드가 나왔는지 기억해 두면 유리해요.</li>
     <li><b>시작</b> 칩은 100개씩. 매 판 2개를 기본으로 내요.</li>
-    <li><b>내 차례</b>에 하나를 골라요.<br>체크·콜: 앞사람 금액에 맞추기<br>삥: 2개 올리기<br>하프: 판돈의 절반 올리기<br>풀: 판돈만큼 올리기<br>올인: 가진 칩을 전부 걸기<br>다이: 이번 판 포기하기</li>
+    <li><b>내 차례</b>에 하나를 골라요.<br>체크·콜: 앞사람 금액에 맞추기<br>삥: 2개 걸기 (아무도 안 걸었을 때만)<br>하프: 콜하고 판돈의 절반 더 올리기<br>풀: 콜하고 판돈만큼 더 올리기<br>올인: 가진 칩을 전부 걸기<br>다이: 이번 판 포기하기</li>
     <li><b>승리</b> 남은 사람 중 숫자가 가장 높으면 판돈을 다 가져가요. 모두 포기하면 남은 한 명이 이겨요.</li>
     <li><b>같은 숫자면</b> 무늬와 상관없이 무승부라 판돈이 다음 판으로 넘어가요. 비긴 사람 중 칩이 0개인 사람이 있으면 바로 나눠 가져요.</li>
     <li><b>A를 들고 다이하면</b> 벌칙으로 칩 10개를 상대에게 줘요. 상대가 여러 명이면 똑같이 나누고 소수점은 버려요.</li>
@@ -228,12 +228,15 @@ function show(s){
 // 행동 한 글자: c 체크·콜, f 다이, p 삥, h 하프, u 풀, n 다음 판, k 내보내기, a 올인
 const KIND={p:'삥',h:'하프',u:'풀',a:'올인'};
 const canRaise=s=>s.chips[s.turn]>level(s)-s.bet[s.turn]&&movers(s).length>1;
+// 삥은 아무도 베팅하지 않았을 때만. 누가 걸었으면 콜, 하프, 풀, 올인, 다이
+const canPing=s=>canRaise(s)&&level(s)===0;
 function raiseBy(s,k){const i=s.turn,need=level(s)-s.bet[i],P=s.pot+need,max=s.chips[i]-need;
   return k==='a'?max:Math.min(max,Math.max(1,k==='p'?ANTE:k==='h'?Math.floor(P/2):P))}
 function step(s,a){
   if(a==='n'){if(s.phase==='show'){if(s.over)s.phase='end';else startRound(s)}return s}
   if(s.phase!=='bet')return s;
   const i=s.turn,top=level(s);
+  if(a==='p'&&!canPing(s))return s;
   if(a==='a'&&!canRaise(s))a='c';
   if(a==='k'){s.pot+=s.chips[i];s.dead+=s.chips[i];s.chips[i]=0;s.fold[i]=true;s.kick=[...(s.kick||[]),i];s.last[i]='나감'}
   else if(a==='f'){s.fold[i]=true;s.last[i]='다이';s.ev.push(['die',i])}
@@ -253,7 +256,7 @@ function botMove(s){ // 봇도 자기 카드는 보지 않아요
   let w=0,t=0;for(let c=0;c<52;c++)if(!seen.has(c)){if(rank(c)>top)w++;else if(rank(c)===top)t++}
   const p=(w+t/2)/(52-seen.size),cost=Math.min(level(s)-s.bet[i],s.chips[i]),r=Math.random();
   if(cost>0&&p<cost/(s.pot+cost)+(r-.5)*.3)return'f';
-  if(canRaise(s)&&level(s)<60&&r<p*.55+.06)return p>.85&&Math.random()<.25?'a':p>.7&&Math.random()<.4?'u':Math.random()<.5?'h':'p';
+  if(canRaise(s)&&level(s)<60&&r<p*.55+.06)return p>.85&&Math.random()<.25?'a':p>.7&&Math.random()<.4?'u':!canPing(s)||Math.random()<.5?'h':'p';
   return'c'}
 /*END*/
 </script>
@@ -261,7 +264,7 @@ function botMove(s){ // 봇도 자기 카드는 보지 않아요
 {
 const $=i=>document.getElementById(i),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const box=st=>({get(k){try{return JSON.parse(st().getItem(k))}catch{return null}},set(k,v){try{v==null?st().removeItem(k):st().setItem(k,JSON.stringify(v))}catch{}}});
-const store=box(()=>localStorage),tab=box(()=>sessionStorage),KEY='ip8-session';
+const store=box(()=>localStorage),tab=box(()=>sessionStorage),KEY='ip9-session';
 const rnd=()=>Math.random().toString(36).slice(2,12);
 let ses=null,S=null,botT=0,confirmLeave=false; // ses: {mode,code,pid,name,ok,join,st}, st: {g,seed,who:[[pid,이름]],log}
 let prev=null,revKey='',revT=0,awT=0,seats=[];
@@ -272,50 +275,61 @@ const SUIT=['♠','♦','♥','♣'],RN=r=>r===14?'A':r===13?'K':r===12?'Q':r===
 const VS='\uFE0E',front=c=>`<i>${RN(rank(c))}</i><u>${SUIT[c/13|0]+VS}</u>`;
 const cardHtml=c=>`<div class="cd${c==null?'':' up'}"><div><span class="bk"></span><span class="fr${c!=null&&red(c)?' r':''}">${c==null?'':front(c)}</span></div></div>`;
 $('art').innerHTML=cardHtml(12)+cardHtml(null)+cardHtml(36);
-/* 캐릭터 6명: 코드로 그린 그림. 자세는 idle, allin, die, win */
+/* 캐릭터 6명: 코드로 그린 애니풍 성인 여성. 자세는 idle, allin, die, win */
 const CH=[
- {n:'레오',d:'서양 남자',v:.75,skin:'#f0c4a2',sh:'#d39a76',hair:'#7a5230',hl:'#a27546',eye:'#3f7fa8',lip:'#b8705c',cloth:'#2d3a52',cs:'#1d2739',inn:'#eef0f2',acc:'#9c2b35',m:1,
-  back:'',front:'M66 76Q58 34 94 27Q136 20 136 60Q136 70 133 78Q131 62 123 55Q102 58 84 47Q73 56 70 78Z',shine:'M80 40Q98 29 120 36Q100 36 86 46Z'},
- {n:'클로이',d:'서양 여자',v:1.25,skin:'#f8d6bf',sh:'#e0a98b',hair:'#a5472a',hl:'#cf7044',eye:'#3f8c68',lip:'#c43d4b',cloth:'#0f6b57',cs:'#0a4a3d',inn:'',acc:'#f1e3c0',m:0,
-  back:'M100 24Q54 24 57 76Q46 100 56 122Q48 142 62 154Q78 156 86 134L114 134Q122 156 138 154Q152 142 144 122Q154 100 143 76Q146 24 100 24Z',front:'M66 84Q62 42 92 34Q134 28 135 84Q131 62 112 48Q104 44 94 42Q88 60 66 84Z',shine:'M76 52Q84 38 100 36Q88 44 82 58Z'},
- {n:'준',d:'동양 남자',v:.85,skin:'#efc6a0',sh:'#d09c74',hair:'#17191f',hl:'#3b4150',eye:'#3a2418',lip:'#b56a58',cloth:'#4a4f5a',cs:'#343842',inn:'#15171c',acc:'',m:1,
-  back:'',front:'M65 78Q56 28 100 26Q144 28 135 78Q133 66 129 60Q121 64 116 55Q110 66 100 60Q92 66 88 54Q82 64 72 61Q67 66 65 78Z',shine:'M78 42Q92 31 114 36Q96 38 84 48Z'},
- {n:'유나',d:'동양 여자',v:1.35,skin:'#f6d3b4',sh:'#dca583',hair:'#1b171c',hl:'#4a3f50',eye:'#40281c',lip:'#c93a52',cloth:'#a01f3a',cs:'#741428',inn:'#f4eee6',acc:'#e9d9a8',m:0,
-  back:'M100 25Q56 24 58 80L55 146Q68 152 80 144L120 144Q132 152 145 146L142 80Q144 24 100 25Z',front:'M66 82Q60 32 100 31Q140 32 134 82Q131 66 126 62Q118 65 110 63Q100 66 90 63Q80 65 74 62Q69 66 66 82Z',shine:'M76 47Q98 37 124 47Q100 43 78 53Z'},
- {n:'마커스',d:'흑인 남자',v:.6,skin:'#80502f',sh:'#5f381f',hair:'#15100e',hl:'#2f2521',eye:'#2a1710',lip:'#7a3f33',cloth:'#c08a2b',cs:'#94681c',inn:'#17181c',acc:'',m:1,
-  back:'',front:'M67 68Q64 33 100 31Q136 33 133 68Q129 52 119 49Q100 46 81 49Q71 52 67 68Z',shine:'',beard:'M69 84Q73 109 90 118Q100 122 110 118Q127 109 131 84Q127 98 117 99Q100 94 83 99Q73 98 69 84Z'},
- {n:'니아',d:'흑인 여자',v:1.15,skin:'#9a6240',sh:'#744527',hair:'#231613',hl:'#4a322b',eye:'#33190f',lip:'#a8324a',cloth:'#64388c',cs:'#472566',inn:'',acc:'#e8c25a',m:0,
-  back:'M100 8Q118 4 130 16Q148 18 150 36Q164 48 156 64Q162 82 148 92Q142 108 126 104L74 104Q58 108 52 92Q38 82 44 64Q36 48 50 36Q52 18 70 16Q82 4 100 8Z',front:'M66 74Q62 40 100 38Q138 40 134 74Q131 62 122 56Q112 60 100 55Q88 60 78 56Q69 62 66 74Z',shine:'M62 40Q74 24 92 22Q74 32 68 48Z'}];
+ {n:'하나',d:'긴 흑발에 붉은 꽃',v:1.2,skin:'#fbdcc6',sh:'#e9ae94',hair:'#26202e',hd:'#14101a',hl:'#6d5c86',eye:['#5a1f2c','#d9566a'],lip:'#d2505f',top:'#c8283c',td:'#8f1728',cut:0,ey:1,
+  back:'M100 20Q52 20 56 74Q50 130 46 186Q62 196 78 184L122 184Q138 196 154 186Q150 130 144 74Q148 20 100 20Z',
+  front:'M66 92Q58 30 100 27Q142 30 134 92Q132 74 127 62L124 74Q120 62 115 55L113 73Q106 62 102 52Q97 64 88 74L89 58Q82 66 76 76L75 63Q68 76 66 92Z',lock:'M65 70Q58 112 66 150Q70 130 71 104Q67 88 69 74Z M135 70Q142 112 134 150Q130 130 129 104Q133 88 131 74Z',
+  extra:'<g transform="translate(136 52)"><g fill="#e8374d"><ellipse cy="-9" rx="6" ry="9"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="4" fill="#ffd45e"/></g>'},
+ {n:'리나',d:'금발 웨이브에 선글라스',v:1.4,skin:'#f8d0ac',sh:'#dfa07a',hair:'#e9bd62',hd:'#b98334',hl:'#fff0b8',eye:['#1d4f86','#5cb4ea'],lip:'#e0606c',top:'#f5f3ee',td:'#c5c6d0',cut:1,ey:1.05,
+  back:'M100 20Q50 20 54 72Q38 94 50 116Q36 136 48 156Q44 176 62 182Q78 180 82 158L118 158Q122 180 138 182Q156 176 152 156Q164 136 150 116Q162 94 146 72Q150 20 100 20Z',
+  front:'M65 90Q56 34 92 28Q144 24 135 90Q133 66 118 52Q104 48 96 42Q92 62 72 72Q68 78 65 90Z',lock:'M66 72Q52 98 64 120Q56 138 66 154Q76 138 70 120Q74 100 69 82Z M134 72Q148 98 136 120Q144 138 134 154Q124 138 130 120Q126 100 131 82Z',
+  extra:'<g><path d="M70 40Q100 26 130 40" fill="none" stroke="#2a2f3a" stroke-width="3"/><path d="M71 38Q84 30 97 34Q97 48 84 49Q73 49 71 38Z M129 38Q116 30 103 34Q103 48 116 49Q127 49 129 38Z" fill="#33405a"/><path d="M76 40Q82 35 89 36M108 38Q114 35 120 36" stroke="#9fc4e6" stroke-width="2" fill="none" stroke-linecap="round"/></g>'},
+ {n:'미오',d:'짧은 청록 단발',v:1.3,skin:'#f3cba6',sh:'#d6986f',hair:'#1f6f7d',hd:'#0f4552',hl:'#7fd4d6',eye:['#6b3a10','#e59a3c'],lip:'#cf6257',top:'#1f3f7a',td:'#142a55',cut:2,ey:1.02,
+  back:'M100 21Q54 20 56 74Q50 104 60 120Q74 126 84 114L116 114Q126 126 140 120Q150 104 144 74Q146 20 100 21Z',
+  front:'M64 98Q54 32 100 27Q146 32 136 98Q134 80 129 66Q122 62 118 50Q116 66 104 74L107 58Q96 72 82 76L86 62Q76 70 73 82Q68 86 64 98Z',lock:'',
+  extra:'<path d="M124 56l16-7" stroke="#ffd45e" stroke-width="4" stroke-linecap="round"/><path d="M127 63l15-5" stroke="#ff7d6b" stroke-width="4" stroke-linecap="round"/>'},
+ {n:'레이',d:'은발 포니테일, 눈물점',v:.95,skin:'#fde4d8',sh:'#dfaea6',hair:'#c4c9da',hd:'#878eab',hl:'#ffffff',eye:['#3d2a78','#9a7be0'],lip:'#b8465e',top:'#23232b',td:'#0e0e13',cut:3,ey:.82,
+  back:'M100 20Q56 20 58 70Q58 92 66 100L134 100Q142 92 142 70Q144 20 100 20Z M108 24Q166 6 172 80Q175 138 155 184Q152 150 145 122Q150 88 128 62Z',
+  front:'M66 88Q58 32 100 28Q142 32 134 88Q132 66 124 54Q116 48 110 42Q112 60 122 78Q106 66 102 44Q96 60 80 68Q70 74 66 88Z',lock:'M67 74Q60 100 67 128Q72 110 71 92Z M133 74Q140 100 133 128Q128 110 129 92Z',
+  extra:'<circle cx="122" cy="93" r="1.500" fill="#5a2a2a"/>'},
+ {n:'아야',d:'적갈색 땋은 머리에 안경',v:1.1,skin:'#fad9c0',sh:'#e2a586',hair:'#8d3b2c',hd:'#5c2119',hl:'#dc8a64',eye:['#1d5a38','#62b878'],lip:'#c9525a',top:'#17795c',td:'#0d5240',cut:0,ey:.95,
+  back:'M100 20Q54 20 57 74Q56 104 68 112L132 112Q144 104 143 74Q146 20 100 20Z',
+  front:'M65 94Q56 32 98 27Q144 30 135 94Q134 72 124 58Q116 68 100 70Q104 60 104 50Q92 68 76 72Q68 80 65 94Z',lock:'',braid:1,
+  extra:'<g fill="#ffffff22" stroke="#2b2430" stroke-width="2.200"><rect x="73.500" y="70" width="23" height="19" rx="8"/><rect x="103.500" y="70" width="23" height="19" rx="8"/><path d="M96.500 77Q100 74.500 103.500 77M73.500 76L68 74M126.500 76L132 74" fill="none"/></g>'},
+ {n:'카렌',d:'구릿빛 피부에 곱슬머리',v:1.05,skin:'#b97a52',sh:'#8f5637',hair:'#3a2119',hd:'#22120d',hl:'#8a563c',eye:['#5a3206','#d49a2f'],lip:'#a93e4c',top:'#efb021',td:'#bb7d0c',cut:1,ey:.97,
+  back:'M100 14Q74 8 62 26Q42 34 46 56Q32 72 42 90Q32 108 46 122Q46 142 66 142Q78 148 86 134L114 134Q122 148 134 142Q154 142 154 122Q168 108 158 90Q168 72 154 56Q158 34 138 26Q126 8 100 14Z',
+  front:'M65 92Q54 60 66 42Q78 24 100 27Q124 24 135 44Q146 62 135 92Q134 74 126 64Q118 66 114 54Q106 66 96 56Q92 68 82 64Q72 68 65 92Z',lock:'M64 74Q48 88 60 102Q50 116 64 128Q74 116 67 102Q74 88 68 78Z M136 74Q152 88 140 102Q150 116 136 128Q126 116 133 102Q126 88 132 78Z',
+  extra:'<g fill="none" stroke="#f0c65a" stroke-width="2.600"><circle cx="68" cy="108" r="7.500"/><circle cx="132" cy="108" r="7.500"/></g>'}];
 let uid=0;
 function person(c,pose='idle',crop){
-  const p=CH[c]||CH[0],id='k'+(++uid),I='#17110f',female=!p.m,up=pose==='win',dn=pose==='die',go=pose==='allin';
-  const face=female?'M69 70Q68 38 100 38Q132 38 131 70L130 84Q126 106 108 117Q100 121 92 117Q74 106 70 84Z':'M68 70Q67 38 100 38Q133 38 132 70L131 88Q128 109 111 118Q100 122 89 118Q72 109 69 88Z';
-  const eye=x=>{if(dn)return`<path d="M${x-7} 79q7 5 14 0" fill="none" stroke="${I}" stroke-width="2.600" stroke-linecap="round"/>`;
-    if(up)return`<path d="M${x-7} 81q7-8 14 0" fill="none" stroke="${I}" stroke-width="2.800" stroke-linecap="round"/>`;
-    const s=x<100?-1:1;return`<ellipse cx="${x}" cy="79" rx="6.600" ry="${go?3.8:4.6}" fill="#fff"/><circle cx="${x+(go?0:.6)}" cy="79" r="3.700" fill="${p.eye}"/><circle cx="${x+(go?0:.6)}" cy="79" r="1.900" fill="#0d0908"/><circle cx="${x+1.6}" cy="77.500" r="1.100" fill="#fff"/><path d="M${x-7.4} ${79-s*-.4}Q${x} ${go?72.5:71.5} ${x+7.4} ${79-s*.4}" fill="none" stroke="${I}" stroke-width="${female?2.8:2}" stroke-linecap="round"/>${female?`<path d="M${x+s*6.6} 77.500l${s*3.6}-3" stroke="${I}" stroke-width="2" stroke-linecap="round"/>`:''}`};
-  const bw=female?2.4:3.6,by=up?64:66,brow=[[78,go?-3:dn?3:1,94,go?3:dn?-3:0],[106,go?3:dn?-3:0,122,go?-3:dn?3:1]].map(([a,ya,b,yb])=>`<path d="M${a} ${by+ya}Q${(a+b)/2} ${by-3+(ya+yb)/2} ${b} ${by+yb}" fill="none" stroke="${p.hair}" stroke-width="${bw}" stroke-linecap="round"/>`).join('');
-  const mouth=up||go?`<path d="M${go?89:87} ${go?101:99}Q100 ${go?103:102} ${go?113:113} ${go?98:99}Q${go?110:109} 112 100 112Q91 111 ${go?89:87} ${go?101:99}Z" fill="#5a1a1c"/><path d="M${go?91:89} ${go?102:100.5}Q100 ${go?104:103} ${go?111.5:111} ${go?99.5:100.5}L${go?110:109} 104.500Q100 107 92 105Z" fill="#fff"/>`
-    :dn?`<path d="M91 106Q100 100 109 106" fill="none" stroke="${p.lip}" stroke-width="3" stroke-linecap="round"/>`
-    :female?`<path d="M90 102Q95 98.500 100 100.500Q105 98.500 110 102Q100 109 90 102Z" fill="${p.lip}"/><path d="M90 102Q100 104 110 102" fill="none" stroke="#0005" stroke-width="1"/>`:`<path d="M90 103Q100 107 111 102" fill="none" stroke="${p.lip}" stroke-width="3" stroke-linecap="round"/>`;
-  const body=`<path d="M24 204Q27 148 72 137L87 130H113L128 137Q173 148 176 204Z" fill="${p.cloth}"/><path d="M128 137Q173 148 176 204H140Q146 164 128 137Z" fill="${p.cs}"/>`;
-  const neck=`<path d="M86 106H114V134Q100 146 86 134Z" fill="${p.skin}"/><path d="M86 114Q102 128 114 112V126Q100 132 86 124Z" fill="${p.sh}"/>`;
-  const wear=c===0?`<path d="M84 130L100 156L116 130Z" fill="${p.inn}"/><path d="M84 131L100 172L116 131L124 137L104 204H96L76 137Z" fill="${p.inn}"/><path d="M95 146h10l2 8-4 46h-6l-4-46Z" fill="${p.acc}"/><path d="M76 136L68 158L82 164L98 200L88 200L58 158Z M124 136L132 158L118 164L102 200L112 200L142 158Z" fill="${p.cs}"/>`
-    :c===1?`<path d="M74 136L87 129Q100 142 113 129L126 136Q120 166 100 170Q80 166 74 136Z" fill="${p.skin}"/><path d="M76 134Q100 158 124 134" fill="none" stroke="${p.acc}" stroke-width="2.500"/><circle cx="100" cy="148" r="4" fill="#e9c863"/>`
-    :c===2?`<path d="M84 122Q100 131 116 122L118 140L108 204H92L82 140Z" fill="${p.inn}"/><path d="M80 134L70 162L96 204H84L58 160Z M120 134L130 162L104 204H116L142 160Z" fill="${p.cs}"/>`
-    :c===3?`<path d="M82 131L100 160L118 131Z" fill="${p.inn}"/><path d="M80 134L100 166L120 134L126 138L104 204H96L74 138Z" fill="${p.inn}"/><path d="M78 134L66 158L98 204H86L56 156Z M122 134L134 158L102 204H114L144 156Z" fill="${p.cs}"/>`
-    :c===4?`<path d="M84 130L100 156L116 130Z" fill="${p.inn}"/><path d="M84 129L100 160L116 129L124 137L104 204H96L76 137Z" fill="${p.inn}"/><path d="M76 136L68 158L82 164L98 200H88L58 158Z M124 136L132 158L118 164L102 200H112L142 158Z" fill="${p.cs}"/><path d="M36 168l14-5 1 9-14 4Z" fill="#f6f3ec" opacity="0"/>`
-    :`<path d="M66 140L87 129Q100 140 113 129L134 140Q124 160 100 160Q76 160 66 140Z" fill="${p.skin}"/><path d="M82 132Q100 152 118 132" fill="none" stroke="${p.acc}" stroke-width="3"/>`;
-  const ring=female&&p.acc?(c===5?`<g fill="none" stroke="${p.acc}" stroke-width="2.600"><circle cx="66" cy="102" r="8"/><circle cx="134" cy="102" r="8"/></g>`:`<g fill="${p.acc}"><circle cx="67" cy="96" r="3.200"/><circle cx="133" cy="96" r="3.200"/></g>`):'';
-  const arm=(d,s)=>`<path d="${d}" fill="none" stroke="${s?p.cs:p.cloth}" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const hand=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})"><path d="M-10 8V-4Q-10-9-6-9T-3-5V-9Q-2-13 1-12T4-8Q6-12 9-9T10-2V8Q6 14 0 14T-10 8Z" fill="${p.skin}"/><path d="M-3-5V2M4-8V2" stroke="${p.sh}" stroke-width="1.600" stroke-linecap="round"/><path d="M-10 2Q-15-1-14-6T-9-5" fill="${p.skin}"/></g>`;
+  const p=CH[c]||CH[0],id='k'+(++uid),up=pose==='win',dn=pose==='die',go=pose==='allin',L='#2a1518';
+  const face='M70 66Q69 35 100 35Q131 35 130 66Q130 87 122 99Q112 112 100 118Q88 112 78 99Q70 87 70 66Z';
+  const defs=`<defs><linearGradient id="${id}h" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p.hair}"/><stop offset=".55" stop-color="${p.hair}"/><stop offset="1" stop-color="${p.hd}"/></linearGradient><linearGradient id="${id}s" x1="0" y1="0" x2="1" y2=".25"><stop stop-color="${p.skin}"/><stop offset=".62" stop-color="${p.skin}"/><stop offset="1" stop-color="${p.sh}"/></linearGradient><linearGradient id="${id}e" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${p.eye[0]}"/><stop offset="1" stop-color="${p.eye[1]}"/></linearGradient><linearGradient id="${id}t" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${p.top}"/><stop offset="1" stop-color="${p.td}"/></linearGradient><clipPath id="${id}c"><path d="M-7.500 2Q-5.500-6 2-6.600Q7-6 8.800-1Q7.500 6 1.500 6.800Q-5 6-7.500 2Z"/></clipPath><clipPath id="${id}f"><path d="${face}"/></clipPath></defs>`;
+  const eye=s=>{const x=100+s*15.5,t=`translate(${x} 80) scale(${s} 1)`;
+    if(dn)return`<g transform="${t}" fill="none" stroke="${L}" stroke-linecap="round"><path d="M-8 1Q0 7 9.500 0" stroke-width="2.600"/><path d="M6 3l3 3M9.500 0l3.500 1.500" stroke-width="1.500"/></g>`;
+    if(up)return`<g transform="${t}" fill="none" stroke="${L}" stroke-linecap="round"><path d="M-8 3Q1-8 9.500 2" stroke-width="3"/><path d="M9.500 2l3.500-1.500" stroke-width="1.600"/></g>`;
+    return`<g transform="${t} scale(1 ${p.ey*(go?.92:1)})"><g clip-path="url(#${id}c)"><rect x="-10" y="-9" width="22" height="18" fill="#fff"/><rect x="-10" y="-9" width="22" height="5" fill="#8a6a7855"/><ellipse cx=".6" cy="0" rx="5.700" ry="7" fill="url(#${id}e)"/><ellipse cx=".6" cy="-.4" rx="2.400" ry="3.200" fill="#160a10"/><path d="M-4 3Q.6 7.500 5 3" stroke="#ffffff66" stroke-width="1.600" fill="none"/></g><circle cx="${s*-2+.6}" cy="-3" r="1.900" fill="#fff"/><circle cx="${s*2.4+.6}" cy="3" r="1" fill="#fff"/><path d="M-8.600 1.500Q-6-8 2-8.700Q8.500-8.200 13-4L9.200-1Q7-5.600 2-6.300Q-4-5.800-8.600 1.500Z" fill="${L}"/><path d="M-5-10Q2-13 9-9.500" stroke="${p.sh}" stroke-width="1.300" fill="none"/><path d="M-2 7.400Q4 7.600 7.500 4" stroke="${L}" stroke-width="1" fill="none" opacity=".7"/></g>`};
+  const by=up?61:64,brow=[-1,1].map(s=>`<path transform="translate(100 ${by}) scale(${s} 1)" d="${go?'M7 4Q15-1 26-3':dn?'M8-2Q16-1 25 4':'M8 1Q16-4 26 1'}" fill="none" stroke="${p.hd}" stroke-width="2" stroke-linecap="round"/>`).join('');
+  const mouth=up?`<path d="M90 101Q100 104 110 101Q108 113 100 113Q92 113 90 101Z" fill="#7d2430"/><path d="M91.500 102Q100 104.800 108.500 102L107.500 105H92.500Z" fill="#fff"/><path d="M95 111Q100 107.500 105 111Q100 114 95 111Z" fill="#e8808a"/>`
+    :go?`<path d="M91 104Q101 107 111 99Q109 111 100 111Q93 110 91 104Z" fill="#7d2430"/><path d="M92.500 104.600Q101 107 110 100.600L109 104Q101 108.500 93.500 107Z" fill="#fff"/>`
+    :dn?`<path d="M94 107Q100 102.500 106 107" fill="none" stroke="${p.lip}" stroke-width="2.600" stroke-linecap="round"/>`
+    :`<path d="M93 103.500Q97 101.800 100 103Q103 101.800 107 103.500Q100 109 93 103.500Z" fill="${p.lip}"/><path d="M92 103.300Q100 105.200 108 103" fill="none" stroke="${L}" stroke-width="1.100" stroke-linecap="round"/><path d="M97.500 106Q100 107 102.500 106" stroke="#fff8" stroke-width="1.100" fill="none"/>`;
+  const S=`url(#${id}s)`,H=`url(#${id}h)`,T=`url(#${id}t)`;
+  const body=`<path d="M38 206Q38 162 60 149Q80 143 89 134V108H111V134Q120 143 140 149Q162 162 162 206Z" fill="${S}"/><path d="M89 114Q101 130 111 112V128Q102 138 89 127Z" fill="${p.sh}" opacity=".75"/><path d="M70 153Q84 154 95 160M130 153Q116 154 105 160" stroke="${p.sh}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M60 206Q63 188 60 174M140 206Q137 188 140 174" stroke="${p.sh}" stroke-width="2.200" fill="none" stroke-linecap="round"/>`;
+  const cup='M66 192Q70 176 84 170Q96 178 98 194L98 206H64Z',strap=[
+    'M84 171Q88 150 91 136M116 171Q112 150 109 136','M80 172Q74 158 72 148M120 172Q126 158 128 148','M78 172L76 147M122 172L124 147','M84 171L108 138M116 171L92 138'][p.cut];
+  const wear=`<path d="${strap}" fill="none" stroke="${p.td}" stroke-width="${p.cut===2?7:3.4}" stroke-linecap="round"/>${p.cut===2?`<path d="M62 176Q80 166 100 176Q120 166 138 176L140 206H60Z" fill="${T}"/><path d="M61 186Q100 194 139 186" stroke="#fff" stroke-width="2.400" fill="none"/>`:`<path d="${cup}" fill="${T}"/><path d="${cup}" transform="matrix(-1 0 0 1 200 0)" fill="${T}"/><path d="M97 196h6" stroke="${p.td}" stroke-width="5"/>${p.cut===1?`<circle cx="100" cy="196" r="4" fill="none" stroke="#e9c863" stroke-width="2.400"/>`:p.cut===0?`<path d="M100 196l-6-4v8zM100 196l6-4v8z" fill="${p.td}"/>`:''}`}`;
+  const arm=(d,s)=>`<path d="${d}" fill="none" stroke="${p.sh}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${p.skin}" stroke-width="${s?12.5:14.5}" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.500 -.5)"/>`;
+  const hand=(x,y,r=0,k=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k*.86} ${k})"><path d="M-10 9V-4Q-10-10-6-10T-3-5V-11Q-2-14 1-13T4-8Q6-13 9-10T10-2V8Q6 14 0 14T-10 9Z" fill="${p.skin}"/><path d="M-10 3Q-15-1-14-6T-9-5" fill="${p.skin}"/><path d="M-3-5V2M4-8V2" stroke="${p.sh}" stroke-width="1.500" stroke-linecap="round"/><path d="M-6.500-9.500v2.500M.5-12.500v2.500M7-9.500v2.500" stroke="${p.top}" stroke-width="3" stroke-linecap="round"/></g>`;
   const chip=(x,y,n,col)=>Array.from({length:n},(_,i)=>`<g transform="translate(${x} ${y-i*6})"><ellipse cy="4" rx="16" ry="6" fill="#0006"/><ellipse cy="2" rx="16" ry="6" fill="${col}"/><ellipse rx="16" ry="6" fill="#f6f3ec"/><ellipse rx="12" ry="4.300" fill="${col}"/></g>`).join('');
-  const arms=go?arm('M50 160Q24 180 60 186')+arm('M150 160Q176 180 140 186',1)+chip(82,194,4,'#b22a33')+chip(118,194,5,'#23745a')+chip(100,200,3,'#2c5f94')+hand(62,184,62,1.15)+`<g transform="matrix(-1 0 0 1 200 0)">${hand(62,184,62,1.15)}</g>`
-    :dn?arm('M50 160Q28 188 58 194')+`<g transform="translate(66 186) rotate(-24)"><rect x="-13" y="-19" width="27" height="38" rx="4" fill="#f6f3ec"/><rect x="-10" y="-16" width="21" height="32" rx="2" fill="#7c1d24"/></g>`+hand(58,196,40)+arm('M150 164Q182 128 146 88',1)+hand(130,68,-62,1.2)
-    :up?arm('M50 158Q14 140 28 78')+arm('M150 158Q186 140 172 78',1)+`<g>${hand(28,62,8,1.2)}<g transform="matrix(-1 0 0 1 200 0)">${hand(28,62,8,1.2)}</g></g>`
-    :'';
-  const head=`<g${dn?' transform="rotate(9 100 118) translate(0 5)"':go?' transform="translate(0 4)"':up?' transform="rotate(-4 100 118)"':''}><ellipse cx="68" cy="84" rx="6" ry="9" fill="${p.sh}"/><ellipse cx="132" cy="84" rx="6" ry="9" fill="${p.sh}"/>${ring}<path d="${face}" fill="${p.skin}"/><clipPath id="${id}"><path d="${face}"/></clipPath><g clip-path="url(#${id})"><path d="M118 34H140V126H96Q126 112 118 34Z" fill="${p.sh}" opacity=".45"/>${female?`<circle cx="80" cy="94" r="8" fill="${p.lip}" opacity=".16"/><circle cx="120" cy="94" r="8" fill="${p.lip}" opacity=".16"/>`:''}</g>${p.beard?`<path d="${p.beard}" fill="${p.hair}" opacity=".88"/><path d="M89 97Q100 92 111 97L110 100Q100 96 90 100Z" fill="${p.hair}"/>`:''}${eye(86)}${eye(114)}${brow}<path d="M101 80Q97 91 99 93Q102 95 105 93" fill="none" stroke="${p.sh}" stroke-width="2.200" stroke-linecap="round"/>${mouth}<path d="${p.front}" fill="${p.hair}"/>${p.shine?`<path d="${p.shine}" fill="${p.hl}" opacity=".75"/>`:''}${dn?'<path d="M140 50q6 9 0 12q-6-3 0-12Z" fill="#8fd0f0"/>':''}</g>`;
-  const bk=p.back?`<path d="${p.back}" fill="${p.hair}"${dn?' transform="rotate(5 100 118)"':''}/>`:'';
-  return `<svg viewBox="${crop?(pose==='idle'?'38 16 124 124':'16 8 168 168'):'0 0 200 204'}" aria-hidden="true">${bk}${body}${neck}${wear}${head}${arms}</svg>`}
+  const arms=go?arm('M48 164Q32 186 58 188')+arm('M152 164Q168 186 142 188',1)+chip(80,194,5,'#b22a33')+chip(120,194,6,'#23745a')+chip(100,200,5,'#2c5f94')+hand(58,186,62,1.1)+`<g transform="matrix(-1 0 0 1 200 0)">${hand(58,186,62,1.1)}</g>`
+    :dn?arm('M50 162Q30 190 58 196')+`<g transform="translate(66 184) rotate(-24)"><rect x="-13" y="-19" width="27" height="38" rx="4" fill="#f6f3ec"/><rect x="-10" y="-16" width="21" height="32" rx="2" fill="#7c1d24"/></g>`+hand(58,196,40)+arm('M151 164Q178 128 142 86',1)+hand(131,68,-62,1.1)
+    :up?arm('M50 160Q16 136 30 76')+arm('M150 160Q184 136 170 76',1)+hand(30,62,6,1.1)+`<g transform="matrix(-1 0 0 1 200 0)">${hand(30,62,6,1.1)}</g>`:'';
+  const ring=`<path d="M74 47Q86 37 98 40Q110 36 125 46Q112 42 100 46Q86 42 74 47Z" fill="${p.hl}" opacity=".7"/><path d="M80 33Q70 44 68 62M92 29Q84 38 82 50M112 29Q120 38 122 48M124 36Q132 48 132 64" stroke="${p.hd}" stroke-width="1.300" fill="none" opacity=".6" stroke-linecap="round"/>`;
+  const head=`<g${dn?' transform="rotate(8 100 118) translate(0 4)"':go?' transform="rotate(-3 100 118) translate(0 3)"':up?' transform="rotate(-5 100 118)"':''}><path d="${face}" fill="${S}"/><g clip-path="url(#${id}f)"><path d="M66 60Q100 78 134 60V30H66Z" fill="${p.sh}" opacity=".5"/><ellipse cx="79" cy="95" rx="7" ry="4" fill="#f0606c" opacity=".26"/><ellipse cx="121" cy="95" rx="7" ry="4" fill="#f0606c" opacity=".26"/></g><path d="M100.500 91.500Q103 95.500 99.500 96.500" stroke="${p.sh}" stroke-width="1.700" fill="none" stroke-linecap="round"/>${eye(-1)}${eye(1)}${mouth}<path d="${p.front}" fill="${H}"/>${ring}<g opacity=".9">${brow}</g>${p.extra}${dn?'<path d="M66 54q-6 9 0 12q6-3 0-12Z" fill="#8fd0f0"/>':''}</g>`;
+  const braid=p.braid?Array.from({length:6},(_,i)=>`<path transform="translate(${64-i*.8} ${106+i*13}) rotate(${i%2?14:-14}) scale(${1-i*.06})" d="M-10-7Q0-14 10-7Q11 4 0 11Q-11 4-10-7Z" fill="${i%2?p.hair:p.hd}" stroke="${p.hd}" stroke-width="1"/>`).join('')+`<circle cx="59" cy="183" r="5" fill="${p.top}"/>`:'';
+  return `<svg viewBox="${crop?(pose==='idle'?'36 14 128 128':'14 8 172 172'):'0 0 200 204'}" aria-hidden="true">${defs}<path d="${p.back}" fill="${H}"/>${body}${wear}${p.lock?`<path d="${p.lock}" fill="${H}"/>`:''}${braid}${head}${arms}</svg>`}
 let pickCh=store.get('ip8-ch')??0;if(!CH[pickCh])pickCh=0;
 const view=v=>{for(const k of['home','lobby','game'])$(k).hidden=k!==v;scrollTo(0,0)};
 const panel=p=>{for(const k of['modes','fnet','fbot'])$(k).hidden=k!==p;note('')};
@@ -331,7 +345,7 @@ $('grule').onclick=$('lrule').onclick=()=>rules();
 
 /* 연결: 서버는 말만 전해 주고, 게임 상태는 각자 폰이 통째로 들고 있어요.
    여러 무료 서버에 동시에 보내므로 하나가 막혀도 이어지고, 놓친 사람은 다른 폰이 다시 알려줘요. */
-const MQ=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],RELAY=['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub','wss://relay.damus.io'],ROOT='ip8kr-';
+const MQ=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'],RELAY=['wss://nos.lol','wss://relay.primal.net','wss://offchain.pub','wss://relay.damus.io'],ROOT='ip9kr-';
 function openBus(code,take,changed){
   const topic=ROOT+code,mq=[],rl=[],sk=nkey(),seen=new Set();let dead=false,stamp=0;
   const feed=(s,at)=>{let m;try{m=JSON.parse(s)}catch{return}if(!dead&&m&&typeof m==='object')take(m,at)};
@@ -478,7 +492,7 @@ function draw(){
     const mine=t===me,need=Math.min(level(S)-S.bet[t],S.chips[t]),ok=canRaise(S),d=mine?'':'disabled';
     say=mine?'내 차례예요':gone?`${nm(t)} 님이 자리를 비웠어요`:`${nm(t)} 차례예요`;
     const all1=need>0&&need===S.chips[t];
-    h='<div class="row">'+['p','h','u'].map(k=>`<button data-a="${k}" ${ok?d:'disabled'}>${KIND[k]}<small>${ok?'+'+raiseBy(S,k):'불가'}</small></button>`).join('')+`<button class="gold" data-a="a" ${ok||all1?d:'disabled'}>올인<small>${S.chips[t]}개</small></button></div>`
+    h='<div class="row">'+['p','h','u'].filter(k=>k!=='p'||level(S)===0).map(k=>`<button data-a="${k}" ${ok?d:'disabled'}>${KIND[k]}<small>${ok?'+'+raiseBy(S,k):'불가'}</small></button>`).join('')+`<button class="gold" data-a="a" ${ok||all1?d:'disabled'}>올인<small>${S.chips[t]}개</small></button></div>`
      +`<div class="row"><button class="red" data-a="f" ${d}>다이</button><button class="sky" data-a="c" ${d}>${need?`${all1?'올인 콜':'콜'}<small>${need}개</small>`:'체크'}</button></div>`;
     if(S.mixed&&!S.bet.some(Boolean)&&!S.acted.some(Boolean))say='카드를 새로 섞었어요. '+say;
     if(gone){$('acts').className='';h=`<div class="row"><button data-a="f">이번 판만 다이 처리</button><button class="red" data-a="k">${esc(nm(t))} 님 내보내기</button></div>`}
